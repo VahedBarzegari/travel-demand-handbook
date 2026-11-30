@@ -55,8 +55,7 @@
      <li><a href="#summary"><span class="nav-num">2.14</span>Chapter summary</a></li>
      <li><a href="#glossary"><span class="nav-num">2.15</span>Glossary</a></li>
      <li><a href="#review"><span class="nav-num">2.16</span>Review questions</a></li>
-     <li><a href="#interview"><span class="nav-num">2.17</span>Interview practice</a></li>
-     <li><a href="#references"><span class="nav-num">2.18</span>References</a></li>
+     <li><a href="#references"><span class="nav-num">2.17</span>References</a></li>
     </ol>
    </details>
   </li>
@@ -621,7 +620,7 @@
 </section>
 
 <section class="chapter-end review" id="review">
-<header class="lesson-head"><span class="section-no">2.16</span><h2>Review questions</h2></header>
+<header class="lesson-head" id="interview"><span class="section-no">2.16</span><h2>Review questions</h2></header>
 <p>Try each question before expanding its solution.</p>
 <details><summary>1. When is a slow bus unavailable?</summary><p>Only when it fails a feasibility rule, such as no reachable service at the needed time. A slow but feasible bus can receive a positive probability.</p></details>
 <details><summary>2. What does a traveler’s random utility term represent?</summary><p>It represents influences missing from the evaluator’s systematic specification, including information or preferences the traveler may know well.</p></details>
@@ -643,16 +642,8 @@
 <details><summary>18. What can you conclude if an interval for candidate-minus-reference log loss spans zero?</summary><p>The interval is compatible with an improvement, no difference, or a deterioration. Even with a lower mean loss for the candidate, you need more evidence to establish a predictive advantage.</p></details>
 </section>
 
-<section class="chapter-end review" id="interview">
-<header class="lesson-head"><span class="section-no">2.17</span><h2>Interview practice</h2></header>
-<details><summary>How would you explain an alternative-specific constant to a planner?</summary><p>“It’s the baseline advantage of a mode at equal measured attributes, relative to a reference mode. It can absorb features the model missed, so I wouldn’t interpret it as one specific preference.”</p></details>
-<details><summary>When would you try nested logit after MNL?</summary><p>“I’d try it when the policy changes a set of close substitutes, such as bus and rail. I’d want a defensible grouping, enough jointly available alternatives, and evidence that it improves the predictions we need.”</p></details>
-<details><summary>How would you explain a simulated probability?</summary><p>“I draw plausible unobserved utilities, find the winner each time, and report how often each mode won. I can repeat the run with the same seed and use more draws to reduce simulation noise.”</p></details>
-<details><summary>Why might you keep nested logit when Probit has the lowest average loss?</summary><p>“If the paired difference is small and uncertain, the simpler analytical model is easier to run and explain. I’d keep Probit as a useful comparison for the dependence assumption.”</p></details>
-</section>
-
 <section class="chapter-end references" id="references">
-<header class="lesson-head"><span class="section-no">2.18</span><h2>References</h2></header>
+<header class="lesson-head"><span class="section-no">2.17</span><h2>References</h2></header>
 <ol>
  <li id="ref-train">Train, K. E. (2009). <cite>Discrete Choice Methods with Simulation</cite>, 2nd ed. Cambridge University Press. <a href="https://eml.berkeley.edu/books/choice2.html">Author’s edition and chapters</a></li>
  <li id="ref-logit">Train, K. E. (2009). <cite>Logit</cite>, Chapter 3. <a href="https://eml.berkeley.edu/books/choice2nd/Ch03_p34-75.pdf">Chapter PDF</a></li>

@@ -72,8 +72,7 @@
      <li><a href="#summary"><span class="nav-num">5.25</span>Chapter summary</a></li>
      <li><a href="#glossary"><span class="nav-num">5.26</span>Glossary</a></li>
      <li><a href="#review"><span class="nav-num">5.27</span>Review questions</a></li>
-     <li><a href="#interview"><span class="nav-num">5.28</span>Technical interview practice</a></li>
-     <li><a href="#references"><span class="nav-num">5.29</span>References</a></li>
+     <li><a href="#references"><span class="nav-num">5.28</span>References</a></li>
     </ol>
    </details>
   </li>
@@ -586,7 +585,7 @@
 </section>
 
 <section class="chapter-end review" id="review">
-<header class="lesson-head"><span class="section-no">5.27</span><h2>Review questions</h2></header>
+<header class="lesson-head" id="interview"><span class="section-no">5.27</span><h2>Review questions</h2></header>
 <details><summary>1. Distinguish the utility, decision and reporting units in a chain model.</summary><p>Each trip-mode pair has utility. A feasible vector of trip modes is jointly chosen for a tour, with potential further household coordination. The recorded mode is per trip.</p></details>
 <details><summary>2. Why does car–transit–car fail on Home–Work–Shop–Home?</summary><p>The car stays at work while the traveler rides to the shop. They cannot begin the final driving leg there.</p></details>
 <details><summary>3. What itinerary change can make a car–walk–walk–car sequence feasible?</summary><p>Add an explicit return to the workplace after the errand. The car stays parked there while the traveler walks out and back.</p></details>
@@ -617,17 +616,8 @@
 <details><summary>28. What changes when a constant of 2 is used on every trip rather than once on a three-trip tour?</summary><p>The utility contribution becomes 6. This changes the modeled relative advantage by 4 even before any other specification or scale differences.</p></details>
 </section>
 
-<section class="chapter-end review" id="interview">
-<header class="lesson-head"><span class="section-no">5.28</span><h2>Technical interview practice</h2></header>
-<details><summary>How would you debug an infeasible auto assignment?</summary><p>Trace the car and traveler through each departure and arrival. Check driver eligibility, service times, parked locations, reservation boundaries, and simultaneous commitments. Test one small itinerary with a known valid retrieval and one that should fail.</p></details>
-<details><summary>What makes the marginal value of a car a better allocation signal than the utility of driving?</summary><p>It accounts for what each person would do without the car. A high utility from driving can imply a small gain if transit is almost as attractive.</p></details>
-<details><summary>How would you test a dynamic vehicle allocator before using it in a regional model?</summary><p>Compare small cases with exhaustive enumeration, check adjacent and overlapping reservations, test zero and multiple vehicles, and confirm that alternatives with invalid intervals are rejected before optimization.</p></details>
-<details><summary>How would you compare two scenarios using a stochastic household model?</summary><p>Use common underlying random draws for matched households across scenarios, repeat independent pairs of population runs, and report the variation in paired differences separately from input and parameter uncertainty.</p></details>
-<details><summary>Which published result supports transferring a historical parameter directly into a new model?</summary><p>An in-sample fit statistic alone cannot do this. Compatibility of variables, scales, choice sets, data and behavioral mechanisms requires a specific case, followed by validation in the target context.</p></details>
-</section>
-
 <section class="chapter-end references" id="references">
-<header class="lesson-head"><span class="section-no">5.29</span><h2>References</h2></header>
+<header class="lesson-head"><span class="section-no">5.28</span><h2>References</h2></header>
 <ol>
 <li id="ref-modes">Miller, E. J., Roorda, M. J., &amp; Carrasco, J. A. (2005). <cite>A tour-based model of travel mode choice</cite>. Transportation, 32, 399–422. <a href="https://doi.org/10.1007/s11116-004-7962-3">DOI</a></li>
 <li id="ref-tasha">Miller, E. J., &amp; Roorda, M. J. (2003). <cite>Prototype model of household activity-travel scheduling</cite>. Transportation Research Record, 1831(1), 114–121. <a href="https://doi.org/10.3141/1831-13">DOI</a></li>

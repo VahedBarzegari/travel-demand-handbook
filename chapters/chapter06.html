@@ -79,8 +79,7 @@
      <li><a href="#summary"><span class="nav-num">6.31</span>Chapter summary</a></li>
      <li><a href="#glossary"><span class="nav-num">6.32</span>Glossary</a></li>
      <li><a href="#review"><span class="nav-num">6.33</span>Review questions</a></li>
-     <li><a href="#interview"><span class="nav-num">6.34</span>Technical interview practice</a></li>
-     <li><a href="#references"><span class="nav-num">6.35</span>References</a></li>
+     <li><a href="#references"><span class="nav-num">6.34</span>References</a></li>
     </ol>
    </details>
   </li>
@@ -754,7 +753,7 @@
 </section>
 
 <section class="chapter-end review" id="review">
-<header class="lesson-head"><span class="section-no">6.33</span><h2>Review questions</h2></header>
+<header class="lesson-head" id="interview"><span class="section-no">6.33</span><h2>Review questions</h2></header>
 <details><summary>1. Why does an activity simulator need a network assignment for regional forecasting?</summary><p>Individual decisions determine demand. Assignment loads those demands onto shared infrastructure to estimate flows and travel conditions, which can affect subsequent decisions.</p></details>
 <details><summary>2. Name two demand components that may sit outside household passenger simulation.</summary><p>Commercial truck movements and external trips are examples. Airport access may also be modeled separately.</p></details>
 <details><summary>3. How would you use traffic counts without validating on the same observations used to tune the model?</summary><p>Calibrate against a chosen subset and validate against separate screenlines, periods or sources. Match travel units and dates in both comparisons.</p></details>
@@ -792,17 +791,8 @@
 <details><summary>35. Can a work-plan milestone establish the released behavior of a new GTAModel version?</summary><p>A milestone states an intended deliverable. Released version documentation and model evidence establish what was implemented.</p></details>
 </section>
 
-<section class="chapter-end review" id="interview">
-<header class="lesson-head"><span class="section-no">6.34</span><h2>Technical interview practice</h2></header>
-<details><summary>How would you investigate a good regional auto share but bad freeway volumes?</summary><p>Check road person-to-vehicle conversion, external and truck demand, OD and departure-period splits, network coding, capacities, and screenlines. Verify assignment convergence separately.</p></details>
-<details><summary>When would you choose schedule-based transit assignment?</summary><p>When explicit departures, timed transfers, limited capacity per vehicle or service reliability matter and sufficiently detailed inputs are available.</p></details>
-<details><summary>What would you check before accepting a population synthesis output?</summary><p>Check common control totals and feasible support, household membership consistency, post-integerization margins, independent joint distributions and whether the donor sample covers rare groups.</p></details>
-<details><summary>How would you test a road assignment solver?</summary><p>Use an independently solved small network, check boundary solutions, path cost equality for used routes, demand conservation, numerical gaps and the objective along a trial direction.</p></details>
-<details><summary>How would you design a credible bus-lane forecast?</summary><p>Define a comparable base, code the correct road and transit changes, validate baseline demand and supply, monitor inner and outer convergence, and test policy conclusions across demand and reliability assumptions.</p></details>
-</section>
-
 <section class="chapter-end references" id="references">
-<header class="lesson-head"><span class="section-no">6.35</span><h2>References</h2></header>
+<header class="lesson-head"><span class="section-no">6.34</span><h2>References</h2></header>
 <ol>
 <li id="ref-tmg">Travel Modelling Group, University of Toronto. <cite>GTAModel V4 Introduction</cite>, documentation 1.6. <a href="https://tmg.utoronto.ca/doc/1.6/gtamodel/index.html">Official overview</a>.</li>
 <li id="ref-tmg-input">TMG. <cite>GTAModel V4.1.0 Input Directory</cite>, documentation 1.6. <a href="https://tmg.utoronto.ca/doc/1.6/gtamodel/user_guide/InputDirectory/v4.1.html">Input guide</a>.</li>

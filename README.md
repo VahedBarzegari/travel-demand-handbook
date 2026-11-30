@@ -15,8 +15,8 @@ Theme and the most recently reached section of each published chapter use browse
 - `chapters/chapter02.html` teaches random utility, MNL, Nested Logit, and Multinomial Probit with 15 interactive examples, 18 review questions and worked comparisons.
 - `chapters/chapter03.html` covers estimation, independent validation, elasticities, transit waiting, and benefit appraisal with 18 interactive examples, 23 review questions, and optional derivations.
 - `chapters/chapter04.html` covers activity generation, destination choice, TASHA scheduling, and the transition from schedules to trips and tours in 18 lessons, with 13 interactive examples and 23 review questions.
-- `chapters/chapter05.html` covers constrained trip-mode sequences, persistent random utility, household vehicle allocation, and simulated estimation in 24 lessons, with 12 interactive examples, 28 review questions, and 5 technical interview questions.
-- `chapters/chapter06.html` covers population synthesis, road and transit assignment, reliability, regional feedback, and the documented GTAModel and GGHM architectures in 30 lessons, with 20 interactive examples, 35 review questions, and 5 technical interview questions.
+- `chapters/chapter05.html` covers constrained trip-mode sequences, persistent random utility, household vehicle allocation, and simulated estimation in 24 lessons, with 12 interactive examples, and 28 review questions.
+- `chapters/chapter06.html` covers population synthesis, road and transit assignment, reliability, regional feedback, and the documented GTAModel and GGHM architectures in 30 lessons, with 20 interactive examples, and 35 review questions.
 - `chapters/chapter07.html` follows the frozen simulator from activity requests to independent reserved evaluation in 17 lessons, with eight offline explorers and seven review questions.
 - `chapters/chapter08.html` and `chapters/chapter09.html` are coming-soon pages.
 - `assets/css/style.css` defines the shared layout, theme variables, mobile styles and print rules.
