@@ -1,6 +1,6 @@
 # Travel Demand Modeling Handbook
 
-**Travel Demand Modeling: From Discrete Choice Theory to Activity-Based Microsimulation** is a standalone graduate-level textbook. Its [table of contents](index.html#contents) has three parts and nine chapters. Chapters 01–07 are complete. Chapters 08–09 are linked placeholders.
+**Travel Demand Modeling: From Discrete Choice Theory to Activity-Based Microsimulation** is a standalone graduate-level textbook. Its [table of contents](index.html#contents) has three parts and eight chapters. Chapters 01–07 are complete. Chapter 08 is a linked placeholder.
 
 ## Open the handbook
 
@@ -18,7 +18,7 @@ Theme and the most recently reached section of each published chapter use browse
 - `chapters/chapter05.html` covers constrained trip-mode sequences, persistent random utility, household vehicle allocation, and simulated estimation in 24 lessons, with 12 interactive examples, and 28 review questions.
 - `chapters/chapter06.html` covers population synthesis, road and transit assignment, reliability, regional feedback, and the documented GTAModel and GGHM architectures in 30 lessons, with 20 interactive examples, and 35 review questions.
 - `chapters/chapter07.html` follows the frozen simulator from activity requests to independent reserved evaluation in 17 lessons, with eight offline explorers and seven review questions.
-- `chapters/chapter08.html` and `chapters/chapter09.html` are coming-soon pages.
+- `chapters/chapter08.html` is a coming-soon page.
 - `assets/css/style.css` defines the shared layout, theme variables, mobile styles and print rules.
 - `assets/js/main.js` initializes shared controls and Chapter 01 examples. `assets/js/chapter02.js` supplies Chapter 02’s probability and simulation examples. `assets/js/chapter03.js` supplies the estimation, evaluation, waiting-time, and appraisal examples. `assets/js/chapter04.js` supplies the activity generation, location choice, and scheduling examples. `assets/js/chapter05.js` supplies the mode sequence, vehicle allocation, and simulation examples. `assets/js/chapter06.js` supplies the regional modeling and assignment examples. Calculation functions run independently of the document.
 - `assets/js/chapter07-data.js` provides the example data used by the Chapter 07 explorers in `assets/js/chapter07.js`.
