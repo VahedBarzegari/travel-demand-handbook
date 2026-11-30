@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Model Estimation, Calibration, and Validation · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/chapter03.js" defer></script>
+</head>
+<body data-chapter="3">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li><a href="chapter01.html"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></a></li>
+  <li><a href="chapter02.html"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></a></li>
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation</span></summary>
+    <ol class="section-rail" aria-label="Chapter 03 sections">
+     <li><a href="#estimation-calibration"><span class="nav-num">3.1</span>Estimation, Calibration, and Validation</a></li>
+     <li><a href="#choice-data"><span class="nav-num">3.2</span>Data Requirements for Model Estimation</a></li>
+     <li><a href="#likelihood"><span class="nav-num">3.3</span>Maximum Likelihood Estimation</a></li>
+     <li><a href="#optimization"><span class="nav-num">3.4</span>Numerical Optimization and Parameter Identification</a></li>
+     <li><a href="#inference"><span class="nav-num">3.5</span>Statistical Inference and Parameter Interpretation</a></li>
+     <li><a href="#fit-and-prediction"><span class="nav-num">3.6</span>Model Fit and Predictive Performance</a></li>
+     <li><a href="#validation"><span class="nav-num">3.7</span>Independent Validation and Generalization</a></li>
+     <li><a href="#elasticity"><span class="nav-num">3.8</span>Demand Elasticity</a></li>
+     <li><a href="#mnl-elasticity"><span class="nav-num">3.9</span>Deriving Elasticities in Multinomial Logit</a></li>
+     <li><a href="#value-of-time"><span class="nav-num">3.10</span>Value of Travel Time</a></li>
+     <li><a href="#generalized-cost"><span class="nav-num">3.11</span>Disaggregated Travel Time and Generalized Cost</a></li>
+     <li><a href="#transit-wait"><span class="nav-num">3.12</span>Transit Frequency, Headway Variability, and Waiting Time</a></li>
+     <li><a href="#scenarios"><span class="nav-num">3.13</span>Scenario Analysis and Policy Sensitivity</a></li>
+     <li><a href="#consumer-surplus"><span class="nav-num">3.14</span>Consumer Surplus and Economic Welfare</a></li>
+     <li><a href="#rule-of-half"><span class="nav-num">3.15</span>The Rule of Half</a></li>
+     <li><a href="#logsum-welfare"><span class="nav-num">3.16</span>Logsum-Based Welfare Measurement</a></li>
+     <li><a href="#appraisal"><span class="nav-num">3.17</span>From User Benefits to Investment Appraisal</a></li>
+     <li><a href="#summary"><span class="nav-num">3.18</span>Chapter summary</a></li>
+     <li><a href="#glossary"><span class="nav-num">3.19</span>Glossary</a></li>
+     <li><a href="#review"><span class="nav-num">3.20</span>Review questions</a></li>
+     <li><a href="#references"><span class="nav-num">3.21</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li><a href="chapter04.html"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter05.html"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li><a href="chapter07.html"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 03</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero">
+ <div class="chapter-hero-copy">
+  <p class="eyebrow">Chapter 03</p>
+  <h1>Model Estimation, Calibration, and Validation</h1>
+  <p>Fit models to travel choices, test their predictions, and measure the benefits of changes in service.</p>
+ </div>
+ <img class="hero-figure" src="../assets/figures/estimation-and-appraisal.svg" width="466" height="350" alt="An illustrative likelihood curve and a shaded user-benefit area">
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>You’ll fit a mode choice model, read the uncertainty around its estimates, and check its forecasts on independent choices. Worked examples show how time and fares affect demand, why irregular bus service makes people wait longer, and how to translate modeled changes into user benefits. Optional derivations develop the mathematics behind the examples.</p>
+</section>
+<article class="chapter-article" aria-label="Model Estimation, Calibration, and Validation">
+<section class="lesson" id="estimation-calibration">
+<header class="lesson-head"><span class="section-no">3.1</span><h2>Estimation, Calibration, and Validation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Decide whether a mismatch calls for a data audit, model respecification, calibration, or independent validation.</p>
+<p><strong>Estimation</strong> infers behavioral parameters from observed or elicited choices. Model <strong>specification</strong> determines the alternatives, variables, utility functions and error structure. Estimation then assigns values to the unknown coefficients in that specification. <strong>Calibration</strong> adjusts selected elements to improve agreement with specified targets in the application area. <strong>Validation</strong> independently assesses the resulting model with data or responses it did not use for fitting or calibration.</p>
+<p class="example"><strong>Hypothetical example</strong> A base-year model predicts 44% transit use in a corridor where a survey suggests 50%. Before adjusting the model, check survey weights and comparable trip definitions, travel times and fares, and who could reach or use each mode. If the model gives someone a car they cannot use, raising transit utility hides the issue. Also investigate whether the utility is missing a relevant term such as access walking or transfers.</p>
+<p>When a residual difference remains, analysts often calibrate an alternative-specific constant (ASC) first. It shifts baseline relative utility while preserving the direct time and cost slopes. The resulting change in baseline probabilities can still change elasticities. Changing a time coefficient changes how utility responds to minutes as well as the baseline shares. A base-year model reconstructs conditions in the reference year. Forecast-year application changes population, land use or service assumptions and relies on explicit judgments about which behavioral parameters transfer. <a class="citation" href="#ref-ortuzar">Ortúzar and Willumsen</a></p>
+<p>With equal base probabilities for two modes, their utility difference is zero. When transit is five minutes slower and time and the transit ASC are the only utility differences, the matching constant solves <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>+</mo><mn>5</mn><msub><mi>β</mi><mi>T</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\alpha+5\beta_T=0</annotation></semantics></math>. The same constant is then carried into the faster-service scenario.</p>
+<div class="demo" data-method-demo="calibration-controls" aria-labelledby="demo-calibration-controls">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-calibration-controls">Match a base share, then test a service change</h3></div>
+ <p class="demo-intro">Change the transit constant and time slope separately. The last row shows each slope after matching a hypothetical 50% base share.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Diagnose the source of a mismatch before deciding whether to change data, specification or parameters.</p>
+<p class="misconception"><strong>Common misconception</strong> Two models with the same calibrated mode share must predict the same response to faster service. The exercise checks this directly.</p>
+</section>
+
+<section class="lesson" id="choice-data">
+<header class="lesson-head"><span class="section-no">3.2</span><h2>Data Requirements for Model Estimation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Assemble a choice dataset containing feasible alternatives, their attributes, the observed choice, and the survey design fields.</p>
+<p>A chooser identifier distinguishes decision occasions. A person and household identifier connect choices to household resources and demographics and allow related observations to stay together. Record the available alternatives, the choice actually made, and the time, cost and other attributes of every feasible option. An unchosen feasible option is a counterfactual from the traveler’s perspective. Its attributes determine the alternatives against which the chosen option competed.</p>
+<p>In <strong>wide</strong> data, each choice occasion is one row with mode-specific attributes in separate columns. In <strong>long</strong> data, a row identifies the choice occasion and its alternative, with explicit availability and chosen flags. For a valid observed decision, exactly one available option is chosen. Survey expansion weights represent how many population choices or people each record stands for, depending on the survey design. A chooser’s weight appears on every alternative row in long format; apply it once to that choice’s likelihood or score.</p>
+<p>A and B belong to a one-car household. Only A has access to the car at the time of their choice. C belongs to a different household and has car access. The household identifier lets the analyst retain this grouping during validation and inference.</p>
+<div class="demo" data-method-demo="choice-data" aria-labelledby="demo-choice-data">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-choice-data">Inspect the same choices in two formats</h3></div>
+ <p class="demo-intro">Chooser B has no car available for this decision. Choosers A and C can choose either car or bus.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Revealed preference data record choices people actually made under existing conditions. Stated preference data ask people to choose among designed hypothetical offers, which can vary a fare or service beyond what has been observed. Their error scales and potential biases can differ. Missing time for an available mode calls for investigation, a documented imputation or a justified exclusion. A blank for an unavailable mode can be appropriate. If unavailable and missing are conflated, the feasible set changes.</p>
+<p class="example"><strong>Hypothetical example</strong> Retrieve both car and bus times for a bus rider’s origin, destination and departure period. Using only that rider’s observed bus time can bias the comparison. Restricting the survey to park-and-ride users creates selection bias for a citywide application. A smartcard record created after boarding can leak the chosen mode into the inputs. Measurement error in forecastable times or in fares paid can distort the fitted trade-offs. <a class="citation" href="#ref-ben">Ben-Akiva and Lerman</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Estimation compares the chosen alternative with the alternatives that could have been chosen.</p>
+<p class="misconception"><strong>Common misconception</strong> The only time an analyst needs is the reported time on the chosen mode. The likelihood depends on the full available set.</p>
+</section>
+
+<section class="lesson" id="likelihood">
+<header class="lesson-head"><span class="section-no">3.3</span><h2>Maximum Likelihood Estimation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Build the likelihood for several observed choices and derive the objective for MNL.</p>
+<p>Suppose each fitted model assigns a probability to what each traveler did. A good explanation makes the observed choices collectively plausible. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math> index the <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> choice occasions, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mi>n</mi></msub><annotation encoding="application/x-tex">y_n</annotation></semantics></math> be the observed alternative, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝛉</mi><annotation encoding="application/x-tex">\boldsymbol{\theta}</annotation></semantics></math> be the parameter vector. Conditional on the recorded inputs and independent choice observations, the joint probability of the observed sequence is the product of the individual probabilities.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∏</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L(\boldsymbol{\theta})=\prod_{n=1}^{N}P_{n,y_n}(\boldsymbol{\theta})</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>L</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munderover><mo>∑</mo><mrow><mi>n</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\ell(\boldsymbol{\theta})=\ln L(\boldsymbol{\theta})=\sum_{n=1}^{N}\ln P_{n,y_n}(\boldsymbol{\theta})</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>𝛉</mi><mo accent="true">̂</mo></mover><mo>=</mo><munder><mi mathvariant="normal">arg max</mi><mi>𝛉</mi></munder><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widehat{\boldsymbol{\theta}}=\operatorname*{arg\,max}_{\boldsymbol{\theta}}\ell(\boldsymbol{\theta})</annotation></semantics></math>
+</div>
+<p>Many small probabilities can make the product underflow to zero in a computer. Adding log probabilities avoids that product. Because the natural logarithm is strictly increasing for positive inputs, maximizing either objective gives the same parameter vector. In MNL, take the log of the chosen probability and subtract the log of its denominator from the chosen utility. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>n</mi></msub><annotation encoding="application/x-tex">A_n</annotation></semantics></math> for the feasible set and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝛃</mi><annotation encoding="application/x-tex">\boldsymbol{\beta}</annotation></semantics></math> for the parameters in the utilities.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\ln P_{n,y_n}=V_{n,y_n}-\ln\!\left(\sum_{j\in A_n}\mathrm{e}^{V_{nj}}\right)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛃</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>V</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo>−</mo><mi mathvariant="normal">ln</mi><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\ell(\boldsymbol{\beta})=\sum_n\left[V_{n,y_n}-\ln\!\left(\sum_{j\in A_n}\mathrm{e}^{V_{nj}}\right)\right]</annotation></semantics></math>
+</div>
+<p>A stable logsum calculation subtracts the largest utility before exponentiating, then adds it back outside the log. Calculate the log probability directly from that expression when probabilities are very small. <a class="citation" href="#ref-train-logit">Train, Chapter 3</a> <a class="citation" href="#ref-train-opt">Train, Chapter 8</a></p>
+<p class="example"><strong>Hypothetical example</strong> Six travelers face car and transit, both available. Their transit-minus-car time differences in minutes are −15, −8, −3, 5, 10 and 16. Their choices are transit, transit, car, transit, car and car. Begin with just a time coefficient of −0.05 per minute and equal constants. Traveler 1’s utility difference is 0.75, and the binary logit gives a transit probability of 0.6792. Traveler 3’s chosen car probability is 0.4626. The six chosen probabilities, in order, are 0.6792, 0.5987, 0.4626, 0.4378, 0.6225 and 0.6900. Their product is about 0.035368 and the sum of their logs is −3.34196. At zero time sensitivity the chosen probabilities are all one-half, giving likelihood 0.015625 and log-likelihood −4.15888. The likelihood rises for the first coefficient even though some choices become less probable.</p>
+<div class="demo" data-method-demo="likelihood" aria-labelledby="demo-likelihood">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-likelihood">Calculate the likelihood traveler by traveler</h3></div>
+ <p class="demo-intro">Adjust the time coefficient and inspect each chosen probability before taking the product or summing its logs.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> The fitting criterion rewards probability assigned to each realized choice and accounts for the other feasible options.</p>
+<p class="misconception"><strong>Common misconception</strong> Maximum likelihood maximizes the number of correctly classified choices. Two models with the same winners can give very different chosen probabilities.</p>
+</section>
+
+<section class="lesson" id="optimization">
+<header class="lesson-head"><span class="section-no">3.4</span><h2>Numerical Optimization and Parameter Identification</h2></header>
+<p class="objective"><strong>Learning objective</strong> Read a likelihood surface and recognize when data identify the coefficients that an algorithm is trying to fit.</p>
+<p>The <strong>objective function</strong> assigns a score to a parameter vector. The <strong>gradient</strong>, called the score for a log-likelihood, points toward local increase. The <strong>Hessian</strong> is the matrix of second derivatives that describes local curvature. Gradient ascent uses steps along the score. Descent on negative log-likelihood solves the equivalent minimization problem. A line search adjusts step lengths to improve the objective.</p>
+<div class="demo" data-method-demo="one-surface" aria-labelledby="demo-one-surface">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-one-surface">Find the maximum with one coefficient</h3></div>
+ <p class="demo-intro">Move the time coefficient on the six-choice likelihood surface. Its maximum solves the score equation with the cost coefficient fixed at zero.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>With both time and cost free, a steeper time penalty can sometimes offset a weaker cost penalty. A long ridge makes many combinations fit almost equally well. Check the direction of the score, improve the specification or data where possible, and use substantive bounds only with a rationale. For a finite optimum, linear MNL log-likelihood is concave. With a full-rank design in utility differences, the optimum is unique. More general objectives may have local optima, so starting values and comparison across runs matter. Check the size of the score, step and objective change, and consider active bounds when diagnosing convergence.</p>
+<div class="demo" data-method-demo="two-surface" aria-labelledby="demo-two-surface">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-two-surface">Explore joint time and cost estimation</h3></div>
+ <p class="demo-intro">This extends the same choices with transit-minus-car cost differences of −2, −1, −1, −2, +1 and −2 dollars.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<details class="method-advanced"><summary>Optional derivation and optimization mechanics</summary>
+ <p>For linear utility <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>=</mo><msubsup><mi>𝐱</mi><mrow><mi>n</mi><mi>j</mi></mrow><mi>𝖳</mi></msubsup><mi>𝛃</mi></mrow><annotation encoding="application/x-tex">V_{nj}=\mathbf{x}_{nj}^{\mathsf{T}}\boldsymbol{\beta}</annotation></semantics></math>, the derivative of the chosen utility is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐱</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><annotation encoding="application/x-tex">\mathbf{x}_{n,y_n}</annotation></semantics></math>. Differentiate the logsum using the chain rule. Each exponential derivative supplies a feature vector, and division by the sum gives its choice probability.</p>
+ <div class="formula choice-equations">
+ <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>𝛃</mi></msub><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup><msub><mi>𝐱</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></mrow><mrow><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\nabla_{\boldsymbol{\beta}}\ln\!\sum_{j\in A_n}\mathrm{e}^{V_{nj}}=\frac{\sum_{j\in A_n}\mathrm{e}^{V_{nj}}\mathbf{x}_{nj}}{\sum_{j\in A_n}\mathrm{e}^{V_{nj}}}</annotation></semantics></math>
+ <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>∇</mi><mi>𝛃</mi></msub><mi>ℓ</mi><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mrow><mo stretchy="true" form="prefix">[</mo><msub><mi>𝐱</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo>−</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msub><mi>P</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><msub><mi>𝐱</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\nabla_{\boldsymbol{\beta}}\ell=\sum_n\left[\mathbf{x}_{n,y_n}-\sum_{j\in A_n}P_{nj}\mathbf{x}_{nj}\right]</annotation></semantics></math>
+ </div>
+ <p>The score compares the observed attributes with their probability-weighted expectation. For a finite interior optimum the summed differences are zero. Newton–Raphson solves the local quadratic problem by subtracting the inverse Hessian times the score, typically with step checks. BFGS approximates curvature from successive changes in the score. L-BFGS stores a bounded history rather than a full dense matrix. A bound can produce a legitimate solution at the boundary where the raw score need not vanish. <a class="citation" href="#ref-train-opt">Train, Chapter 8</a></p>
+</details>
+<p class="example"><strong>Hypothetical example</strong> If fares and in-vehicle times always change in the same proportion, a single sample may identify their combined effect. It cannot identify two separate slopes in that direction of the design. Utility terms common to every option cancel. Disconnected sets of co-offered modes can fail to anchor their relative constants. Rare choices produce weak information, and perfect prediction can make an unbounded coefficient improve the fit without a finite maximum. Normalize utility location and scale before optimizing.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Use the choice design and curvature to assess identification. Algorithmic stopping alone answers a numerical question.</p>
+<p class="misconception"><strong>Common misconception</strong> Optimizer convergence proves the parameters are well determined and useful for policy. Check identification and validate behavior separately.</p>
+</section>
+
+<section class="lesson" id="inference">
+<header class="lesson-head"><span class="section-no">3.5</span><h2>Statistical Inference and Parameter Interpretation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret a coefficient, its standard error and its plausible behavioral meaning.</p>
+<p>A standard error estimates the repeated-sample variability of an estimate. The parameter covariance matrix gives squared standard errors on its diagonal and joint variation off it. A large covariance matters when combining two coefficients. A 95% confidence interval is generated by a procedure designed for 95% coverage under repeated sampling and its assumptions. For a regular scalar estimate, a Wald test compares its distance from the hypothesized value to its standard error.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mfrac><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo>−</mo><msub><mi>β</mi><mn>0</mn></msub></mrow><mrow><mrow><mi mathvariant="normal">SE</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">z=\frac{\widehat{\beta}-\beta_0}{\operatorname{SE}(\widehat{\beta})}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>β</mi><mo accent="true">̂</mo></mover><mspace width="0.222em"></mspace><mo>±</mo><mspace width="0.222em"></mspace><mn>1.96</mn><mspace width="0.167em"></mspace><mrow><mi mathvariant="normal">SE</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mover><mi>β</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\widehat{\beta}\ \pm\ 1.96\,\operatorname{SE}(\widehat{\beta})</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> A time coefficient of −0.050 with SE 0.018 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≈</mo><mi>−</mi><mn>2.78</mn></mrow><annotation encoding="application/x-tex">z\approx -2.78</annotation></semantics></math> against zero and a 95% interval of about [−0.085, −0.015]. To assess practical importance, ask how the plausible slope range affects a concrete change, such as a five-minute saving. A significant association alone does not establish causality.</p>
+<div class="demo" data-method-demo="uncertainty" aria-labelledby="demo-uncertainty">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-uncertainty">Read an estimate and its uncertainty</h3></div>
+ <p class="demo-intro">Adjust a coefficient and standard error to see when a two-sided Wald interval crosses zero.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<details class="method-advanced"><summary>Optional covariance and resampling details</summary>
+ <p>Under a correctly specified independent likelihood and regular identification, estimate asymptotic covariance by the inverse negative Hessian of the summed log-likelihood at the estimate. The square roots of its diagonal entries are standard errors.</p>
+ <div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi mathvariant="normal">Cov</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mrow><mo stretchy="true" form="prefix">[</mo><mi>−</mi><msup><mi>∇</mi><mn>2</mn></msup><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mover><mi>𝛃</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mo stretchy="true" form="postfix">]</mo></mrow><mrow><mi>−</mi><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">\widehat{\operatorname{Cov}}(\widehat{\boldsymbol{\beta}})=\left[-\nabla^2\ell(\widehat{\boldsymbol{\beta}})\right]^{-1}</annotation></semantics></math></div>
+ <p>A sandwich estimator uses the estimated variation of the score, with curvature on both sides. Observation-robust form permits some likelihood misspecification under independence but still requires the target and estimating conditions to be appropriate. Trips or tours from one household can be correlated. A household-clustered estimator first sums scores within each household and uses variation across independent households. A bootstrap instead resamples the relevant independent units, refits the model and uses the distribution of estimates. Preserve full household records and the survey design where relevant. Few clusters or weak identification complicate these approximations. <a class="citation" href="#ref-cgm">Cameron and Miller</a></p>
+</details>
+<p>Time and cost slopes are ordinarily negative when defined as burdens. A positive time coefficient might reflect omitted route quality, errors in the units, or simultaneous selection of slow but attractive routes. A fare may be correlated with service quality or an unobserved cause of choosing the mode, a form of endogeneity. Closely correlated measured predictors can also make signs and magnitudes unstable. Diagnose these mechanisms before interpreting a coefficient as a behavioral effect.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Report uncertainty alongside the coefficient and distinguish statistical evidence from practical size and causality.</p>
+<p class="misconception"><strong>Common misconception</strong> A small p-value makes a surprising sign behaviorally credible. It measures evidence against a stated null under particular assumptions.</p>
+</section>
+
+<section class="lesson" id="fit-and-prediction">
+<header class="lesson-head"><span class="section-no">3.6</span><h2>Model Fit and Predictive Performance</h2></header>
+<p class="objective"><strong>Learning objective</strong> Separate fit to estimation choices from the quality of predictions on held-out choices.</p>
+<p>Log-likelihood rewards high probability on realized choices. McFadden’s pseudo-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mn>2</mn></msup><annotation encoding="application/x-tex">R^2</annotation></semantics></math> compares it with a specified reference, such as a model with constants alone and the same availability and weights. It is a relative likelihood improvement and does not quantify the variance explained. Information criteria compare maximum fits with penalties for the number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> of estimated parameters. Conventional BIC below uses the number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> of independent choice occasions. Complex survey and dependent likelihood designs need specialized treatment.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo>=</mo><munder><mo>∑</mo><mi>n</mi></munder><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub><mo>,</mo><mspace width="2.0em"></mspace><msup><mi>ρ</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn><mo>−</mo><mfrac><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi></mrow></msub><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">e</mi></mrow></msub></mfrac></mrow><annotation encoding="application/x-tex">\ell=\sum_n\ln P_{n,y_n},\qquad \rho^2=1-\frac{\ell_{\mathrm{model}}}{\ell_{\mathrm{reference}}}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">A</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>2</mn><mi>ℓ</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">I</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mi>k</mi><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mi>N</mi><mo>−</mo><mn>2</mn><mi>ℓ</mi></mrow><annotation encoding="application/x-tex">\mathrm{AIC}=2k-2\ell,\qquad \mathrm{BIC}=k\ln N-2\ell</annotation></semantics></math>
+</div>
+<p><strong>Accuracy</strong> counts the highest-probability prediction matching the chosen alternative. A <strong>confusion matrix</strong> records actual and predicted classes so that errors on a minority alternative remain visible. Mean log loss measures the negative log probability assigned to the realized choice. The multiclass Brier score compares the whole probability vector with the observed zero–one indicators <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">y_{nj}</annotation></semantics></math>. Lower log loss and Brier are better. The Brier convention here sums across classes before averaging over choices.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">g</mi><mspace width="0.222em"></mspace><mi mathvariant="normal">l</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">s</mi></mrow><mo>=</mo><mi>−</mi><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><msub><mi>P</mi><mrow><mi>n</mi><mo>,</mo><msub><mi>y</mi><mi>n</mi></msub></mrow></msub></mrow><annotation encoding="application/x-tex">\mathrm{Log\ loss}=-\frac{1}{N}\sum_n\ln P_{n,y_n}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">r</mi></mrow><mo>=</mo><mfrac><mn>1</mn><mi>N</mi></mfrac><munder><mo>∑</mo><mi>n</mi></munder><munder><mo>∑</mo><mi>j</mi></munder><mo stretchy="false" form="prefix">(</mo><msub><mi>P</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>y</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><msup><mo stretchy="false" form="postfix">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">\mathrm{Brier}=\frac{1}{N}\sum_n\sum_j(P_{nj}-y_{nj})^2</annotation></semantics></math>
+</div>
+<div class="demo" data-method-demo="evaluation" aria-labelledby="demo-evaluation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-evaluation">Compare scores with the right sample</h3></div>
+ <p class="demo-intro">Switch between fitted models on the six estimation choices and probability forecasts on eight separate held-out choices.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="example"><strong>Hypothetical example</strong> Two models can both predict car as the winner on a transit choice. Assigning that realized transit choice 40% or 1% counts as one classification error in either case, but log losses are about 0.92 and 4.61 nats. Probability calibration asks whether options predicted at, for example, roughly 30% actually occur around 30% among comparable cases. A reliability diagram plots mean forecast probability against observed frequency for each group. Show group sizes and check each relevant alternative.</p>
+<div class="demo" data-method-demo="reliability" aria-labelledby="demo-reliability">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-reliability">Read a probability calibration diagram</h3></div>
+ <p class="demo-intro">The same 100 outcomes are grouped into five equal-size sets. Compare moderate and more extreme forecasts for those groups.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<details class="method-advanced"><summary>Optional likelihood-ratio testing</summary>
+ <p>For regular nested maximum-likelihood models, the statistic is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false" form="prefix">(</mo><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">u</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo>−</mo><msub><mi>ℓ</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">2(\ell_{\mathrm{unrestricted}}-\ell_{\mathrm{restricted}})</annotation></semantics></math>. Compare it to a chi-squared reference with degrees of freedom equal to the independent restrictions. This requires regular identification and an interior null, among other assumptions. Boundary parameters can change the reference distribution. Nonnested comparisons do not use this ordinary test. Use a common estimation sample, available alternatives, likelihood definition and weighting; compare held-out predictions separately. <a class="citation" href="#ref-boundary">Self and Liang</a></p>
+</details>
+<p class="takeaway"><strong>Key takeaway</strong> Report probability quality and class-specific errors as well as accuracy, and name the sample and benchmark behind each measure.</p>
+<p class="misconception"><strong>Common misconception</strong> The specification with the best training likelihood will forecast best. Test it on data that informed neither fitting nor selection.</p>
+</section>
+
+<section class="lesson" id="validation">
+<header class="lesson-head"><span class="section-no">3.7</span><h2>Independent Validation and Generalization</h2></header>
+<p class="objective"><strong>Learning objective</strong> Design independent checks at the choice, network and behavioral-response levels.</p>
+<p>Use training data to fit parameters, validation data to select a specification or tune it, and a test set for a final assessment. Holdout evaluation makes one split. Cross-validation rotates the held-out folds. When several trips come from one household, use <strong>grouped cross-validation</strong> so the entire household stays together. In nested cross-validation, the inner folds select the specification and the untouched outer folds assess the selection procedure. Keep preprocessing and any calibration based on outcome data inside the relevant training groups.</p>
+<p><strong>Overfitting</strong> captures idiosyncrasies of training choices. <strong>Underfitting</strong> fails to capture stable structure even in training. Both can cause poor independent forecasts. Temporal transferability asks whether the model is useful in a later period. Spatial transferability asks whether it applies in a different area. A newer network and synthetic population provide new inputs, but behavior can change as work patterns, parking rules, fares, perceived safety or alternatives evolve.</p>
+<div class="table-wrap"><table class="content-table"><caption>Three kinds of validation evidence</caption><thead><tr><th scope="col">Check</th><th scope="col">Question and example</th></tr></thead><tbody>
+<tr><th scope="row">Structural</th><td>Can the result occur under the stated rules? Probabilities sum to one, feasible itineraries fit the schedule, and trips do not use unavailable vehicles.</td></tr>
+<tr><th scope="row">Predictive</th><td>How well do forecasts match independent measurements? Check choices, mode shares, activity participation, trips and tours, departure time distributions, OD flows, demographic subgroups, road counts and transit route or station counts.</td></tr>
+<tr><th scope="row">Behavioral</th><td>Is the response to policy plausible and supported independently? Compare responses to service changes, using a credible before-and-after design or other evidence where available.</td></tr>
+</tbody></table></div>
+<div class="demo" data-method-demo="spatial-validation" aria-labelledby="demo-spatial-validation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-spatial-validation">Find the error hidden by the regional total</h3></div>
+ <p class="demo-intro">Both forecasts carry 1,000 boardings. Compare how they distribute those boardings across three stations.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Validate at the level of the question. Regional totals, local distribution and policy responses require different evidence.</p>
+<p class="misconception"><strong>Common misconception</strong> A correct regional total proves the model will place riders at the right stations. The table shows why a spatial check is necessary.</p>
+</section>
+
+<section class="lesson" id="elasticity">
+<header class="lesson-head"><span class="section-no">3.8</span><h2>Demand Elasticity</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret sensitivity as a dimensionless ratio and choose between point and arc measures.</p>
+<p>Elasticity answers a relative question: how much does demand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math> change in percentage terms for a one-percent change in an attribute <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>? A small elasticity can accompany a large absolute change when initial demand is large. The <strong>own elasticity</strong> of bus demand with respect to bus fare concerns the same alternative. A <strong>cross elasticity</strong> describes another alternative’s demand, such as car demand with respect to bus fare.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>Q</mi><mo>,</mo><mi>x</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>∂</mi><mi>Q</mi></mrow><mrow><mi>∂</mi><mi>x</mi></mrow></mfrac><mfrac><mi>x</mi><mi>Q</mi></mfrac></mrow><annotation encoding="application/x-tex">E_{Q,x}=\frac{\partial Q}{\partial x}\frac{x}{Q}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">c</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>Q</mi><mn>1</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>−</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">[</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>0</mn></msub><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mn>2</mn><mo stretchy="false" form="postfix">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">E_{\mathrm{arc}}=\frac{(Q_1-Q_0)/[(Q_1+Q_0)/2]}{(x_1-x_0)/[(x_1+x_0)/2]}</annotation></semantics></math>
+</div>
+<p>The point measure is local. The arc measure uses the midpoints of two scenario endpoints and summarizes a finite change. Its denominator requires different attribute levels and meaningful nonzero midpoints. An individual probability elasticity describes one chooser’s probability. An aggregate demand elasticity describes expected trips across choosers, with different baselines and availability.</p>
+<p class="example"><strong>Hypothetical example</strong> A share rising from 20% to 25% increases by five percentage points or 25% relative to its original value. If a fare falls from $3 to $2 and demand rises from 1,000 to 1,200, the midpoint elasticity is approximately −0.455. Use the same interval and the same units for the two scenario endpoints.</p>
+<p class="takeaway"><strong>Key takeaway</strong> State the affected demand, the changing attribute and the reference point or endpoints.</p>
+<p class="misconception"><strong>Common misconception</strong> An increase of five percentage points means a five-percent increase. The relative increase depends on the starting value.</p>
+</section>
+
+<section class="lesson" id="mnl-elasticity">
+<header class="lesson-head"><span class="section-no">3.9</span><h2>Deriving Elasticities in Multinomial Logit</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive own and cross MNL sensitivities and compare them with finite scenario changes.</p>
+<p>Consider a time change to bus only, with other attributes and available modes held fixed. More bus time lowers bus utility if the time coefficient is negative. The bus probability falls and the probability of other available modes rises. Start with general mode <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> denote the sum of all offered exponential utilities, and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> denote a different mode.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>=</mo><msub><mi>α</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>i</mi></msub><mo>+</mo><msub><mi>β</mi><mi>C</mi></msub><msub><mi>C</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">V_i=\alpha_i+\beta_T T_i+\beta_C C_i</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>A</mi></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>P</mi><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi></mfrac></mrow><annotation encoding="application/x-tex">D=\sum_{j\in A}\mathrm{e}^{V_j},\qquad P_i=\frac{\mathrm{e}^{V_i}}{D}</annotation></semantics></math>
+</div>
+<p>When differentiating with respect to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mi>i</mi></msub><annotation encoding="application/x-tex">V_i</annotation></semantics></math>, both the numerator of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math> and the denominator <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> have derivative <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><annotation encoding="application/x-tex">\mathrm{e}^{V_i}</annotation></semantics></math>. Apply the quotient rule and divide by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>D</mi><mn>2</mn></msup><annotation encoding="application/x-tex">D^2</annotation></semantics></math> term by term. For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math>, its numerator stays fixed, so only the denominator contributes. The final step identifies each exponential divided by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>D</mi><annotation encoding="application/x-tex">D</annotation></semantics></math> as a probability.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><msub><mi>P</mi><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>V</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mfrac><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi><mo>−</mo><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup></mrow><msup><mi>D</mi><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\frac{\partial P_i}{\partial V_i}=\frac{\mathrm{e}^{V_i}D-\mathrm{e}^{V_i}\mathrm{e}^{V_i}}{D^2}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi></mfrac><mo>−</mo><msup><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mn>2</mn></msup><mo>=</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">=\frac{\mathrm{e}^{V_i}}{D}-\left(\frac{\mathrm{e}^{V_i}}{D}\right)^2=P_i(1-P_i)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><msub><mi>P</mi><mi>j</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>V</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mi>−</mi><mfrac><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup></mrow><msup><mi>D</mi><mn>2</mn></msup></mfrac><mo>=</mo><mi>−</mi><msub><mi>P</mi><mi>j</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\frac{\partial P_j}{\partial V_i}=-\frac{\mathrm{e}^{V_j}\mathrm{e}^{V_i}}{D^2}=-P_jP_i</annotation></semantics></math>
+</div>
+<p>The chain rule multiplies each derivative by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>∂</mi><msub><mi>V</mi><mi>i</mi></msub><mi>/</mi><mi>∂</mi><msub><mi>T</mi><mi>i</mi></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub></mrow><annotation encoding="application/x-tex">\partial V_i/\partial T_i=\beta_T</annotation></semantics></math>. Then multiply by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mi>/</mi><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">T_i/P_i</annotation></semantics></math> for the own elasticity and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>i</mi></msub><mi>/</mi><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">T_i/P_j</annotation></semantics></math> for the cross elasticity.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><msub><mi>P</mi><mi>i</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\frac{\partial P_i}{\partial T_i}=\beta_T P_i(1-P_i)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">E_{i,T_i}=\beta_T T_i(1-P_i)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mfrac><mrow><mi>∂</mi><msub><mi>P</mi><mi>j</mi></msub></mrow><mrow><mi>∂</mi><msub><mi>T</mi><mi>i</mi></msub></mrow></mfrac><mo>=</mo><mi>−</mi><msub><mi>β</mi><mi>T</mi></msub><msub><mi>P</mi><mi>j</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">\frac{\partial P_j}{\partial T_i}=-\beta_T P_jP_i</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mrow><mi>j</mi><mo>,</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></msub><mo>=</mo><mi>−</mi><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mi>i</mi></msub><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">E_{j,T_i}=-\beta_T T_iP_i</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> Bus starts at 0.30 and car at 0.70. Bus time is 40 minutes and its slope is −0.05 per minute. The own elasticity is (−0.05)(40)(0.70) = −1.4. The car cross elasticity is −(−0.05)(40)(0.30) = +0.6. A 1% bus time increase therefore lowers bus probability by about 1.4% relative to 0.30, or 0.42 percentage points, locally.</p>
+<div class="demo" data-method-demo="elasticity" aria-labelledby="demo-elasticity">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-elasticity">Calculate own and cross elasticity</h3></div>
+ <p class="demo-intro">Change the bus time, the time slope and the starting bus probability. The example holds car utility fixed.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>At a low starting probability, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">1-P_i</annotation></semantics></math> is large, so the relative own elasticity can be large. The absolute probability derivative also contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>P</mi><mi>i</mi></msub><annotation encoding="application/x-tex">P_i</annotation></semantics></math>, which can keep the change small. For a common proportional increase in an attribute across eligible choosers, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>n</mi></msub><annotation encoding="application/x-tex">w_n</annotation></semantics></math> be an expansion weight and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>Q</mi><mi>j</mi></msub><mo>=</mo><msub><mo>∑</mo><mi>n</mi></msub><msub><mi>w</mi><mi>n</mi></msub><msub><mi>P</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">Q_j=\sum_n w_n P_{nj}</annotation></semantics></math> the expected population demand. Sum each chooser’s derivative on the probability scale before dividing by total demand. Equivalently, average individual elasticities with weights proportional to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mi>n</mi></msub><msub><mi>P</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">w_n P_{nj}</annotation></semantics></math>. Include zero response for unaffected choosers and omit undefined individual elasticities with zero probability mass. For a nonuniform intervention, compute each scenario probability and aggregate those. <a class="citation" href="#ref-train-logit">Train, Chapter 3</a></p>
+<p>For a finite change <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math>, the point estimate uses <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>E</mi><mrow><mi>i</mi><mo>,</mo><msub><mi>T</mi><mi>i</mi></msub></mrow></msub><mi mathvariant="normal">Δ</mi><mi>T</mi><mi>/</mi><msub><mi>T</mi><mi>i</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P_i(1+E_{i,T_i}\Delta T/T_i)</annotation></semantics></math>. Exact binary MNL shifts the base log odds by <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>β</mi><mi>T</mi></msub><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\beta_T\Delta T</annotation></semantics></math> and recomputes both probabilities. A ten-minute saving in the example gives 40.5% by the point approximation and about 41.4% exactly. If availability changes, recompute over the scenario choice set.</p>
+<div class="demo" data-method-demo="elasticity-scenario" aria-labelledby="demo-elasticity-scenario">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-elasticity-scenario">Test point approximation against exact choice probabilities</h3></div>
+ <p class="demo-intro">Move the bus-time change. Compare the linear prediction with the exact binary logit response.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Elasticities describe small changes around a baseline. Recompute probabilities for major changes or changing choice sets.</p>
+<p class="misconception"><strong>Common misconception</strong> The alternative with the largest relative elasticity changes the most in absolute trips. Baseline demand matters.</p>
+</section>
+
+<section class="lesson" id="value-of-time">
+<header class="lesson-head"><span class="section-no">3.10</span><h2>Value of Travel Time</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive willingness to pay for travel time savings and interpret the units and uncertainty.</p>
+<p>Suppose a traveler can pay an extra fare to save one minute. The maximum extra amount that leaves systematic utility unchanged is a marginal willingness to pay. For linear time and cost slopes, hold other variables and utility fixed. The time change is negative for a saving, and the allowable cost change is positive when both slopes are negative.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>V</mi><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>T</mi><mo>+</mo><msub><mi>β</mi><mi>C</mi></msub><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>C</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mathrm{d}V=\beta_T\,\mathrm{d}T+\beta_C\,\mathrm{d}C=0</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">d</mi><mi>C</mi><mo>=</mo><mi>−</mi><mfrac><msub><mi>β</mi><mi>T</mi></msub><msub><mi>β</mi><mi>C</mi></msub></mfrac><mi mathvariant="normal">d</mi><mi>T</mi><mo>,</mo><mspace width="2.0em"></mspace><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mo>=</mo><mfrac><msub><mi>β</mi><mi>T</mi></msub><msub><mi>β</mi><mi>C</mi></msub></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{d}C=-\frac{\beta_T}{\beta_C}\mathrm{d}T,\qquad \mathrm{VOT}=\frac{\beta_T}{\beta_C}</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> With −0.05 utility units per minute and −0.20 utility units per dollar, the common utility units cancel and the ratio is $0.25 per minute. Multiply by 60 minutes per hour to obtain $15 per hour. A ten-minute saving corresponds to $2.50 at constant slopes. The negative coefficient on cost represents the utility lost by spending an extra dollar.</p>
+<div class="demo" data-method-demo="value-of-time" aria-labelledby="demo-value-of-time">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-value-of-time">Convert time sensitivity into money</h3></div>
+ <p class="demo-intro">Change the time and cost coefficients. Try a zero or positive cost slope to see when a monetary interpretation fails.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Income and constraints can shape willingness to pay. Purpose, mode and the travel component can also matter, especially when walking or waiting differs from in-vehicle time. Use differences supported by the data and model. A near-zero or uncertain money coefficient makes the ratio unstable. An uncertainty interval for a coefficient ratio must account for both estimates and their covariance, for example with joint resampling or an appropriate ratio method. If plausible cost coefficients include zero, a finite interval may be difficult to justify. <a class="citation" href="#ref-ortuzar">Ortúzar and Willumsen</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> A value of time converts a local utility trade-off into money and requires a credible monetary coefficient.</p>
+<p class="misconception"><strong>Common misconception</strong> A value of time is a fare or a wage. It measures willingness to pay at the modeled margin.</p>
+</section>
+
+<section class="lesson" id="generalized-cost">
+<header class="lesson-head"><span class="section-no">3.11</span><h2>Disaggregated Travel Time and Generalized Cost</h2></header>
+<p class="objective"><strong>Learning objective</strong> Convert travel components to equivalent time and generalized monetary cost.</p>
+<p>Two 30-minute transit itineraries can feel different if one spends more time walking or waiting. Relative time weights express each minute’s utility burden in units of an in-vehicle minute. For hypothetical slopes of −0.05 for riding, −0.10 for walking, −0.15 for waiting, and −0.20 for cost, dividing each time slope by the riding slope gives the weights.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>β</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><msub><mi>β</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub></mfrac><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">w_{\mathrm{walk}}=\frac{\beta_{\mathrm{walk}}}{\beta_{\mathrm{ride}}}=2</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>w</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><mo>=</mo><mfrac><msub><mi>β</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub><msub><mi>β</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub></mfrac><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">w_{\mathrm{wait}}=\frac{\beta_{\mathrm{wait}}}{\beta_{\mathrm{ride}}}=3</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow><mo>=</mo><msub><mi>T</mi><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>+</mo><mn>2</mn><msub><mi>T</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>+</mo><mn>3</mn><msub><mi>T</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">t</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\mathrm{GTT}=T_{\mathrm{ride}}+2T_{\mathrm{walk}}+3T_{\mathrm{wait}}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mo>=</mo><mrow><mi mathvariant="normal">f</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">e</mi></mrow><mo>+</mo><msub><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi></mrow><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">d</mi><mi mathvariant="normal">e</mi></mrow></msub><mo>⋅</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">T</mi></mrow></mrow><annotation encoding="application/x-tex">\mathrm{GC}=\mathrm{fare}+\mathrm{VOT}_{\mathrm{ride}}\cdot\mathrm{GTT}</annotation></semantics></math>
+</div>
+<ol class="explain-list">
+ <li>For 20 minutes riding, 5 walking and 5 waiting, the physical clock adds to 30 minutes.</li>
+ <li>Weight the components to get 20 + 2 × 5 + 3 × 5 = 45 equivalent in-vehicle minutes.</li>
+ <li>The riding value of time is $0.25 per minute. Multiplying 45 by $0.25 gives $11.25 of time disutility in money units.</li>
+ <li>Add the $3 fare to get $14.25 generalized cost. The fare is the cash payment in this example.</li>
+</ol>
+<div class="demo" data-method-demo="generalized-cost" aria-labelledby="demo-generalized-cost">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-generalized-cost">Combine minutes, weights and fare</h3></div>
+ <p class="demo-intro">Compare the physical clock, equivalent in-vehicle minutes and generalized cost.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Complete systematic utility can include alternative constants, crowding, transfer penalties or interactions for particular travelers. The simplified cost above incorporates only the stated time components and fare. To include another disutility, define it and convert it consistently. Keep elapsed time available for scheduling and checking connections.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Keep physical minutes, equivalent minutes, monetary-equivalent cost and model utility distinct.</p>
+<p class="misconception"><strong>Common misconception</strong> Someone with $14.25 generalized cost pays $14.25. Only the fare is paid in this example.</p>
+</section>
+
+<section class="lesson" id="transit-wait">
+<header class="lesson-head"><span class="section-no">3.12</span><h2>Transit Frequency, Headway Variability, and Waiting Time</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive expected wait under regular and variable headways and identify when the approximation applies.</p>
+<p>Headway is the elapsed time between consecutive departures at a stop. With regular headway <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> in minutes, frequency is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>60</mn><mi>/</mi><mi>H</mi></mrow><annotation encoding="application/x-tex">60/H</annotation></semantics></math> departures per hour. A passenger arriving independently and uniformly in time sees a uniformly distributed remaining interval, so the expected wait is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">H/2</annotation></semantics></math>. In a variable schedule, a long gap occupies more time and is therefore more likely to contain an arrival. This is <strong>length-biased exposure</strong>.</p>
+<p>For a sequence of positive intervals <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>k</mi></msub><annotation encoding="application/x-tex">H_k</annotation></semantics></math>, the chance of arriving in interval <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is its length divided by the sum of lengths. Given that interval, the expected wait is half its length. Multiply those two factors for each interval, then sum. If the intervals represent a stationary service process whose long-run sample moments converge and whose second moment is finite and independent random passenger arrivals, the sample expression approaches the ratio of moments.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>W</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mi>H</mi><mn>2</mn></mfrac><mspace width="1.0em"></mspace><mtext mathvariant="normal">for regular headways</mtext></mrow><annotation encoding="application/x-tex">\mathbb{E}[W]=\frac{H}{2}\quad\text{for regular headways}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>W</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><munder><mo>∑</mo><mi>k</mi></munder><mfrac><msub><mi>H</mi><mi>k</mi></msub><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>H</mi><mi>j</mi></msub></mrow></mfrac><mfrac><msub><mi>H</mi><mi>k</mi></msub><mn>2</mn></mfrac><mo>=</mo><mfrac><mrow><munder><mo>∑</mo><mi>k</mi></munder><msubsup><mi>H</mi><mi>k</mi><mn>2</mn></msubsup></mrow><mrow><mn>2</mn><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>H</mi><mi>k</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbb{E}[W]=\sum_k\frac{H_k}{\sum_j H_j}\frac{H_k}{2}=\frac{\sum_k H_k^2}{2\sum_k H_k}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>W</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo></mrow><mrow><mn>2</mn><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>H</mi><mo stretchy="false" form="postfix">]</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathbb{E}[W]=\frac{\mathbb{E}[H^2]}{2\mathbb{E}[H]}</annotation></semantics></math>
+</div>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\mu_H</annotation></semantics></math> be mean headway and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>σ</mi><mi>H</mi></msub><annotation encoding="application/x-tex">\sigma_H</annotation></semantics></math> its standard deviation. Expand the second moment as variance plus the mean squared. The coefficient of variation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><msub><mi>V</mi><mi>H</mi></msub><mo>=</mo><msub><mi>σ</mi><mi>H</mi></msub><mi>/</mi><msub><mi>μ</mi><mi>H</mi></msub></mrow><annotation encoding="application/x-tex">CV_H=\sigma_H/\mu_H</annotation></semantics></math>, a relative spread. Substitution gives both forms below.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><msup><mi>H</mi><mn>2</mn></msup><mo stretchy="false" form="postfix">]</mo><mo>=</mo><msubsup><mi>σ</mi><mi>H</mi><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>μ</mi><mi>H</mi><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">\mathbb{E}[H^2]=\sigma_H^2+\mu_H^2</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>𝔼</mi><mo stretchy="false" form="prefix">[</mo><mi>W</mi><mo stretchy="false" form="postfix">]</mo><mo>=</mo><mfrac><msub><mi>μ</mi><mi>H</mi></msub><mn>2</mn></mfrac><mo>+</mo><mfrac><msubsup><mi>σ</mi><mi>H</mi><mn>2</mn></msubsup><mrow><mn>2</mn><msub><mi>μ</mi><mi>H</mi></msub></mrow></mfrac><mo>=</mo><mfrac><msub><mi>μ</mi><mi>H</mi></msub><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>C</mi><msubsup><mi>V</mi><mi>H</mi><mn>2</mn></msubsup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\mathbb{E}[W]=\frac{\mu_H}{2}+\frac{\sigma_H^2}{2\mu_H}=\frac{\mu_H}{2}(1+CV_H^2)</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> Intervals of 10 and 10 minutes give a 5-minute wait on average. Intervals of 2 and 18 minutes also average 10 minutes, but 90% of random arrivals land in the long interval. The expected wait is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mn>2</mn></msup><mo>+</mo><msup><mn>18</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo>+</mo><mn>18</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>8.2</mn></mrow><annotation encoding="application/x-tex">(2^2+18^2)/(2(2+18))=8.2</annotation></semantics></math> minutes. Relative to regular service at the same mean, excess wait is 3.2 minutes.</p>
+<div class="demo" data-method-demo="headway-simulation" aria-labelledby="demo-headway-simulation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-headway-simulation">Compare two service cycles</h3></div>
+ <p class="demo-intro">Both cycles last 20 minutes. A common seed generates the same uniform arrival times under each service pattern.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<div class="demo" data-method-demo="headway-variability" aria-labelledby="demo-headway-variability">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-headway-variability">Separate frequency from regularity</h3></div>
+ <p class="demo-intro">Adjust the mean and relative variation. The reference is regular service at the same mean headway.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p><strong>Scheduled waiting</strong> uses planned departures and a stated passenger-arrival assumption. <strong>Actual expected waiting</strong> uses realized service and relevant arrivals. <strong>Excess waiting</strong> compares actual expected waiting with a named benchmark, such as scheduled service or regular departures at the same mean. The benchmarks can differ. Passengers may time arrivals using schedules or real-time information. Demand varies through the day and transfer arrivals depend on feeder service. Cancellations change realized intervals, while crowding and denied boarding can force waits beyond the next departure. Use a different treatment or arrival weights where these mechanisms matter. <a class="citation" href="#ref-furth">Furth and Muller</a></p>
+<p>General Transit Feed Specification (GTFS) Schedule supplies planned stop times and service calendars or frequency entries. Archived GTFS Realtime or automatic vehicle location (AVL) records can help reconstruct observed stop departures. A realtime prediction is not automatically an observed departure. Align service dates, trip and stop identifiers, direction and time bands, including cancellations and missing records, before estimating headway distributions. Insert expected initial waits into directional transit skims with documented time bands and arrival assumptions. Treat transfer waits separately when a connection determines arrival time. Model only reliability costs distinct from what those wait inputs already capture. <a class="citation" href="#ref-gtfs">GTFS reference</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Equal average frequency can yield different passenger waits. Weight intervals by passenger exposure.</p>
+<p class="misconception"><strong>Common misconception</strong> Averaging the two interval-specific waits with equal weights estimates the wait for a random arrival. Equal weighting counts departures and misses the extra exposure to long gaps.</p>
+</section>
+
+<section class="lesson" id="scenarios">
+<header class="lesson-head"><span class="section-no">3.13</span><h2>Scenario Analysis and Policy Sensitivity</h2></header>
+<p class="objective"><strong>Learning objective</strong> Translate a policy intervention into model inputs and state what responses the model can represent.</p>
+<ol class="explain-list">
+ <li>Define the base scenario, including year, population, service and comparison scope.</li>
+ <li>Change relevant service or cost attributes, such as in-vehicle time, fares or waiting.</li>
+ <li>Rebuild directional skims and availability for affected periods and traveler groups.</li>
+ <li>Recompute the choices and track changes from consistent baselines.</li>
+ <li>Assign travel to the network and update feedback when the architecture supports it.</li>
+ <li>Compare travel outcomes, welfare and other costs or benefits.</li>
+</ol>
+<p class="example"><strong>Hypothetical example</strong> A fare reduction changes the price paid. Increasing frequency can shorten the mean interval. Improving regularity can shorten wait even at the same frequency. Bus priority can change riding time, reliability and connections. A rail opening may add new alternatives and change access to destinations. Reduced transfer disutility can matter even if elapsed minutes remain the same. For each change, name which input changed and which model mechanisms can respond.</p>
+<p>A mode-choice response conditional on a fixed destination, activity and departure time is narrower than an activity-based or congestion-feedback response. Systemwide effects can include changed destinations, activity participation, departure times and traffic levels. Use scenario assumptions consistently for both predictions and welfare. Ridership is one output. Investments with similar or smaller increases may have different operating, construction, safety and distributional effects.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Describe the causal path from the intervention to the model’s affected inputs, allowed responses, and measured outputs.</p>
+<p class="misconception"><strong>Common misconception</strong> A modeled service improvement re-optimizes every choice a traveler can make. That depends on the model’s scope.</p>
+</section>
+
+<section class="lesson" id="consumer-surplus">
+<header class="lesson-head"><span class="section-no">3.14</span><h2>Consumer Surplus and Economic Welfare</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret the area between willingness to pay and generalized cost as a measure of consumer surplus.</p>
+<p>Imagine ranking potential trips by what travelers would be willing to give up to make them. On an inverse demand curve, the vertical coordinate gives the marginal willingness to pay at each quantity. Those with willingness to pay above the prevailing generalized cost can enjoy a surplus. Adding their differences gives the area below inverse demand and above the cost line, up to the quantity taken. For marginal willingness to pay <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">w(q)</annotation></semantics></math>, constant generalized cost <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><annotation encoding="application/x-tex">\mathrm{GC}</annotation></semantics></math>, and quantity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math>, that area is</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow><mo>=</mo><msubsup><mo>∫</mo><mn>0</mn><mi>Q</mi></msubsup><mo stretchy="false" form="prefix">[</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>q</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mo stretchy="false" form="postfix">]</mo><mspace width="0.167em"></mspace><mi mathvariant="normal">d</mi><mi>q</mi></mrow><annotation encoding="application/x-tex">\mathrm{CS}=\int_0^{Q}[w(q)-\mathrm{GC}]\,\mathrm{d}q</annotation></semantics></math></div>
+<p class="example"><strong>Hypothetical example</strong> Suppose willingness to pay falls linearly from $12 per trip at zero trips to $8 at 200 trips per day. At a cost of $8, the triangle has base 200 and height $4. Consumer surplus is $400 per day under this demand curve.</p>
+<figure>
+ <div class="chart choice-chart method-chart">
+ <svg viewBox="0 0 600 305" role="img" aria-labelledby="demand-curve-title demand-curve-desc">
+  <title id="demand-curve-title">Consumer surplus under a hypothetical inverse demand curve</title>
+  <desc id="demand-curve-desc">Inverse demand starts at twelve dollars, then falls to eight dollars at 200 daily trips. The area above an eight dollar cost line forms a triangle of 400 dollars per day.</desc>
+  <path class="method-axis" d="M74 31V237H562"/>
+  <polygon class="method-triangle" points="74,47 74,115 398,115"/>
+  <path class="chart-line-damped" stroke-width="2.5" fill="none" d="M74 47L520 141"/>
+  <path class="chart-line-plain" stroke-width="2" fill="none" d="M74 115H563"/>
+  <path class="gridline" d="M398 115V237"/>
+  <circle class="choice-point" cx="398" cy="115" r="4"/>
+  <text x="65" y="53" text-anchor="end">$12</text><text x="65" y="121" text-anchor="end">$8</text>
+  <text x="398" y="259" text-anchor="middle">200</text><text x="75" y="259" text-anchor="middle">0</text>
+  <text x="138" y="104">Surplus</text><text x="420" y="87">Inverse demand</text><text x="427" y="108">Cost line</text>
+  <text x="318" y="292" text-anchor="middle">Daily trips</text>
+  <text transform="translate(18 134) rotate(-90)" text-anchor="middle">Value per trip</text>
+ </svg>
+ </div>
+ <figcaption class="caption">Hypothetical daily market. The shaded triangle is the sum of travelers’ willingness to pay above their generalized cost.</figcaption>
+</figure>
+<p>A lower generalized cost increases the surplus of trips still made and can attract new trips whose willingness to pay lies between the two costs. Giving travelers another feasible alternative can also raise expected welfare. Fare revenue accrues to the operator, while user surplus concerns travelers. Net social benefits account for resource costs and impacts on others as well as user welfare. <a class="citation" href="#ref-tag">Department for Transport appraisal guidance</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Consumer surplus values the change in what users gain from the available travel opportunities.</p>
+<p class="misconception"><strong>Common misconception</strong> Fare revenue measures users’ surplus. Revenue and willingness to pay above cost are different quantities.</p>
+</section>
+
+<section class="lesson" id="rule-of-half">
+<header class="lesson-head"><span class="section-no">3.15</span><h2>The Rule of Half</h2></header>
+<p class="objective"><strong>Learning objective</strong> Calculate the trapezoidal approximation to user benefits and interpret its rectangle and triangle.</p>
+<p>When generalized cost falls from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>0</mn></msub><annotation encoding="application/x-tex">\mathrm{GC}_0</annotation></semantics></math> to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>1</mn></msub><annotation encoding="application/x-tex">\mathrm{GC}_1</annotation></semantics></math>, continuing trips gain the full saving. Newly attracted trips have willingness to pay somewhere between the two costs. If demand is linear over this interval, those additional trips receive half the cost saving on average. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>0</mn></msub><annotation encoding="application/x-tex">Q_0</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>Q</mi><mn>1</mn></msub><annotation encoding="application/x-tex">Q_1</annotation></semantics></math> be daily trip totals under the two scenarios. Adding the rectangle for existing trips and the triangle for new trips simplifies to the average quantity times the cost saving.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">x</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mo>=</mo><msub><mi>Q</mi><mn>0</mn></msub><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>0</mn></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B_{\mathrm{existing}}=Q_0(\mathrm{GC}_0-\mathrm{GC}_1)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>B</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">w</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mn>1</mn></msub><mo>−</mo><msub><mi>Q</mi><mn>0</mn></msub></mrow><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>0</mn></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B_{\mathrm{new}}=\frac{Q_1-Q_0}{2}(\mathrm{GC}_0-\mathrm{GC}_1)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mfrac><mrow><msub><mi>Q</mi><mn>0</mn></msub><mo>+</mo><msub><mi>Q</mi><mn>1</mn></msub></mrow><mn>2</mn></mfrac><mo stretchy="false" form="prefix">(</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>0</mn></msub><mo>−</mo><msub><mrow><mi mathvariant="normal">G</mi><mi mathvariant="normal">C</mi></mrow><mn>1</mn></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">B=\frac{Q_0+Q_1}{2}(\mathrm{GC}_0-\mathrm{GC}_1)</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> Cost falls from $10 to $8 and trips rise from 10,000 to 12,000 per day. The 10,000 existing trips gain $2 each, totaling $20,000 per day. The 2,000 additional trips gain an average of $1, totaling $2,000. Total user benefits are $22,000 per day.</p>
+<div class="demo" data-method-demo="rule-of-half" aria-labelledby="demo-rule-of-half">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-rule-of-half">Shade the rectangle and triangle</h3></div>
+ <p class="demo-intro">Set both costs and trip counts. The sketch uses the straight segment of a fixed demand curve between the two endpoints.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>The rule integrates approximately linear demand between compatible endpoints. A cost increase gives a welfare loss. Then the rectangle applies to trips kept and the triangle to trips forgone. For a major change, nonlinearity can make a single trapezoid inaccurate. A brand-new mode may have no interpretable base generalized cost. With multimodal substitution, use consistently defined demands and costs across modes or a suitable welfare model. A traveler changing modes is not automatically a new trip in an all-mode market. <a class="citation" href="#ref-tag">Department for Transport appraisal guidance</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> The benefit for additional trips averages half the cost saving under the linear approximation.</p>
+<p class="misconception"><strong>Common misconception</strong> Every final trip gains the full cost reduction. Newly attracted trips have less surplus on average.</p>
+</section>
+
+<section class="lesson" id="logsum-welfare">
+<header class="lesson-head"><span class="section-no">3.16</span><h2>Logsum-Based Welfare Measurement</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare expected maximum utility across scenarios and convert the difference into monetary welfare when the assumptions allow it.</p>
+<p>The best available alternative can change across travelers and across realizations of unobserved utility. Expected welfare compares the maximum of realized utilities before and after an intervention, averaged over those realizations. Under independent unit-scale Gumbel errors, that expectation equals the <strong>logsum</strong> plus a common distribution-dependent constant. It measures choice-set accessibility in utility units.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi></mrow><mi>n</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>i</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub></msup><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{LS}_n=\ln\!\left(\sum_{i\in A_n}\mathrm{e}^{V_{ni}}\right)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mrow><mi mathvariant="normal">C</mi><mi mathvariant="normal">S</mi></mrow><mi>n</mi></msub><mo>=</mo><mfrac><mrow><msubsup><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi></mrow><mi>n</mi><mn>1</mn></msubsup><mo>−</mo><msubsup><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi></mrow><mi>n</mi><mn>0</mn></msubsup></mrow><mrow><mi>−</mi><msub><mi>β</mi><mi>C</mi></msub></mrow></mfrac></mrow><annotation encoding="application/x-tex">\Delta\mathrm{CS}_n=\frac{\mathrm{LS}_n^1-\mathrm{LS}_n^0}{-\beta_C}</annotation></semantics></math>
+</div>
+<p>The constant cancels in a compatible scenario difference. A common, constant negative monetary cost coefficient makes its negative the positive marginal utility of money. Divide by it to express utility change in dollars. A common utility shift applied to both scenarios adds the same amount to both logsums and leaves the difference intact. Use the same utility origins and scale, and define availability for each scenario consistently. A genuine service intervention may add or remove choices.</p>
+<p class="example"><strong>Hypothetical example</strong> Car utility is −2 in both scenarios. Transit utility improves from −3 to −2.5. Transit probability rises from 0.26894 to 0.37754, while car falls from 0.73106 to 0.62246. The logsums are −1.68674 and −1.52592. Their difference is 0.16082 utility units, or about $0.804 per decision when the cost slope is −0.20 per dollar. A more attractive fallback can raise expected welfare even if a particular traveler keeps using car.</p>
+<div class="demo" data-method-demo="logsum-welfare" aria-labelledby="demo-logsum-welfare">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-logsum-welfare">Measure accessibility and money-equivalent welfare</h3></div>
+ <p class="demo-intro">Change the utilities and the common cost coefficient to compare both scenarios.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<details class="method-advanced"><summary>Optional extension to Nested Logit and other error models</summary>
+ <p>In standard two-level Nested Logit, use the inclusive utility at the root, with root scale one and nest scales <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>λ</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\lambda_m</annotation></semantics></math> expressed relative to it. Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> indexes nonempty available nests. Each inner sum uses available alternatives in that nest. A singleton contributes its own exponential utility because its nest scale cancels.</p>
+ <div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">L</mi><mi mathvariant="normal">S</mi></mrow><mi>n</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">[</mo><munder><mo>∑</mo><mi>m</mi></munder><msup><mrow><mo stretchy="true" form="prefix">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi>m</mi><mo>∩</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mi>/</mi><msub><mi>λ</mi><mi>m</mi></msub></mrow></msup><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>λ</mi><mi>m</mi></msub></msup><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">\mathrm{LS}_n=\ln\!\left[\sum_m\left(\sum_{j\in m\cap A_n}\mathrm{e}^{V_{nj}/\lambda_m}\right)^{\lambda_m}\right]</annotation></semantics></math></div>
+ <p>The ordinary MNL logsum follows from its particular Gumbel error distribution. For arbitrary correlated Probit, compute the expected maximum with the relevant normal error model, for example by simulation under a consistent normalization. A fixed money conversion also requires a credible marginal utility of money across alternatives and over the change being valued. More general income effects need a welfare method that allows this marginal value to change. <a class="citation" href="#ref-train-logit">Train, Chapter 3</a> <a class="citation" href="#ref-gev">Train, Chapter 4</a></p>
+</details>
+<p>To aggregate monetary welfare, multiply each choice occasion’s change by its expansion weight and sum using a consistent period and population. Report distribution across travelers as well as its total. When the change in wait, fare or in-vehicle time already enters the utility difference, avoid adding that same change again as a separate user benefit.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A logsum change reflects improvements across the available choices. Monetary interpretation requires compatible utilities and a valid cost coefficient.</p>
+<p class="misconception"><strong>Common misconception</strong> Only travelers who switch modes can gain from a new or improved option. Expected maximum utility also reflects the value of having that option.</p>
+</section>
+
+<section class="lesson" id="appraisal">
+<header class="lesson-head"><span class="section-no">3.17</span><h2>From User Benefits to Investment Appraisal</h2></header>
+<p class="objective"><strong>Learning objective</strong> Convert comparable scenario impacts into an appraisal and avoid counting the same benefit twice.</p>
+<p>An economic appraisal examines resource use and welfare for a defined population. A financial appraisal asks what money flows to and from an operator or funder. Passenger time and reliability can generate welfare gains. Vehicle operating costs, transit operating expenditure and capital investment use resources. Road congestion imposes delays on others. Emissions and safety change other social costs. Accessibility and distributional analysis show who gains, who bears costs, and which opportunities become reachable.</p>
+<p>Fare revenue belongs in the operator’s financial assessment. In a social analysis covering both users and operators, fares are generally a transfer within that accounting boundary. If user welfare includes the fare change, account for the corresponding operator revenue change. Real resources used in collection or operation remain separate. The accounting may need additional rules for tax, subsidy or effects outside the chosen boundary. <a class="citation" href="#ref-tag">Department for Transport appraisal guidance</a></p>
+<p>Discounting expresses future streams in present-value units. If <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>B</mi><mi>t</mi></msub><annotation encoding="application/x-tex">B_t</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>t</mi></msub><annotation encoding="application/x-tex">C_t</annotation></semantics></math> are incremental benefits and costs at year <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>, with real rate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> for real values, define net present value as the difference of their discounted sums. The benefit–cost ratio divides the same present value of benefits by the present value of costs, with a stated classification and a positive denominator.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">N</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">V</mi></mrow><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mi>T</mi></munderover><mfrac><mrow><msub><mi>B</mi><mi>t</mi></msub><mo>−</mo><msub><mi>C</mi><mi>t</mi></msub></mrow><mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><mi>r</mi><msup><mo stretchy="false" form="postfix">)</mo><mi>t</mi></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{NPV}=\sum_{t=0}^{T}\frac{B_t-C_t}{(1+r)^t}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">B</mi><mi mathvariant="normal">C</mi><mi mathvariant="normal">R</mi></mrow><mo>=</mo><mfrac><mrow><mrow><mi mathvariant="normal">PV</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>B</mi><mo stretchy="false" form="postfix">)</mo></mrow><mrow><mrow><mi mathvariant="normal">PV</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>C</mi><mo stretchy="false" form="postfix">)</mo></mrow></mfrac></mrow><annotation encoding="application/x-tex">\mathrm{BCR}=\frac{\operatorname{PV}(B)}{\operatorname{PV}(C)}</annotation></semantics></math>
+</div>
+<p class="example"><strong>Hypothetical example</strong> If discounted benefits total $42 million and discounted costs total $30 million, NPV is $12 million and the ratio is 1.4. Rankings can depend on the measure, project scale, constraints and which impacts have been valued. Use the same comparison baseline and time horizon when ranking options.</p>
+<div class="demo" data-method-demo="investments" aria-labelledby="demo-investments">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-investments">Compare three transit investments</h3></div>
+ <p class="demo-intro">Compare ridership, user benefits, costs and net present value using the same base market and appraisal assumptions.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>A wait-time improvement may already reflect more reliable headways. A logsum can already contain time, fare, waiting and other utility effects. Avoid adding the equivalent minutes, their money conversion and the logsum benefit for the same change. Add separately quantified impacts only when they are genuinely additional and use consistent populations and counterfactuals. <a class="citation" href="#ref-usdot">U.S. Department of Transportation appraisal guidance</a> <a href="chapter08.html">Chapter 08</a> develops transit planning and policy applications in more detail.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Compare welfare gains with the full resource costs and broader impacts of the intervention.</p>
+<p class="misconception"><strong>Common misconception</strong> The biggest ridership gain has the highest social value. Construction, operating costs, impacts on others and the distribution of gains can change the ranking.</p>
+</section>
+
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">3.18</span><h2>Chapter summary</h2></header>
+<ul class="summary-list">
+ <li>Estimation infers behavioral parameters, calibration adjusts a model to declared targets, and validation tests it independently.</li>
+ <li>Likelihood measures the probability assigned to the observed choices. Optimization finds the best fit under a specification, while identification and uncertainty determine what the data can support.</li>
+ <li>Evaluate probability quality, individual and aggregate predictions, and independent responses to service changes.</li>
+ <li>Elasticities describe relative sensitivity. Value of time and generalized cost put time trade-offs in useful common units.</li>
+ <li>Irregular headways increase random-arrival waiting at a fixed mean because long gaps receive more exposure.</li>
+ <li>The Rule of Half integrates approximate demand. The logsum values changes to the modeled choice opportunities. Appraisal pairs user welfare with resource costs and other impacts.</li>
+</ul>
+</section>
+
+<section class="chapter-end" id="glossary">
+<header class="lesson-head"><span class="section-no">3.19</span><h2>Glossary</h2></header>
+<dl class="glossary">
+ <div><dt>Calibration target</dt><dd>A declared benchmark used to tune a model for its application area.</dd></div>
+ <div><dt>Log-likelihood</dt><dd>The sum of log probabilities assigned to realized choices under an independent choice likelihood.</dd></div>
+ <div><dt>Identification</dt><dd>The ability of a specified model and data design to distinguish parameters after normalization.</dd></div>
+ <div><dt>Score</dt><dd>The gradient of the log-likelihood with respect to the parameters.</dd></div>
+ <div><dt>Hessian</dt><dd>The matrix of second derivatives of an objective.</dd></div>
+ <div><dt>Household cluster</dt><dd>A group of observations from the same household that may be dependent.</dd></div>
+ <div><dt>Holdout</dt><dd>Observations excluded from a fitting or tuning step and reserved for a stated evaluation.</dd></div>
+ <div><dt>Probability calibration</dt><dd>Agreement between forecast probabilities and observed frequencies among comparable cases.</dd></div>
+ <div><dt>Arc elasticity</dt><dd>A ratio of midpoint-relative changes across two scenario endpoints.</dd></div>
+ <div><dt>Value of travel time</dt><dd>The marginal willingness to pay for a unit of travel time savings.</dd></div>
+ <div><dt>Generalized cost</dt><dd>Monetary cost plus the money-equivalent burden of modeled nonmonetary attributes.</dd></div>
+ <div><dt>Length-biased exposure</dt><dd>The greater chance a random arrival will occur during a longer headway interval.</dd></div>
+ <div><dt>Consumer surplus</dt><dd>Willingness to pay above the cost of the travel opportunity.</dd></div>
+ <div><dt>Logsum</dt><dd>The log of a sum of exponential utilities. In unit-scale MNL it equals expected maximum utility up to an additive constant.</dd></div>
+ <div><dt>Net present value</dt><dd>The difference between present values of benefits and costs.</dd></div>
+</dl>
+</section>
+
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">3.20</span><h2>Review questions</h2></header>
+<p>Try the question before expanding its solution. All numerical inputs are hypothetical.</p>
+<details><summary>1. What would you check before raising a transit constant to match a base-year share?</summary><p>Check the survey and weights, the trip definitions, the network and fares, the feasible options, and omitted attributes. Then assess whether a constant adjustment is suitable.</p></details>
+<details><summary>2. Can a time slope and an ASC both affect baseline mode share?</summary><p>Yes. They both alter relative utility. Only the slope directly changes the utility effect of an extra minute under the same linear specification.</p></details>
+<details><summary>3. How is a missing bus time different from an unavailable bus?</summary><p>An available bus with missing time requires an attribute-quality decision. An unavailable bus is excluded from the feasible set and gets zero probability.</p></details>
+<details><summary>4. How many long-format rows and chosen flags exist for two choosers with three listed modes each?</summary><p>There are six rows and two chosen flags, one for each chooser, assuming all listed rows are retained.</p></details>
+<details><summary>5. What are the likelihood and log-likelihood for chosen probabilities 0.8, 0.5 and 0.25?</summary><p>The independent product is 0.10. Its natural log is approximately −2.30259.</p></details>
+<details><summary>6. Why does maximizing the sum of log probabilities preserve the likelihood optimum?</summary><p>The logarithm is strictly increasing for positive likelihoods and turns products into sums.</p></details>
+<details><summary>7. What can make an optimizer stop while the coefficients remain poorly identified?</summary><p>A flat ridge can make objective changes tiny. Check utility differences, co-availability, predictor variation and the curvature or sensitivity across fits.</p></details>
+<details><summary>8. If the observed choices contain more waiting than the current model predicts, what is the direction of the waiting-time score?</summary><p>With linear utility and a common waiting feature, observed minus expected waiting is positive and the score points toward increasing the waiting coefficient locally.</p></details>
+<details><summary>9. Estimate a 95% Wald interval for a slope of −0.08 with standard error 0.02.</summary><p>Use −0.08 ± 1.96 × 0.02, approximately [−0.1192, −0.0408], under the large-sample approximation.</p></details>
+<details><summary>10. Why cluster by household for repeated trip choices?</summary><p>Shared resources and preferences can make trips dependent within households. Summing scores or resampling by household preserves that grouping.</p></details>
+<details><summary>11. With a fitted log-likelihood of −80 and a reference log-likelihood of −100, what is pseudo-R²?</summary><p>It is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>80</mn><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mi>−</mi><mn>100</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.20</mn></mrow><annotation encoding="application/x-tex">1-(-80)/(-100)=0.20</annotation></semantics></math>. Both likelihoods must use a comparable sample and specification of outcomes.</p></details>
+<details><summary>12. A chosen mode has probability 0.2 under one model and 0.4 under another. Both classify it incorrectly. Which has lower log loss?</summary><p>The second model assigns greater probability to the observed outcome. Its loss is about 0.916 versus 1.609 for the first.</p></details>
+<details><summary>13. How should you split trips if a person and other household members appear several times in your data?</summary><p>Place each entire household in one split or fold. If selecting among specifications, do so within each outer training set and score on the outer holdout.</p></details>
+<details><summary>14. Could a model match 1,000 total boardings and still be poor for station planning?</summary><p>Yes. Check station- and time-level forecasts. An overcount at one station can offset an undercount at another.</p></details>
+<details><summary>15. What own and cross elasticities follow from a bus share of 0.30, 40 minutes, and slope −0.05?</summary><p>Bus own elasticity is −1.4 and the car cross elasticity is +0.6 when the bus attribute enters only bus utility.</p></details>
+<details><summary>16. A predicted share goes from 20% to 23%. What is its relative increase?</summary><p>It rises 3 percentage points, which is 15% of its initial share.</p></details>
+<details><summary>17. A coefficient of −0.04 per minute and −0.16 per dollar imply what value of time?</summary><p>The ratio is $0.25 per minute, or $15 per hour.</p></details>
+<details><summary>18. What does 45 generalized minutes mean when the physical trip lasts 30 minutes?</summary><p>The modeled time burden is equivalent to 45 in-vehicle minutes at the stated component weights. The travel clock still runs for 30 minutes.</p></details>
+<details><summary>19. What is random-arrival expected wait for headways of 4 and 16 minutes?</summary><p>Use <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mn>4</mn><mn>2</mn></msup><mo>+</mo><msup><mn>16</mn><mn>2</mn></msup><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mo stretchy="false" form="prefix">(</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>4</mn><mo>+</mo><mn>16</mn><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>6.8</mn></mrow><annotation encoding="application/x-tex">(4^2+16^2)/(2(4+16))=6.8</annotation></semantics></math> minutes. Regular service with the same mean has 5 minutes of expected wait.</p></details>
+<details><summary>20. Does the random-arrival headway formula cover passengers who are repeatedly denied boarding?</summary><p>It describes the wait until the next departure. Add a capacity-aware waiting model when a traveler may wait for later vehicles.</p></details>
+<details><summary>21. Compute daily user benefit when cost falls by $2 and demand grows from 10,000 to 12,000 trips.</summary><p>The rectangle gives $20,000 per day. The triangle gives $2,000 per day. Total benefits are $22,000 per day under the linear approximation.</p></details>
+<details><summary>22. What happens to the logsum welfare difference if you add the same constant to all utilities in both scenarios?</summary><p>Each logsum increases by that constant and the difference stays the same. A scenario-specific arbitrary shift would distort the comparison.</p></details>
+<details><summary>23. When could separate reliability benefits double count user benefits?</summary><p>If a reliability improvement already reduces modeled waiting or enters a utility term used in the welfare calculation, counting the same change again overstates benefits.</p></details>
+</section>
+
+<section class="chapter-end references" id="references">
+<header class="lesson-head"><span class="section-no">3.21</span><h2>References</h2></header>
+<ol>
+ <li id="ref-train-logit">Train, K. E. (2009). <cite>Discrete Choice Methods with Simulation</cite>, 2nd ed., Chapter 3, Logit. Cambridge University Press. <a href="https://eml.berkeley.edu/books/choice2nd/Ch03_p34-75.pdf">Chapter PDF</a></li>
+ <li id="ref-gev">Train, K. E. (2009). <cite>Discrete Choice Methods with Simulation</cite>, Chapter 4, GEV. <a href="https://eml.berkeley.edu/books/choice2nd/Ch04_p76-96.pdf">Chapter PDF</a></li>
+ <li id="ref-train-opt">Train, K. E. (2009). <cite>Discrete Choice Methods with Simulation</cite>, Chapter 8, Numerical Maximization. <a href="https://eml.berkeley.edu/books/choice2nd/Ch08_p183-204.pdf">Chapter PDF</a></li>
+ <li id="ref-ben">Ben-Akiva, M. E. &amp; Lerman, S. R. (1985). <cite>Discrete Choice Analysis: Theory and Application to Travel Demand</cite>. MIT Press. <a href="https://mitpress.mit.edu/9780262022170/discrete-choice-analysis/">Publisher</a></li>
+ <li id="ref-ortuzar">Ortúzar, J. de D. &amp; Willumsen, L. G. (2011). <cite>Modelling Transport</cite>, 4th ed. Wiley. <a href="https://doi.org/10.1002/9781119993308">DOI</a></li>
+ <li id="ref-cgm">Cameron, A. C. &amp; Miller, D. L. (2015). <cite>A Practitioner’s Guide to Cluster-Robust Inference</cite>. Journal of Human Resources, 50(2). <a href="https://doi.org/10.3368/jhr.50.2.317">DOI</a></li>
+ <li id="ref-boundary">Self, S. G. &amp; Liang, K.-Y. (1987). <cite>Asymptotic Properties of Maximum Likelihood Estimators and Likelihood Ratio Tests under Nonstandard Conditions</cite>. Journal of the American Statistical Association, 82(398), 605–610. <a href="https://doi.org/10.1080/01621459.1987.10478472">DOI</a></li>
+ <li id="ref-furth">Furth, P. G. &amp; Muller, T. H. J. (2006). <cite>Service Reliability and Hidden Waiting Time: Insights from Automatic Vehicle Location Data</cite>. Transportation Research Record, 1955(1). <a href="https://doi.org/10.1177/0361198106195500110">DOI</a></li>
+ <li id="ref-gtfs">General Transit Feed Specification. <a href="https://gtfs.org/documentation/schedule/reference/">GTFS Schedule reference</a> and <a href="https://gtfs.org/documentation/realtime/reference/">GTFS Realtime reference</a>.</li>
+ <li id="ref-tag">UK Department for Transport. <cite>Transport Analysis Guidance, Unit A1.3: User and Provider Impacts</cite>. <a href="https://www.gov.uk/government/publications/webtag-tag-unit-a1-3-user-and-provider-impacts-march-2017">Official guidance</a></li>
+ <li id="ref-usdot">U.S. Department of Transportation. <cite>Benefit-Cost Analysis Guidance for Discretionary Grant Programs</cite>. <a href="https://www.transportation.gov/grants/dot-navigator/benefit-cost-analysis-guidance-discretionary-grant-programs">Official guidance</a></li>
+</ol>
+</section>
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter04.html"><small>Chapter 04 · Coming Soon</small><strong>Activity Generation, Location Choice, and TASHA Scheduling</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

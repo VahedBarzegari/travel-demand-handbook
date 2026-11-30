@@ -1,0 +1,23 @@
+# Track only the files used to publish the handbook.
+/*
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/index.html
+
+!/chapters/
+/chapters/*
+!/chapters/chapter[0-9][0-9].html
+
+!/assets/
+/assets/*
+!/assets/css/
+!/assets/figures/
+!/assets/js/
+/assets/css/*
+/assets/figures/*
+/assets/js/*
+!/assets/css/*.css
+!/assets/figures/*.svg
+!/assets/figures/*.webp
+!/assets/js/*.js

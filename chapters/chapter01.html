@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Travel Demand Modeling Fundamentals · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+</head>
+<body data-chapter="1">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></summary>
+    <ol class="section-rail" aria-label="Chapter 01 sections">
+     <li><a href="#introduction"><span class="nav-num">1.1</span>Introduction to Travel Demand Modeling</a></li>
+     <li><a href="#derived-demand"><span class="nav-num">1.2</span>Travel as a Derived Demand</a></li>
+     <li><a href="#surveys"><span class="nav-num">1.3</span>Travel Surveys and Synthetic Populations</a></li>
+     <li><a href="#four-step"><span class="nav-num">1.4</span>The Conventional Four-Step Model</a></li>
+     <li><a href="#architectures"><span class="nav-num">1.5</span>Trip-Based, Tour-Based, and Activity-Scheduling Models</a></li>
+     <li><a href="#interdependencies"><span class="nav-num">1.6</span>Activity–Travel Interdependencies</a></li>
+     <li><a href="#accessibility"><span class="nav-num">1.7</span>Accessibility and Behavioral Responses</a></li>
+     <li><a href="#matrices"><span class="nav-num">1.8</span>OD Demand Matrices and Network Skims</a></li>
+     <li><a href="#feedback"><span class="nav-num">1.9</span>Network Assignment and Feedback</a></li>
+     <li><a href="#model-families"><span class="nav-num">1.10</span>Activity-Based Model Families</a></li>
+     <li><a href="#summary"><span class="nav-num">1.11</span>Chapter summary</a></li>
+     <li><a href="#glossary"><span class="nav-num">1.12</span>Glossary</a></li>
+     <li><a href="#review"><span class="nav-num">1.13</span>Review questions</a></li>
+     <li><a href="#interview"><span class="nav-num">1.14</span>Interview practice</a></li>
+     <li><a href="#references"><span class="nav-num">1.15</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+  <li><a href="chapter02.html"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></a></li>
+  <li><a href="chapter03.html"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li><a href="chapter04.html"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter05.html"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li><a href="chapter07.html"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 01</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero">
+<div class="chapter-hero-copy">
+ <p class="eyebrow">Chapter 01</p>
+ <h1>Travel Demand<br>Modeling Fundamentals</h1>
+ <p>Understand what travel models represent, how activity patterns create trips, and how to interpret a model’s response to a change in service.</p>
+</div>
+<img class="hero-figure" src="../assets/figures/activity-network.svg" width="466" height="350" alt="A schematic city route linking four activities">
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>You’ll trace how daily activities generate trips and compare how trip-based, tour-based, and activity-scheduling models represent those trips. A three-zone example takes you from trip generation to network assignment and shows how to measure access to jobs using travel-time skims. You’ll also explore how congestion affects mode choice and how the structure of an activity-based model determines which questions it can answer.</p>
+</section>
+<article class="chapter-article" aria-label="Travel Demand Modeling Fundamentals">
+<section class="lesson" id="introduction">
+<header class="lesson-head"><span class="section-no">1.1</span><h2>Introduction to Travel Demand Modeling</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain what a travel demand model predicts and what makes a policy comparison defensible.</p>
+<p>A travel demand model estimates how many people travel, between which places, at what times, by which modes and, when assignment is included, on which routes. Planners use these estimates to size facilities, compare service plans, examine who gains access, and test whether a proposed investment could create new congestion or relieve a bottleneck. The right output depends on the decision. A bus operator might need peak load by route, while a regional planner might need access to jobs by income group.</p>
+<p><strong>Prediction</strong> asks how well a model anticipates an outcome. <strong>Behavioral modeling</strong> represents decisions and constraints that help explain the outcome. Historical forecasting can extrapolate patterns into a future with similar conditions. A <strong>counterfactual</strong> compares what the model predicts with a policy against what it predicts under a stated alternative for the same population and horizon. The difference depends on the model’s assumptions about what changes, what stays fixed, and which decisions respond. A good fit to historical counts alone gives limited evidence about a new fare or a service change outside the observed range.</p>
+<p>Machine learning can help impute trip purposes, infer patterns in smart-card records, or forecast boarding counts. Behavioral models can supply interpretable mechanisms and constraints, such as mode availability, fare sensitivity, and car continuity. The approaches can work together. A learned travel-time predictor can supply inputs to a choice model, while a behavioral model can itself use flexible statistical methods. Either approach needs validation appropriate to the proposed use.</p>
+<p class="example"><strong>Transportation example</strong> A bus frequency increase changes expected waiting. A fare reduction changes out-of-pocket cost. A bus lane can change running time and reliability, while a new rail line also changes where service is available. Each investment affects a different part of the trip. To compare them, specify which components the model updates.</p>
+<div class="demo" data-demo="headway" aria-labelledby="headway-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical experiment</p><h3 id="headway-title">How long will you wait?</h3></div></div>
+ <div class="range-control"><label for="headway">Minutes between services</label><output id="headway-value" for="headway">12 min</output><input id="headway" type="range" min="4" max="30" value="12" step="1"></div>
+ <div class="wait-visual" aria-hidden="true"><span>Service departs</span><span class="wait-marker"><span>Mean wait</span></span><span>Next service</span></div>
+ <p class="live-result" id="wait-result" aria-live="polite">With 12 minutes between services, the expected wait is <strong>6 minutes</strong>.</p>
+ <p class="caption">Assume perfectly regular headways, random passenger arrivals independent of the schedule, and boarding the next service. <math><mrow><mi mathvariant="normal">E</mi><mo>⁡</mo><mrow><mo>[</mo><mtext>wait</mtext><mo>]</mo></mrow></mrow><mo>=</mo><mfrac><mtext>headway</mtext><mn>2</mn></mfrac></math>. Timed arrivals, crowding or irregular headways can change the result.</p>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Match the model, validation evidence and reported outputs to the planning question.</p>
+<p class="misconception"><strong>Common misconception</strong> A highly accurate boarding forecast proves how passengers will react to a new service. The response to an intervention needs its own evidence.</p>
+</section>
+
+<section class="lesson" id="derived-demand">
+<header class="lesson-head"><span class="section-no">1.2</span><h2>Travel as a Derived Demand</h2></header>
+<p class="objective"><strong>Learning objective</strong> Trace trip-making back to participation in activities and changes in where they occur.</p>
+<p>Most daily travel serves another purpose. A worker reaches a job, a student attends a class, a household buys groceries, and a runner goes to a park. These destinations are separated in space. Travel is therefore often a <strong>derived demand</strong> created by the need to move among activities. Some travel, such as a recreational walk taken for enjoyment, can also be an activity in its own right.</p>
+<p class="example"><strong>Transportation example</strong> Consider a worker who used to buy groceries on the way home from the office. Working from home can remove the commute and the convenient detour to that store. They might go to a nearer shop at lunch, walk instead of driving, or combine shopping with an evening recreation trip. The total trip count might decrease if the commute disappears, or the shopping visit might become its own round trip. The outcome depends on the person’s schedule, available destinations and modes.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A change in where or when an activity occurs can reshape several trips in the same day.</p>
+<p class="misconception"><strong>Common misconception</strong> One fewer commute always means exactly two fewer trips. Existing stops may move, be reorganized into another tour, or become separate trips.</p>
+</section>
+
+<section class="lesson" id="surveys">
+<header class="lesson-head"><span class="section-no">1.3</span><h2>Travel Surveys and Synthetic Populations</h2></header>
+<p class="objective"><strong>Learning objective</strong> Distinguish observed behavior, a synthetic roster and simulated choices.</p>
+<p>A household travel survey commonly links a trip diary to household and person characteristics. Household size, vehicle ownership, income and home location describe resources and circumstances. Age, employment and student status describe individual roles. Reported journeys record origins, destinations, purposes, times and modes. Survey weights and reporting quality matter when the sample is used to infer regional patterns.</p>
+<p>The <strong>Transportation Tomorrow Survey (TTS)</strong> is a series of household travel surveys used in planning in the Greater Toronto and Hamilton Area and surrounding parts of Ontario. The University of Toronto’s Data Management Group manages the survey data. Such a diary can support an observed estimate of how choices vary with traveler characteristics and the options available. <a class="citation" href="#ref-tts">Data Management Group</a></p>
+<div class="table-wrap"><table class="content-table"><caption>Three data concepts in a travel model</caption><thead><tr><th scope="col">Concept</th><th scope="col">What it describes</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Observed travel behavior</th><td>Trips reported or otherwise measured for real people.</td><td>A survey respondent reports a bus trip to work.</td></tr>
+<tr><th scope="row">Synthetic population</th><td>A constructed roster whose household and person traits approximate target demographic totals and distributions.</td><td>An artificial household with two workers, one student and one car.</td></tr>
+<tr><th scope="row">Synthetic behavioral outcomes</th><td>Choices generated by a model for a population.</td><td>A simulator assigns one of the workers a bus trip.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Transportation example</strong> In <strong>estimation</strong>, analysts pair choice labels with the alternatives available at the time of choice to infer parameters. In <strong>population-wide simulation</strong>, they use a roster, network inputs and specified parameters to generate outcomes for everyone in scope. Household synthesis commonly starts with records or distributions and adjusts the roster to area controls while preserving plausible combinations of traits.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A synthetic roster represents the modeled population. A simulator generates choices for that roster. Observed travel data can provide a separate check on how well those choices represent behavior.</p>
+<p class="misconception"><strong>Common misconception</strong> A synthetic roster makes its model-generated trips equivalent to an observed survey. Realistic demographics and credible behavioral calibration require different evidence.</p>
+</section>
+
+<section class="lesson" id="four-step">
+<header class="lesson-head"><span class="section-no">1.4</span><h2>The Conventional Four-Step Model</h2></header>
+<p class="objective"><strong>Learning objective</strong> Trace how zonal trip totals become volumes on a transport network.</p>
+<p>The conventional four-step model organizes analysis around trips and three practical questions about each trip: where it ends, which mode it uses, and which network path it takes. The generation stage supplies the totals. Some implementations stratify trips by purpose, income, vehicle availability or period. Network feedback can return updated travel times from assignment to an earlier demand stage. <a class="citation" href="#ref-fhwa">FHWA guidance</a></p>
+<p class="example"><strong>Transportation example</strong> Imagine a city with Riverside (A), Exchange (B) and Hillcrest (C). The worked morning example holds 450 person trips fixed. Columns are destinations and rows are origins. Totals are shown before the split by mode.</p>
+<div class="demo" data-demo="four-step" aria-labelledby="steps-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical worked example</p><h3 id="steps-title">From zonal totals to network flows</h3></div></div>
+ <div class="step-nodes" role="group" aria-label="Four-step model stages">
+  <button type="button" aria-pressed="true" data-step="0"><span>01</span>Trip generation</button>
+  <button type="button" aria-pressed="false" data-step="1"><span>02</span>Trip distribution</button>
+  <button type="button" aria-pressed="false" data-step="2"><span>03</span>Mode choice</button>
+  <button type="button" aria-pressed="false" data-step="3"><span>04</span>Network assignment</button>
+ </div>
+ <div class="step-detail" id="step-detail" aria-live="polite"></div>
+ <noscript><p>Enable JavaScript to select a stage. The complete worked example follows below.</p></noscript>
+</div>
+<ol class="explain-list">
+ <li><strong>Trip generation.</strong> Use household and land-use information and trip-rate models to estimate productions and attractions, described here as directional starts and ends for a single period. Zones A, B and C generate 200, 120 and 130 starts and attract 100, 200 and 150 ends, respectively. Both totals are 450.</li>
+ <li><strong>Trip distribution.</strong> Combine the totals with measures such as travel time to allocate trips among OD pairs. One balanced allocation has rows A = (40, 90, 70), B = (30, 60, 30), C = (30, 50, 50). Row and column sums match generation, and the A-to-B cell holds 90 person trips. The nonzero diagonal represents travel within zones.</li>
+ <li><strong>Mode choice.</strong> Split OD demand using mode-specific service, cost and the characteristics defining the market. Here 60% of A-to-B travelers use auto and 40% use transit. That is 54 auto and 36 transit person trips. The other OD pairs have their own splits.</li>
+ <li><strong>Network assignment.</strong> Load trips on routes using networks, service and route-choice or assignment rules. With 1.5 people per auto, the 54 auto person trips yield 36 vehicles. A hypothetical assignment puts 24 vehicles on the north route and 12 on the south route, and all 36 transit passengers on the one transit route in this example.</li>
+</ol>
+<p>The approach’s aggregation makes regional forecasts relatively transparent, with clear intermediate totals and a straightforward link to assignment. Trip-based results generally carry less information about which trips belong to the same day, how a person chains activities, or whether a shared household vehicle is available. The severity depends on how the system is implemented.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Check conservation and units at every handoff. A person trip, a vehicle and a transit boarding measure different things.</p>
+<p class="misconception"><strong>Common misconception</strong> A four-step model always runs once with fixed free-flow times. Implementations can segment demand and use congested skims in feedback.</p>
+</section>
+
+<section class="lesson" id="architectures">
+<header class="lesson-head"><span class="section-no">1.5</span><h2>Trip-Based, Tour-Based, and Activity-Scheduling Models</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare what each architecture generates first and how it represents connected journeys.</p>
+<dl class="definition-rows">
+ <div><dt>Activity</dt><dd>An episode such as work or shopping, specified here by its purpose, place and interval.</dd></div>
+ <div><dt>Trip</dt><dd>A movement between activity locations. A transfer between vehicles can be part of a single trip.</dd></div>
+ <div><dt>Tour</dt><dd>An ordered group of trips that starts and ends at an anchor. In this example the anchor is home.</dd></div>
+ <div><dt>Trip chain</dt><dd>A sequence of linked trips, with the end of each trip providing the next origin. Some studies use the term for complete tours.</dd></div>
+ <div><dt>Daily activity schedule</dt><dd>A time-ordered plan of activities and intervening movements for a person-day.</dd></div>
+</dl>
+<p class="example"><strong>Transportation example</strong> One person works in the morning, shops at midday and goes to the gym in the afternoon. If they return home after each activity, the day has three home-based tours and six trips. Linking the same three activities gives one home-based tour with four trips. The activity counts stay fixed.</p>
+<div class="demo" data-demo="timeline" aria-labelledby="timeline-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical person-day</p><h3 id="timeline-title">One day, two schedules</h3></div></div>
+ <div class="switch" role="group" aria-label="Activity schedule">
+  <button type="button" data-schedule="separate" aria-pressed="true">Separate tours</button>
+  <button type="button" data-schedule="chained" aria-pressed="false">Connected tour</button>
+ </div>
+ <div id="timeline-output"></div>
+ <p class="caption">Each stop-to-stop movement is one trip. Home intervals are shown where the person returns before a later outing.</p>
+</div>
+<div class="demo" data-demo="architecture" aria-labelledby="architecture-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical person-day</p><h3 id="architecture-title">Where does each model start?</h3></div></div>
+ <div class="switch" role="group" aria-label="Model architecture">
+  <button type="button" data-architecture="trip" aria-pressed="true">Trip-first</button>
+  <button type="button" data-architecture="tour" aria-pressed="false">Tour-first</button>
+  <button type="button" data-architecture="activity" aria-pressed="false">Activity-first</button>
+ </div>
+ <div id="architecture-output" aria-live="polite"></div>
+</div>
+<p>In a trip-based model, individual movements are the principal demand units. Tour-based models generate or represent outings from anchors and then detail the stops, trips and modes within them. Activity-scheduling models place episodes in time and space first. Travel connects the accepted activities, and the resulting chains determine which tours are present. Travel feasibility can constrain activity insertion, so the network still matters before trips are finalized. Miller and Roorda’s prototype illustrates this scheduling approach. <a class="citation" href="#ref-miller2003">Miller and Roorda, 2003</a></p>
+<p>In his 2023 review, Miller argues that conventional tour-first architectures, including the common ActivitySim workflow, can restrict stop patterns, mode sequences and timing through their predetermined structures. He proposes modeling activity episodes explicitly and allowing travel to emerge from their schedules. This is his assessment of operational practice. ActivitySim documents activity pattern choices followed by tour generation, scheduling and stop models, and the performance of a particular implementation depends on its own specifications and data. <a class="citation" href="#ref-miller2023">Miller, 2023</a> <a class="citation" href="#ref-activitysim">ActivitySim documentation</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Three activities can generate different amounts of travel when the ordering or number of home returns changes.</p>
+<p class="misconception"><strong>Common misconception</strong> An activity and a trip are interchangeable records. The same activity set can be served by several distinct trip patterns.</p>
+</section>
+
+<section class="lesson" id="interdependencies">
+<header class="lesson-head"><span class="section-no">1.6</span><h2>Activity–Travel Interdependencies</h2></header>
+<p class="objective"><strong>Learning objective</strong> Identify the temporal, spatial and resource constraints that make a sequence of choices feasible.</p>
+<p>Activity type, location, start and duration work together. A required class at 09:00 creates a deadline and a destination. A 45-minute lunch plus 20 minutes of travel cannot fit into a one-hour gap unless an activity or connection changes. Shopping is often discretionary in time or place, although store hours bound it. Mandatory activities, such as work or class, often provide anchors. The actual flexibility varies by household and by day.</p>
+<p class="example"><strong>Transportation example</strong> A person drives to work, parks there and uses transit to shop during lunch. A transit or walking return from the shop can bring them back to work, where they can retrieve the car for the trip home. If they instead plan to drive from the shop while the car remains parked at work, the sequence is infeasible. A second authorized household driver can only use the car with a feasible handoff, and one car cannot serve two overlapping driving tours. <a class="citation" href="#ref-miller2005">Miller, Roorda and Carrasco, 2005</a></p>
+<div class="demo" data-demo="vehicle" aria-labelledby="vehicle-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical tour</p><h3 id="vehicle-title">Where is the car parked?</h3></div></div>
+ <p class="demo-intro">The car starts at home and must be returned there. Assume parking and enough time at each stop. Choose how the traveler moves on each leg.</p>
+ <div class="vehicle-controls">
+  <label>Home to work<select data-leg="0"><option value="drive">Drive</option><option value="transit">Transit</option><option value="walk">Walk</option></select></label>
+  <label>Work to shop<select data-leg="1"><option value="transit">Transit</option><option value="walk">Walk</option><option value="drive">Drive</option></select></label>
+  <label>Shop to work<select data-leg="2"><option value="transit">Transit</option><option value="walk">Walk</option><option value="drive">Drive</option></select></label>
+  <label>Work to home<select data-leg="3"><option value="drive">Drive</option><option value="transit">Transit</option><option value="walk">Walk</option></select></label>
+ </div>
+ <div class="preset-line"><button type="button" class="control-button" data-car-preset="valid">Park and retrieve</button><button type="button" class="control-button" data-car-preset="invalid">Leave the car at work</button></div>
+ <div id="vehicle-output" aria-live="polite"></div>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Evaluate travel choices as a feasible sequence. A mixed-mode itinerary can work when it respects the location, availability and recovery of resources.</p>
+<p class="misconception"><strong>Common misconception</strong> A mode supported on every OD pair is automatically available for every leg. The traveler and the car must actually be at the same place when driving starts.</p>
+</section>
+
+<section class="lesson" id="accessibility">
+<header class="lesson-head"><span class="section-no">1.7</span><h2>Accessibility and Behavioral Responses</h2></header>
+<p class="objective"><strong>Learning objective</strong> Measure reachability and identify plausible responses to a subway investment.</p>
+<p><strong>Mobility</strong> describes movement, for example how quickly a person can travel across town. <strong>Accessibility</strong> describes the opportunities they can reach, given the spatial distribution of destinations, transport options, time windows, money and personal constraints. A person can reach more jobs if employers move closer, even when speed stays constant. A job reached in twenty minutes by auto may remain out of reach for a person without a car.</p>
+<p class="example"><strong>Transportation example</strong> A subway extension can make transit attractive for the same workplace, expose a different shopping district, make participation in a class feasible, change the time a traveler can leave, or make a stop on the way home easier. To capture each response the model needs a corresponding choice or schedule mechanism. A model with fixed purposes and destinations can show mode changes while holding those other outcomes fixed.</p>
+<div class="demo" data-demo="access" aria-labelledby="access-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical three-zone city</p><h3 id="access-title">Jobs within reach</h3></div></div>
+ <div class="paired-controls"><label for="access-origin">Depart from<select id="access-origin"><option value="0">A · Riverside</option><option value="1">B · Exchange</option><option value="2">C · Hillcrest</option></select></label><label for="access-mode">Travel mode<select id="access-mode"><option value="transit">Transit</option><option value="auto">Auto</option></select></label></div>
+ <div class="range-control"><label for="threshold">Maximum door-to-door travel time</label><output id="threshold-value" for="threshold">20 min</output><input id="threshold" type="range" min="5" max="45" value="20" step="1"></div>
+ <div id="access-output" aria-live="polite"></div>
+ <p class="caption">Counts sum jobs in destinations with a travel time at or below the bound. The selected mode is assumed available, and all jobs are assumed equally relevant and open during the period.</p>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Define whose reachability is measured, what counts as an opportunity, and which travel constraints the measure represents.</p>
+<p class="misconception"><strong>Common misconception</strong> Any activity-based model will predict a job or schedule change from a faster subway. Check whether those choices are permitted to respond.</p>
+</section>
+
+<section class="lesson" id="matrices">
+<header class="lesson-head"><span class="section-no">1.8</span><h2>OD Demand Matrices and Network Skims</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret a directional matrix cell and distinguish physical time from perceived travel burden.</p>
+<p>An <strong>origin–destination (OD) demand matrix</strong> counts movements for a defined population, mode, purpose or period. A <strong>network skim</strong> summarizes travel conditions between zones. Auto time can be stored in minutes, distance in kilometres or miles, and monetary cost in a stated currency and price year. <strong>Level of service (LOS)</strong> covers several such attributes, so a single OD can have many LOS matrices. Time- and direction-specific skims represent examples such as inbound congestion or a transit route that runs less frequently in the reverse direction.</p>
+<div class="demo" data-demo="matrix" aria-labelledby="matrix-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical morning period</p><h3 id="matrix-title">Demand or network conditions?</h3></div></div>
+ <div class="switch" role="group" aria-label="Matrix type">
+  <button type="button" data-matrix="demand" aria-pressed="true">OD demand</button>
+  <button type="button" data-matrix="auto" aria-pressed="false">Auto time</button>
+  <button type="button" data-matrix="transit" aria-pressed="false">Transit time</button>
+  <button type="button" data-matrix="cost" aria-pressed="false">Auto cost</button>
+ </div>
+ <div id="matrix-output" aria-live="polite"></div>
+ <p class="caption">Rows are origins and columns are destinations. The time matrices also feed the accessibility example. A diagonal can be positive because a zone covers an area, not a single location.</p>
+</div>
+<p class="example"><strong>Transportation example</strong> A directional transit trip from A to B takes 22 minutes in the hypothetical morning matrix. One consistent breakdown is 4 minutes of access walking, 4 of initial waiting, 10 in vehicle, 2 waiting for a transfer and 2 of egress walking. It has one transfer. Transfer walking can also be represented when measured. A count of transfers and a time spent transferring have different units, and a total wait field should be counted once.</p>
+<table class="content-table compact"><caption>22 physical minutes and an illustrative perceived burden</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Calculation</th><th scope="col">Result</th></tr></thead><tbody>
+<tr><th scope="row">Physical time</th><td>6 walking + 6 waiting + 10 riding</td><td>22 minutes</td></tr>
+<tr><th scope="row">Generalized disutility</th><td>2 × 6 walking + 2 × 6 waiting + 10 riding + 3 for one transfer</td><td>37 equivalent minutes</td></tr>
+</tbody></table>
+<p>The second calculation uses hypothetical weights and a penalty to describe perceived burden. Real generalized utilities may use a money cost converted to time or estimated directly in utility units. Duration for schedule checks still uses the physical clock.</p>
+<p><strong>OpenMatrix (OMX)</strong> uses the HDF5 file format to store named matrices and mappings from zone labels to matrix positions. In the hypothetical three-zone city, one OMX file could contain separate 3 × 3 matrices for morning auto travel time and evening transit travel time, along with the zone labels A, B, and C. A reader needs the matrix name, period, units, and mapping to interpret each value. <a class="citation" href="#ref-omx">ActivitySim data formats</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Consult the matrix name, units, period and direction before using any cell.</p>
+<p class="misconception"><strong>Common misconception</strong> A fare penalty or a second minute of perceived wait extends the schedule by that amount. Perceived burden and clock time are separate inputs.</p>
+</section>
+
+<section class="lesson" id="feedback">
+<header class="lesson-head"><span class="section-no">1.9</span><h2>Network Assignment and Feedback</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain why assignment with fixed demand and convergence of a demand–supply loop are distinct problems.</p>
+<p>Network assignment places demand on a supply network. Road congestion depends on how the vehicles load the links. Once congestion changes, the path times returned in updated skims can change modeled destinations, modes or departure times. In an iterative model, demand responds to the skims, assignment recomputes flows, and the process repeats. A route assignment equilibrium under fixed demand asks whether travelers can unilaterally improve their routes under a chosen equilibrium definition. Broader consistency asks whether updated supply and demand agree with each other too. <a class="citation" href="#ref-fhwa">FHWA guidance</a></p>
+<p class="example"><strong>Transportation example</strong> A highway expansion can decrease travel time at the original flow. Some travelers may then change routes or shift from transit to auto. Additional auto demand can erode the initial time savings. A full policy analysis may also need to examine trip generation and destination changes. The simplified experiment below isolates the mode split.</p>
+<div class="demo" data-demo="feedback" aria-labelledby="feedback-title">
+ <div class="demo-heading"><div><p class="demo-type">Hypothetical single market</p><h3 id="feedback-title">Can demand and congestion agree?</h3></div></div>
+ <div class="range-control"><label for="damping">Damped update weight (α)</label><output id="damping-value" for="damping">0.35</output><input id="damping" type="range" min="0.10" max="0.90" value="0.35" step="0.05"></div>
+ <label class="check-control"><input id="expansion" type="checkbox"> Model a 25% increase in road capacity</label>
+ <div id="feedback-chart"></div>
+ <div id="feedback-output" aria-live="polite"></div>
+ <details class="history"><summary>Show 12 iterations and the starting point</summary><div id="feedback-history"></div></details>
+ <div class="formula">
+  <p><strong>Update rule</strong> Hold demand at 1,000 person trips with one person per auto. Start with auto share <math><mi>s</mi><mo>=</mo><mn>0.50</mn></math>. Capacity <math><mi>K</mi></math> is 1,000 vehicles per modeled period, or 1,250 after expansion.</p>
+  <p>Let <math><msub><mi>t</mi><mi>a</mi></msub></math> be auto travel time in minutes and <math><mi>g</mi><mo>(</mo><mi>s</mi><mo>)</mo></math> the target auto share. Transit takes 28 minutes. The mode-choice coefficient of 0.26 is in inverse minutes.</p>
+  <math display="block">
+  <msub><mi>t</mi><mi>a</mi></msub>
+  <mo>=</mo>
+  <mn>12</mn>
+  <mo>+</mo>
+  <mn>30</mn>
+  <msup><mrow><mo>(</mo><mfrac><mrow><mn>1,000</mn><mi>s</mi></mrow><mi>K</mi></mfrac><mo>)</mo></mrow><mn>2</mn></msup>
+ </math>
+  <math display="block">
+  <mrow><mi>g</mi><mo>⁡</mo><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant="normal">e</mi><mrow><mn>0.26</mn><mrow><mo>(</mo><msub><mi>t</mi><mi>a</mi></msub><mo>−</mo><mn>28</mn><mo>)</mo></mrow></mrow></msup></mrow></mfrac>
+ </math>
+  <p>The undamped update uses <math><msub><mi>s</mi><mi mathvariant="normal">next</mi></msub><mo>=</mo><mrow><mi>g</mi><mo>⁡</mo><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow></math>. The damped update averages the current and target shares, with weight <math><mi>α</mi></math> on the target.</p>
+  <math display="block">
+  <msub><mi>s</mi><mi mathvariant="normal">next</mi></msub>
+  <mo>=</mo>
+  <mrow><mo>(</mo><mn>1</mn><mo>−</mo><mi>α</mi><mo>)</mo></mrow>
+  <mi>s</mi>
+  <mo>+</mo>
+  <mi>α</mi>
+  <mrow><mi>g</mi><mo>⁡</mo><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow>
+ </math>
+  <p>At the last displayed point, a fixed-point residual <math><mrow><mo>|</mo><mrow><mrow><mi>g</mi><mo>⁡</mo><mrow><mo>(</mo><mi>s</mi><mo>)</mo></mrow></mrow><mo>−</mo><mi>s</mi></mrow><mo>|</mo></mrow></math> of at most 0.005 meets the example’s 0.5 percentage-point tolerance.</p>
+ </div>
+</div>
+<p>Strong responses can overshoot: a high auto share creates congestion that makes transit more attractive in the next iteration, and that low auto share can then make driving attractive again. Damping retains some of the previous share and can reduce oscillation. Its success depends on the update rule, response strength and starting state. Check residuals and other relevant outputs over repeated iterations before interpreting consistency.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Assignment alone can settle route choices with given demand. Feedback also needs the demand implied by updated skims to remain consistent.</p>
+<p class="misconception"><strong>Common misconception</strong> A small change between two successive damped iterates proves the fixed-point condition. A small update weight can hide a large residual.</p>
+</section>
+
+<section class="lesson" id="model-families">
+<header class="lesson-head" id="our-project"><span class="section-no">1.10</span><h2>Activity-Based Model Families</h2></header>
+<p class="objective"><strong>Learning objective</strong> Distinguish a household scheduling approach, a regional model, and a configurable modeling platform.</p>
+<p>Activity-based models represent a person’s travel in the context of a day. A <strong>microsimulation</strong> generates outcomes for individual entities such as people or households. Different models can use these units while representing activity scheduling, travel choices, and network conditions in different ways.</p>
+<div class="table-wrap"><table class="content-table"><caption>Published approaches and software</caption><thead><tr><th scope="col">Name</th><th scope="col">Role</th></tr></thead><tbody>
+<tr><th scope="row">TASHA</th><td>A household activity-travel microsimulation approach. The published prototype builds daily schedules for household members and derives travel from their activities.</td></tr>
+<tr><th scope="row">GTAModel</th><td>A regional travel demand modeling system developed by the University of Toronto’s Travel Modelling Group. Its V4 activity-based design draws on TASHA.</td></tr>
+<tr><th scope="row">ActivitySim</th><td>An open-source platform for configuring and running activity-based models. Its documented examples show how different implementations use the platform’s components.</td></tr>
+</tbody></table></div>
+<p><a class="citation" href="#ref-miller2003">TASHA prototype</a> <a class="citation" href="#ref-gta">GTAModel V4 documentation</a> <a class="citation" href="#ref-activitysim">ActivitySim examples</a></p>
+<p class="example"><strong>Transportation example</strong> Suppose two workers in a one-car household must leave home at the same time for different destinations. A household vehicle-allocation model can check whether both solo-driving plans are feasible together. Estimating how the resulting travel affects road congestion also requires a network assignment model and a decision about how its travel times feed back into demand.</p>
+<p>Scheduling and vehicle constraints are developed in <a href="chapter04.html">Chapter 04</a> and <a href="chapter05.html">Chapter 05</a>. <a href="chapter06.html">Chapter 06</a> places these ideas in the context of regional models.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Read the model specification to find out which decisions it represents and which conditions it holds fixed.</p>
+</section>
+
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">1.11</span><h2>Chapter summary</h2></header>
+<ul class="summary-list">
+ <li>Most trip demand follows participation in activities at different places and times.</li>
+ <li>The four-step model organizes zonal totals, OD flows, mode splits and route loads. Person-day models give additional ways to represent linked decisions.</li>
+ <li>Car location, household supply and activity windows restrict the combinations a traveler can execute.</li>
+ <li>Use the correct OD matrix, time band, direction and units. Physical travel time and generalized disutility serve different tasks.</li>
+ <li>Network assignment can change travel conditions. A demand–supply loop requires a separate consistency check.</li>
+ <li>Interpret any policy scenario using the choices the model supports and the evidence used for validation.</li>
+</ul>
+</section>
+
+<section class="chapter-end" id="glossary">
+<header class="lesson-head"><span class="section-no">1.12</span><h2>Glossary</h2></header>
+<dl class="glossary">
+ <div><dt>Accessibility</dt><dd>Ability to reach relevant opportunities under travel and personal constraints.</dd></div>
+ <div><dt>Activity episode</dt><dd>An instance of an activity with a purpose, location, start and duration.</dd></div>
+ <div><dt>Assignment</dt><dd>Loading demand on paths or connecting services of a network.</dd></div>
+ <div><dt>Counterfactual</dt><dd>A comparison scenario describing what would happen under different conditions.</dd></div>
+ <div><dt>Damping</dt><dd>Averaging part of a proposed update with the previous iterate.</dd></div>
+ <div><dt>Generalized disutility</dt><dd>A common scale of perceived burden, combining attributes such as time, cost and transfers.</dd></div>
+ <div><dt>Headway</dt><dd>Time interval between consecutive services.</dd></div>
+ <div><dt>Level of service</dt><dd>Attributes of transport alternatives, such as time, distance, waits or cost.</dd></div>
+ <div><dt>Microsimulation</dt><dd>Generation of outcomes at the level of modeled entities such as persons or households.</dd></div>
+ <div><dt>OD demand</dt><dd>Number of movements from an origin zone to a destination zone under a given definition.</dd></div>
+ <div><dt>Skim</dt><dd>A matrix of network attributes indexed by origin and destination.</dd></div>
+ <div><dt>Tour</dt><dd>Linked trips beginning and ending at an anchor such as home or work.</dd></div>
+</dl>
+</section>
+
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">1.13</span><h2>Review questions</h2></header>
+<p>Try answering each question before expanding the response.</p>
+<details><summary>1. Why can a model fit current ridership and still give poor fare-policy advice?</summary><p>Existing observations may contain little fare variation. A model could fit current counts by learning service and land-use patterns while inferring a weak or incorrect fare response. A policy estimate needs evidence and assumptions about the choice change.</p></details>
+<details><summary>2. How could telework generate a new trip even as it removes commuting?</summary><p>It can turn a stop on the commute into a standalone outing, such as a midday walk to buy groceries.</p></details>
+<details><summary>3. What makes a synthetic population different from synthetic outcomes?</summary><p>The population is a roster of people and households with constructed characteristics. The outcomes are choices generated for that roster, such as trips, modes and times.</p></details>
+<details><summary>4. What is conserved when 450 generated trips are distributed among OD pairs?</summary><p>There are still 450 person trips. In the worked example, row totals match zonal starts and column totals match zonal ends.</p></details>
+<details><summary>5. How many vehicles result from 54 auto person trips at 1.5 people per vehicle?</summary><p>There are 36 vehicles. The transit person trip count uses a different unit and is assigned separately.</p></details>
+<details><summary>6. How can the same three away activities lead to either six trips or four?</summary><p>Three out-and-back outings take six legs. One outing that links all three stops takes four legs, including the initial departure and return.</p></details>
+<details><summary>7. What makes a transit lunch trip feasible after driving to work?</summary><p>The traveler can leave the car parked at work, return there as a transit passenger or pedestrian, and retrieve the vehicle for a later driving leg.</p></details>
+<details><summary>8. In the headway experiment, what happens when a 12-minute headway is cut to 6?</summary><p>Expected wait falls from 6 to 3 minutes under random, independent passenger arrival and perfectly regular service.</p></details>
+<details><summary>9. How could accessibility increase while travel speed stays the same?</summary><p>New or relocated opportunities can move within the same travel-time threshold. The count reachable grows even though the skim times are unchanged.</p></details>
+<details><summary>10. Why do the 90 A-to-B trips and the 22 transit minutes belong in different matrices?</summary><p>90 counts demand. 22 is a directional service attribute in minutes. They describe the same OD pair in the example but have different units and roles.</p></details>
+<details><summary>11. Why can two small successive updates give a misleading impression of convergence?</summary><p>With strong damping, each change is small even if the unadjusted target is far from the current share. Check the fixed-point residual as well.</p></details>
+<details><summary>12. What can a comparison against synthetic travel choices establish?</summary><p>It can measure agreement with the behavior generated by the reference simulator. Schedule feasibility can be assessed through structural checks. Real-world forecasting claims require evidence from observed behavior under relevant conditions.</p></details>
+</section>
+
+<section class="chapter-end review" id="interview">
+<header class="lesson-head"><span class="section-no">1.14</span><h2>Interview practice</h2></header>
+<details><summary>How would you explain a travel model to a transit planner?</summary><p>“I’d start with the decision the planner needs to make. If the question is how many buses will be needed, I want loads by route and time period. If it’s what happens after a frequency increase, I also need a credible model of how waiting time changes people’s choices.”</p></details>
+<details><summary>Why move from a trip-based model to an activity-first model?</summary><p>“I’d do it when the day’s constraints really matter. A commute, a pickup and a shopping stop may share one car and one schedule. Modeling the activities first gives me a way to check that the whole plan works.”</p></details>
+<details><summary>How would you tell whether a model can evaluate a transit frequency increase?</summary><p>“I’d check whether frequency changes the modeled wait and which travel choices can respond. If travelers can change mode but keep the same destinations, I’d explain the results at that scope.”</p></details>
+</section>
+
+<section class="chapter-end references" id="references">
+<header class="lesson-head"><span class="section-no">1.15</span><h2>References</h2></header>
+<ol>
+ <li id="ref-miller2003">Miller, E. J., &amp; Roorda, M. J. (2003). <cite>Prototype Model of Household Activity-Travel Scheduling.</cite> Transportation Research Record, 1831(1), 114–121. <a href="https://doi.org/10.3141/1831-13">DOI 10.3141/1831-13</a></li>
+ <li id="ref-miller2005">Miller, E. J., Roorda, M. J., &amp; Carrasco, J. A. (2005). <cite>A tour-based model of travel mode choice.</cite> Transportation, 32, 399–422. <a href="https://doi.org/10.1007/s11116-004-7962-3">DOI 10.1007/s11116-004-7962-3</a></li>
+ <li id="ref-miller2023">Miller, E. J. (2023, first published online). <cite>The current state of activity-based travel demand modelling and some possible next steps.</cite> Transport Reviews. <a href="https://doi.org/10.1080/01441647.2023.2198458">DOI 10.1080/01441647.2023.2198458</a></li>
+ <li id="ref-activitysim">ActivitySim consortium. <cite>Example Models</cite> (v1.5.1), including the prototype MTC and estimation examples. <a href="https://activitysim.github.io/activitysim/v1.5.1/users-guide/example_models.html">Tagged documentation</a></li>
+ <li id="ref-omx">ActivitySim consortium. <cite>Software Development</cite> (v1.5.1), file formats and model steps. <a href="https://activitysim.github.io/activitysim/v1.5.1/development.html">Tagged documentation</a></li>
+ <li id="ref-gta">Travel Modelling Group, University of Toronto. <cite>GTAModel V4 Introduction.</cite> <a href="https://tmg.utoronto.ca/doc/1.6/gtamodel/index.html">Official documentation</a></li>
+ <li id="ref-tts">Data Management Group, University of Toronto. <cite>Transportation Tomorrow Survey.</cite> <a href="https://dmg.utoronto.ca/transportation-tomorrow-survey/">Survey documentation</a></li>
+ <li id="ref-fhwa">Federal Highway Administration. <cite>Interim Guidance on the Application of Travel and Land Use Forecasting in NEPA.</cite> <a href="https://www.environment.fhwa.dot.gov/nepa/Travel_LandUse/travel_landUse_rpt.aspx">Official guidance</a> · <a href="https://www.fhwa.dot.gov/publications/research/operations/21082/21082.pdf">Multiresolution Modeling for Traffic Analysis</a></li>
+</ol>
+</section>
+
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter02.html"><small>Chapter 02</small><strong>Random Utility and Discrete Choice Models</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

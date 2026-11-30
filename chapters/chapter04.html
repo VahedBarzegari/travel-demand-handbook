@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Activity Generation, Location Choice, and TASHA Scheduling · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/chapter04.js" defer></script>
+</head>
+<body data-chapter="4">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li><a href="chapter01.html"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></a></li>
+  <li><a href="chapter02.html"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></a></li>
+  <li><a href="chapter03.html"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation</span></a></li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling</span></summary>
+    <ol class="section-rail" aria-label="Chapter 04 sections">
+     <li><a href="#architecture"><span class="nav-num">4.1</span>Architecture of Activity-Based Microsimulation</a></li>
+     <li><a href="#household-inputs"><span class="nav-num">4.2</span>Household and Person Inputs</a></li>
+     <li><a href="#activity-representation"><span class="nav-num">4.3</span>Activity Representation</a></li>
+     <li><a href="#generation"><span class="nav-num">4.4</span>Activity Generation</a></li>
+     <li><a href="#dependencies"><span class="nav-num">4.5</span>Dependencies Between Activities</a></li>
+     <li><a href="#priorities"><span class="nav-num">4.6</span>Mandatory and Discretionary Activities</a></li>
+     <li><a href="#anchors"><span class="nav-num">4.7</span>Persistent Activity Anchors</a></li>
+     <li><a href="#destination-choice"><span class="nav-num">4.8</span>Activity Location Choice</a></li>
+     <li><a href="#contextual-location"><span class="nav-num">4.9</span>Context-Dependent Destination Choice</a></li>
+     <li><a href="#space-time"><span class="nav-num">4.10</span>Space–Time Constraints and Time Geography</a></li>
+     <li><a href="#tasha-scheduling"><span class="nav-num">4.11</span>TASHA Activity Scheduling</a></li>
+     <li><a href="#heuristics"><span class="nav-num">4.12</span>Heuristic Scheduling Algorithms</a></li>
+     <li><a href="#conflicts"><span class="nav-num">4.13</span>Managing Activity Conflicts</a></li>
+     <li><a href="#physical-time"><span class="nav-num">4.14</span>Physical Travel Time and Door-to-Door Travel</a></li>
+     <li><a href="#mode-feasibility"><span class="nav-num">4.15</span>Scheduling Before Final Mode Choice</a></li>
+     <li><a href="#trip-tours"><span class="nav-num">4.16</span>Trip and Tour Formation</a></li>
+     <li><a href="#household-dependencies"><span class="nav-num">4.17</span>Household-Level Dependencies</a></li>
+     <li><a href="#research-directions"><span class="nav-num">4.18</span>Limitations and Research Directions</a></li>
+     <li><a href="#summary"><span class="nav-num">4.19</span>Chapter summary</a></li>
+     <li><a href="#glossary"><span class="nav-num">4.20</span>Glossary</a></li>
+     <li><a href="#review"><span class="nav-num">4.21</span>Review questions</a></li>
+     <li><a href="#references"><span class="nav-num">4.22</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+  <li><a href="chapter05.html"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li><a href="chapter07.html"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 04</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero">
+ <div class="chapter-hero-copy">
+  <p class="eyebrow">Chapter 04</p>
+  <h1>Activity Generation, Location Choice, and TASHA Scheduling</h1>
+  <p>Build a day from activity requests, choose feasible locations, and trace how travel emerges.</p>
+ </div>
+ <img class="hero-figure" src="../assets/figures/activity-scheduling.svg" width="466" height="350" alt="A diagram of a day with work, flexible stops, and travel">
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>You’ll turn household and person inputs into activity requests, choose destinations that fit existing commitments, and insert activities into a daily agenda. Compare the published TASHA procedure with simplified scheduling exercises, then derive the trips and tours and check them against the household’s available vehicles.</p>
+</section>
+<article class="chapter-article" aria-label="Activity Generation, Location Choice, and TASHA Scheduling">
+<section class="lesson" id="architecture">
+<header class="lesson-head"><span class="section-no">4.1</span><h2>Architecture of Activity-Based Microsimulation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Trace an activity-first model from households to trip chains and explain how travel choices feed back into schedule feasibility.</p>
+<p>An activity-based microsimulation represents people and households one at a time. It can start with a population and usual locations, generate requests for a day, and assemble a schedule by placing activities and the travel between them. Flexible destinations may be chosen during scheduling. Consecutive activities at distinct places create trips. Home returns and recurring anchors organize those trips into chains.</p>
+<p><strong>TASHA</strong>, the Travel Activity Scheduler for Household Agents in TMG’s documentation, is a household activity-travel scheduling approach. Its published prototype used activity projects and linked whole-day schedules, while the University of Toronto’s Travel Modelling Group (TMG) describes GTAModel V4 as a regional system drawing heavily on TASHA. The regional system also represents components beyond the scheduler, such as network assignment. The detailed account later in this chapter distinguishes the historical prototype from the GTAModel V4.0 guide. <a class="citation" href="#ref-prototype">Miller and Roorda, 2003</a> <a class="citation" href="#ref-gta">TMG, GTAModel V4</a></p>
+<p>These decisions are connected. A household member’s school pickup can restrict a second person’s schedule. A candidate shop depends on what comes before and after it. The available travel modes depend on the clock and resources, and travel feasibility can require reconsidering a destination or an activity time. A model can package these dependencies in several ways, depending on its data, runtime and behavioral assumptions.</p>
+<figure>
+ <ol class="stage-flow" aria-label="One possible arrangement of activity-first model components">
+  <li>Household roster, resources and usual places</li>
+  <li>Activity requests</li>
+  <li>Schedules and flexible locations</li>
+  <li>Trips, tours and mode choices</li>
+ </ol>
+ <figcaption class="caption">This is one direction of information flow. A failed itinerary can send a request back to scheduling, and overlapping vehicle needs can require changes to another household member’s plan.</figcaption>
+</figure>
+<p class="example"><strong>Illustrative example</strong> A worker schedules work and a stop for groceries. That schedule produces a home–work–shop–home chain. A tour-based mode choice model can then compare combinations such as driving throughout or walking and using transit on individual legs. Here <em>activity-based</em> describes how the demand was generated and <em>tour-based</em> identifies the unit over which mode feasibility or choices are evaluated. <a class="citation" href="#ref-mode">Miller, Roorda, and Carrasco, 2005</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> The activity schedule produces the trip chain, and the chain provides a context for mode choice.</p>
+<p class="misconception"><strong>Common misconception</strong> Activity-first demand generation requires choosing every trip’s mode independently. An activity-first day can support coordinated tour-level choice.</p>
+</section>
+
+<section class="lesson" id="household-inputs">
+<header class="lesson-head"><span class="section-no">4.2</span><h2>Household and Person Inputs</h2></header>
+<p class="objective"><strong>Learning objective</strong> Separate household resources, personal attributes and the travel outcomes a simulator generates.</p>
+<p>A household identifier links the people who share a home zone, income, vehicles and relationships. An individual record adds age, employment and student status, relationship to other members, and eligibility for resources such as eligibility to drive. The simulator also needs a time horizon, travel conditions between places, and information on the activities those places can support.</p>
+<p>Whether a variable is exogenous depends on where the model starts. A study can supply residence, vehicle ownership and usual work or school locations as fixed inputs for the simulated day. A broader system can generate these same values through upstream long-term models. A licence and vehicle ownership make driving possible in principle. The vehicle must also be available during the relevant time interval. Daily attendance at a workplace, the time of a shopping trip, and the chosen mode are examples of generated outcomes.</p>
+<div class="demo" data-schedule-demo="household" aria-labelledby="demo-household">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-household">Inspect a three-person household</h3></div>
+ <p class="demo-intro">Select a household member. Compare shared resources and personal attributes with an illustrative simulated day.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Specify which variables enter at the start of the day and which choices the daily model is intended to produce.</p>
+<p class="misconception"><strong>Common misconception</strong> Everyone in a one-car household can drive whenever they need to. Licence eligibility and concurrent requests can restrict access.</p>
+</section>
+
+<section class="lesson" id="activity-representation">
+<header class="lesson-head"><span class="section-no">4.3</span><h2>Activity Representation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Describe an activity episode and distinguish a desired request from a scheduled realization.</p>
+<p>Participation means undertaking a type of activity at least once in the modeled period. Frequency counts its episodes. An <strong>episode</strong> is one occurrence, with a purpose, start time, duration and location. The simple notation below gives these fields for episode <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>. A joint episode also identifies the set of participants, who need a compatible place and time.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>a</mi><mi>k</mi></msub><mo>=</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>p</mi><mi>k</mi></msub><mo>,</mo><msub><mi>s</mi><mi>k</mi></msub><mo>,</mo><msub><mi>d</mi><mi>k</mi></msub><mo>,</mo><msub><mi>l</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">a_k=(p_k,s_k,d_k,l_k)</annotation></semantics></math></div>
+<p>An activity request can specify a preferred start, a duration or range, an allowed location set, and a priority. A scheduled episode records the start, length and place that were actually accepted. Work and school often provide mandatory commitments. Discretionary activities include recreation, and maintenance activities include shopping or errands that support the household. These categories can overlap with whether an episode is individual or joint.</p>
+<p class="example"><strong>Illustrative example</strong> Two siblings may want a 45-minute joint recreation activity after school. A schedule might accept a 30-minute episode at a closer location, or leave the request unresolved. An evening at home can occupy residual time or contain explicit episodes for meals, remote work or rest. Trip diaries identify some home intervals around departures and arrivals, with much less detail about activities inside the home.</p>
+<div class="table-wrap"><table class="content-table compact">
+ <caption>One hypothetical request and its accepted episode</caption>
+ <thead><tr><th scope="col">Field</th><th scope="col">Requested</th><th scope="col">Scheduled</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Purpose and participants</th><td>Recreation for both siblings</td><td>Both attend</td></tr>
+  <tr><th scope="row">Start and duration</th><td>16:00 for 45 min</td><td>16:15 for 30 min</td></tr>
+  <tr><th scope="row">Location</th><td>Community or neighborhood park</td><td>Neighborhood park</td></tr>
+ </tbody>
+</table></div>
+<p class="takeaway"><strong>Key takeaway</strong> Keep requested activity attributes distinct from the realized schedule so compromises and exclusions remain visible.</p>
+<p class="misconception"><strong>Common misconception</strong> A trip diary supplies a complete record of every activity. Many in-home episodes are only partly observable through travel.</p>
+</section>
+
+<section class="lesson" id="generation">
+<header class="lesson-head"><span class="section-no">4.4</span><h2>Activity Generation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Use conditional frequency, timing and duration distributions to generate an activity request.</p>
+<p>Household travel surveys can provide weighted episode counts by purpose and demographic segment. A count distribution can combine participation and frequency, including zero. Alternatively, model participation first and then sample the positive count. Useful timing and duration models can condition on the count, traveler attributes and the time of day. Travel surveys often require reconstructing durations from successive reported trips and travel times.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false" form="prefix">(</mo><msub><mi>N</mi><mi>p</mi></msub><mo>=</mo><mi>k</mi><mo>∣</mo><msub><mi>X</mi><mi>n</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">P(N_p=k\mid X_n)</annotation></semantics></math>
+</div>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>p</mi></msub><annotation encoding="application/x-tex">N_p</annotation></semantics></math> is the daily number of episodes for purpose <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> is the requested count, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>X</mi><mi>n</mi></msub><annotation encoding="application/x-tex">X_n</annotation></semantics></math> contains observed characteristics for person <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. An empirical sampler draws directly from weighted counts. A count model estimates a statistical relationship, such as Poisson for suitable count variation or a negative binomial for overdispersion. Conditional or joint models can represent relationships among activities and their timing. The data determine the degree of demographic segmentation that can be supported.</p>
+<p class="example"><strong>Illustrative example</strong> For a hypothetical segment with a work commitment, let the probabilities of zero, one and two shopping episodes be 0.55, 0.35 and 0.10. Participation is 45%, and expected frequency is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo stretchy="false" form="prefix">(</mo><mn>0.55</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn><mo stretchy="false" form="prefix">(</mo><mn>0.35</mn><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>2</mn><mo stretchy="false" form="prefix">(</mo><mn>0.10</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0.55</mn></mrow><annotation encoding="application/x-tex">0(0.55)+1(0.35)+2(0.10)=0.55</annotation></semantics></math> episodes per day. Draw a uniform number between zero and one and compare it with the cumulative cutoffs 0.55 and 0.90.</p>
+<div class="demo" data-schedule-demo="frequency-sample" aria-labelledby="demo-frequency-sample">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-frequency-sample">Generate shopping frequencies</h3></div>
+ <p class="demo-intro">Compare two hypothetical conditional distributions. The seed makes the simulated counts reproducible.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p><strong>Documented TASHA procedure.</strong> The prototype uses empirical Transportation Tomorrow Survey (TTS) distributions. Its description of work episodes samples frequency, then start time conditional on frequency within admissible timing ranges, then duration given start time and feasibility. The GTAModel V4.0 guide also describes this ordering and finite retries when requests fail to fit within an activity project. The count models above are general alternatives. <a class="citation" href="#ref-prototype">Miller and Roorda, 2003</a> <a class="citation" href="#ref-scheduler">TMG scheduler guide</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Match each probability model to the available observations and report which times or outcomes it conditions on.</p>
+<p class="misconception"><strong>Common misconception</strong> A mean of 0.55 episodes means that 55% of people shop. Multiple episodes make frequency and participation different.</p>
+</section>
+
+<section class="lesson" id="dependencies">
+<header class="lesson-head"><span class="section-no">4.5</span><h2>Dependencies Between Activities</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare independent timing draws, joint mandatory schedules, and conditional whole-day sampling.</p>
+<p>Work and school participation can coincide for one person. Work and school schedules also structure when discretionary activities fit. More episodes can mean less time per episode, and one person’s commitments can restrict someone else’s pickup or joint outing. Drawing every item from its own marginal distribution can preserve the right frequencies while generating impossible combinations.</p>
+<div class="table-wrap"><table class="content-table"><caption>Three general modeling approaches</caption><thead><tr><th scope="col">Approach</th><th scope="col">What it captures</th><th scope="col">Trade-off</th></tr></thead><tbody>
+<tr><th scope="row">Independent timing</th><td>Each activity’s marginal timing distribution.</td><td>Combination conflicts must be diagnosed later.</td></tr>
+<tr><th scope="row">Joint mandatory timing</th><td>Compatible pairs such as work and school shifts.</td><td>Requires information on combinations and a way to handle rare patterns.</td></tr>
+<tr><th scope="row">Conditional whole-day patterns</th><td>Dependencies retained by drawing a complete pattern from a similar person-day.</td><td>Results depend on donor coverage and on what makes a donor comparable.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Illustrative example</strong> Half of workers in a small toy population start at 08:00 and half at 12:00. Half of school episodes start at 08:30 and half at 12:30. The observed pairs are early work with late school and late work with early school. Independent draws give four equally likely combinations, two of which overlap. Both compatible pairs leave at least 30 minutes between commitments, enough for the toy 20-minute trip.</p>
+<div class="demo" data-schedule-demo="dependency" aria-labelledby="demo-dependency">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-dependency">Compare matched timing with independent draws</h3></div>
+ <p class="demo-intro">Both methods preserve the same marginal timing probabilities. A conflict includes overlapping activities or less than 20 minutes to travel between them.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Donor sampling can retain real associations among work, errands, travel and household commitments. Its support comes from observed or reconstructed days, which may include constraints such as shift hours, limited childcare or poor bus service. It preserves observed timing dependencies without establishing when people would prefer to do activities under different conditions.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Matching each marginal distribution leaves open whether their joint combinations are plausible.</p>
+<p class="misconception"><strong>Common misconception</strong> Drawing a complete observed day identifies the person’s unconstrained preferences. Observed choices reflect the constraints of that day.</p>
+</section>
+
+<section class="lesson" id="priorities">
+<header class="lesson-head"><span class="section-no">4.6</span><h2>Mandatory and Discretionary Activities</h2></header>
+<p class="objective"><strong>Learning objective</strong> Represent different types of time commitments without imposing one rigidity rule on every person.</p>
+<p>An appointment typically comes with a specific time. Work and school may fix start and end times, or allow choices across shifts or flexible hours. Shopping, recreation and household maintenance often have wider timing or location choices, subject to opening hours, availability and social commitments. An escort can be tightly constrained by another person’s schedule even if it is a short episode.</p>
+<p class="example"><strong>Illustrative example</strong> A school pickup at 17:30 fixes a deadline for the only eligible accompanying adult. A 30-minute shop before pickup could start later, shorten if the errand allows it, move to a nearer store, or be left unresolved. A shift worker may have no start-time flexibility today and more choice on another day.</p>
+<p>Priority defines which requests are protected or considered earlier. It differs from a requirement that every generated request must be performed. A scheduler should decide how to log rejected requests, time shifts and duration changes. A high retention rate has little value if it is achieved by moving fixed work or school commitments to implausible times.</p>
+<div class="table-wrap"><table class="content-table compact">
+ <caption>Illustrative commitments and the limits they impose</caption>
+ <thead><tr><th scope="col">Commitment</th><th scope="col">Scheduling rule</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">School pickup</th><td>Protect the fixed time and check whether the eligible adult can reach school.</td></tr>
+  <tr><th scope="row">Work shift</th><td>Use the worker’s assigned hours or their allowed start-time range.</td></tr>
+  <tr><th scope="row">Shopping</th><td>Allow changes within the errand’s duration needs and store opening hours.</td></tr>
+ </tbody>
+</table></div>
+<p class="takeaway"><strong>Key takeaway</strong> Represent the flexibility of the actual episode, including constraints determined by other people.</p>
+<p class="misconception"><strong>Common misconception</strong> Every episode with a mandatory purpose has the same fixed time. A flexible work shift and a fixed appointment require different constraints.</p>
+</section>
+
+<section class="lesson" id="anchors">
+<header class="lesson-head"><span class="section-no">4.7</span><h2>Persistent Activity Anchors</h2></header>
+<p class="objective"><strong>Learning objective</strong> Separate usual locations from decisions about where and when activities happen on a particular day.</p>
+<p>A persistent anchor is a known, recurring place such as home, a usual workplace or an educational institution. It can remain attached to a person across days until a long-term change such as a move, new job, or school transition occurs. A daily schedule is separate. Working remotely can suppress the trip to the workplace without changing the workplace record. A person may have two real workplaces, take a secondary work visit, or attend an occasional training session elsewhere.</p>
+<div class="demo" data-schedule-demo="anchors" aria-labelledby="demo-anchors">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-anchors">Follow a workplace across five days</h3></div>
+ <p class="demo-intro">Compare drawing a workplace once with drawing it independently each day. A remote day changes the actual visit.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="example"><strong>Illustrative example</strong> A person assigned to Zone A can work at that site on Monday and Thursday, start at different times, and work at home on Wednesday. If they also have an evening job in Zone C, both commitments can refer to persistent sites without making the same daily visits mandatory.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Preserve long-term anchors while modeling daily attendance and timing separately.</p>
+<p class="misconception"><strong>Common misconception</strong> A fixed workplace means the worker makes the same commute every day. Participation and timing can vary.</p>
+</section>
+
+<section class="lesson" id="destination-choice">
+<header class="lesson-head"><span class="section-no">4.8</span><h2>Activity Location Choice</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compute destination probabilities from travel impedance and attractions over a feasible set.</p>
+<p>A destination can be appealing because it offers relevant jobs, school places, retail services or other activities. Land use, population and employment may proxy for opportunity, and time or generalized impedance can discourage traveling farther. The illustrative logit below combines <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><annotation encoding="application/x-tex">T_{nj}</annotation></semantics></math>, travel impedance from the chooser’s relevant origin to zone <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>A</mi><mi>j</mi></msub><annotation encoding="application/x-tex">A_j</annotation></semantics></math>, a count of appropriate opportunities there. The set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>n</mi></msub><annotation encoding="application/x-tex">C_n</annotation></semantics></math> contains feasible zones.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>β</mi><mi>T</mi></msub><msub><mi>T</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>β</mi><mi>A</mi></msub><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>A</mi><mi>j</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_{nj}=\beta_TT_{nj}+\beta_A\ln(1+A_j)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>=</mo><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>∈</mo><msub><mi>C</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>k</mi></mrow></msub></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">P_{nj}=\frac{\mathrm{e}^{V_{nj}}}{\sum_{k\in C_n}\mathrm{e}^{V_{nk}}}</annotation></semantics></math>
+</div>
+<p>In this toy choice set a zone with zero relevant opportunities is excluded before computing weights. The fact that its logarithm would be zero gives no reason to offer it. Real eligibility can depend on a school catchment, available places, job type, car access, opening hours or another constraint. A zonal count does not show competition for a limited number of jobs, school places or parking spaces. Capacity and competition may need an explicit allocation or market mechanism.</p>
+<p class="example"><strong>Illustrative example</strong> Three zones offer 15, 35 and 55 places, at 12, 20 and 30 minutes. With time slope −0.06 per minute and attractiveness slope 0.8, utilities are approximately 1.498, 1.667 and 1.420. Normalizing the exponentials gives probabilities of 32.2%, 38.1% and 29.8% after rounding. The middle zone’s extra opportunities outweigh its travel penalty relative to the closest zone.</p>
+<div class="demo" data-schedule-demo="destination-choice" aria-labelledby="demo-destination-choice">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-destination-choice">Calculate probabilities over eligible zones</h3></div>
+ <p class="demo-intro">Adjust travel times, opportunities, and slopes. When no zone qualifies, the example reports an empty choice set.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Check eligibility before scoring destinations. Attraction and travel resistance then shape relative choice probabilities.</p>
+<p class="misconception"><strong>Common misconception</strong> Every listed zone should receive a nonzero probability in logit. Unavailable zones are outside the denominator.</p>
+</section>
+
+<section class="lesson" id="contextual-location">
+<header class="lesson-head"><span class="section-no">4.9</span><h2>Context-Dependent Destination Choice</h2></header>
+<p class="objective"><strong>Learning objective</strong> Choose an impedance definition that matches the surrounding activities and the modeled decision stage.</p>
+<p>Home-based impedance uses the home origin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>, for example when evaluating a potential destination for a dedicated trip from home. Previous-activity impedance uses the current activity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>, such as the workplace when someone has just finished work. When both adjacent commitments are known, the incremental detour compares the route via candidate <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> to the direct route from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> to the next activity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>b</mi><annotation encoding="application/x-tex">b</annotation></semantics></math>.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>H</mi><mo>,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_j=T_{H,j}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>a</mi><mo>,</mo><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_j=T_{a,j}</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>T</mi><mi>j</mi></msub><mo>=</mo><msub><mi>T</mi><mrow><mi>a</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>j</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>a</mi><mo>,</mo><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\Delta T_j=T_{a,j}+T_{j,b}-T_{a,b}</annotation></semantics></math>
+</div>
+<p class="example"><strong>Illustrative example</strong> Work to home takes 30 minutes. Work to Shop A takes 25 and A to home takes 20, a 15-minute detour. Work to Shop B takes 22 and B to home takes 10, a 2-minute detour. A separate morning trip from home can make A more convenient even though B fits the commute better.</p>
+<div class="demo" data-schedule-demo="context" aria-labelledby="demo-context">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-context">Compare three definitions of impedance</h3></div>
+ <p class="demo-intro">Select the origin or detour measure and see how it changes the ranking of the same two shops.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Use the information available at the modeled decision stage. A next activity that will be decided later can create leakage in an estimation design that assumes its location already known. Replacing home impedance with detour time can change the meaning and variation of the variables. Check compatibility or re-estimate before transferring coefficients. A multimodal logsum can measure the attractiveness of several travel options on a consistent utility scale. It does not supply the elapsed minutes needed to check a deadline. <a href="chapter03.html#logsum-welfare">Chapter 03 on the logsum</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> The appropriate measure of resistance depends on which locations and commitments are known when a destination is considered.</p>
+<p class="misconception"><strong>Common misconception</strong> A shorter trip from the previous activity always means a smaller detour. Travel onward to the next commitment also matters.</p>
+</section>
+
+<section class="lesson" id="space-time">
+<header class="lesson-head"><span class="section-no">4.10</span><h2>Space–Time Constraints and Time Geography</h2></header>
+<p class="objective"><strong>Learning objective</strong> Use preceding and following commitments to check when a location can support an activity.</p>
+<p>Time geography treats a person’s position and time together. A <strong>space–time path</strong> traces one possible trajectory. A <strong>space–time prism</strong> is the set of possible positions and times given anchors and travel capabilities. A two-dimensional accessibility map can project the spatial portion of that set, but it loses when each location can be visited and for how long. Constraints can also come from access rules, shared resources and other people’s schedules. <a class="citation" href="#ref-timegeo">Hägerstrand, 1970</a></p>
+<p>For fixed travel times between two commitments, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>e</mi><mi>a</mi></msub><annotation encoding="application/x-tex">e_a</annotation></semantics></math> is the first activity’s end, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>s</mi><mi>b</mi></msub><annotation encoding="application/x-tex">s_b</annotation></semantics></math> is the next activity’s start, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>d</mi><mi>j</mi></msub><annotation encoding="application/x-tex">d_j</annotation></semantics></math> is the candidate activity’s duration. With no added time restrictions, the trip to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, activity, and trip onward must together fit in the available gap.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>a</mi><mo>,</mo><mi>j</mi></mrow></msub><mo>+</mo><msub><mi>d</mi><mi>j</mi></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>j</mi><mo>,</mo><mi>b</mi></mrow></msub><mo>≤</mo><msub><mi>s</mi><mi>b</mi></msub><mo>−</mo><msub><mi>e</mi><mi>a</mi></msub></mrow><annotation encoding="application/x-tex">T_{a,j}+d_j+T_{j,b}\leq s_b-e_a</annotation></semantics></math></div>
+<p class="example"><strong>Illustrative example</strong> Work ends at 17:00 and the person needs to be home at 18:00. At 30 minutes of shopping, Shop A needs 45 + 30 = 75 minutes and Shop B needs 32 + 30 = 62. Neither fits. At 20 minutes of shopping, A needs 65 and B needs 52. Only B qualifies, with eight minutes to spare.</p>
+<div class="demo" data-schedule-demo="space-time" aria-labelledby="demo-space-time">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-space-time">Find shops the schedule can reach</h3></div>
+ <p class="demo-intro">The toy segments have fixed distances, chosen to give 45 and 32 total minutes at 30 km/h. Change the gap, shopping duration, or speed.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>A store opening late, a missed transit departure or a car parked somewhere else can eliminate a location that passes a coarse screen. With time-dependent travel, evaluate each leg at its candidate departure time. With operating hours or a pickup window, check whether a valid activity start and finish exists. The exercise visualizes each destination’s time budget at a single speed, which is one simplified slice of the scheduling problem.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Feasibility defines options the schedule can accommodate. Utility ranks or scores those options afterward.</p>
+<p class="misconception"><strong>Common misconception</strong> A good destination utility makes a site feasible even if its visit violates an existing commitment.</p>
+</section>
+
+<section class="lesson" id="tasha-scheduling">
+<header class="lesson-head"><span class="section-no">4.11</span><h2>TASHA Activity Scheduling</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain the documented scheduling relationships and distinguish descriptions of different versions.</p>
+<p><strong>Published prototype, 2003.</strong> Miller and Roorda grouped related episodes into <strong>projects</strong> with a common purpose. Each project had an agenda of requests being considered. In this prototype a project agenda prevented within-project overlap but did not reserve travel. The person schedule combined project agendas, inserting travel between different locations. The starting schedule was an at-home day. Joint episodes required a common start, duration and place for all participants. When an insertion conflicted, rules could shift or shorten episodes, with rejection possible. The prototype used auto travel time in schedule formation before the separate chain mode choice step. <a class="citation" href="#ref-prototype">Miller and Roorda, 2003</a></p>
+<p><strong>Documented GTAModel V4.0 scheduler.</strong> The TMG guide describes personal work, school, other and market projects and household joint activities. Full-time students have school inserted first. For other people the documented order places work before school. Joint activities follow, then individual flexible episodes. As activities enter the person schedule, the scheduler accounts for travel and may change timing or duration. The guide describes a half-of-original-duration floor during this step and a separate finite retry process for activity generation. These are version-specific rules.</p>
+<figure>
+ <ol class="schedule-process" aria-label="Relationships described in the GTAModel V4.0 scheduler guide">
+  <li><strong>Generate episodes</strong><span>Frequency, start time and duration draws populate individual and household projects.</span></li>
+  <li><strong>Combine projects</strong><span>Priority governs insertion into person schedules, with joint episodes coordinated across the household.</span></li>
+  <li><strong>Fit times and locations</strong><span>For flexible destinations, discard zones that fail the travel-and-activity window and draw among the remaining options.</span></li>
+  <li><strong>Form trip chains</strong><span>Home returns delimit chains after the schedules are built. The chains then reach mode choice.</span></li>
+ </ol>
+ <figcaption class="caption">Relationships described in the GTAModel V4.0 scheduler guide. <a class="citation" href="#ref-scheduler">TMG, Scheduler</a></figcaption>
+</figure>
+<p>The guide distinguishes destination models for work-based business, market and other activities. For selection during scheduling it describes an auto-time feasibility screen, with remaining zones retaining probabilities for the draw. It also describes a home-return rule when the traveler can reach home and spend more than 15 minutes there before continuing. The earlier prototype paper gives its own priority order, starting with work business and other work commitments before school. Read version-specific documentation before generalizing the detailed rules. <a class="citation" href="#ref-scheduler">TMG, Scheduler</a> <a class="citation" href="#ref-prototype">Miller and Roorda, 2003</a></p>
+<p class="example"><strong>Illustrative example</strong> A household shopping episode needs a slot shared by everyone participating. Even a shop close to one household member can fail if another cannot travel there in time. In a project-based scheduler, the candidate belongs to a joint agenda before its final time and place have been confirmed.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Project agendas organize intentions. The person schedules resolve time, travel, place and participation together.</p>
+<p class="misconception"><strong>Common misconception</strong> Every prototype detail is a rule for every later implementation of TASHA. Document the version whenever a specific threshold or ordering matters.</p>
+</section>
+
+<section class="lesson" id="heuristics">
+<header class="lesson-head"><span class="section-no">4.12</span><h2>Heuristic Scheduling Algorithms</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain why greedy insertion is useful and identify situations where order changes the result.</p>
+<p>A day with many requests has combinations of sequences, locations, travel options, start times and durations. Simultaneously scheduling other household members expands that search. A heuristic reduces the work by applying a rule or restricting the search. <strong>Sequential insertion</strong> places requests one at a time. A greedy variant keeps locally preferred placements. Priority can put important commitments first. Local search can revise a small part of the agenda, backtracking can undo an earlier placement, and repair procedures can handle violations after a preliminary pass.</p>
+<div class="demo" data-schedule-demo="insertion" aria-labelledby="demo-insertion">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-insertion">Try two priority orders in the same agenda</h3></div>
+ <p class="demo-intro">Work ends at 16:30 and a home commitment starts at 18:00. The fixed grocery and gym requests each fit by themselves.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="example"><strong>Illustrative example</strong> The grocery request is 17:00–17:25 and the gym request is 17:05–17:35. Work-to-grocery and grocery-to-home each take 20 minutes. Work-to-gym and gym-to-home take 20 and 15. The two requests overlap, so the first one accepted is the one retained in this exercise. A more flexible policy could explore new times or destinations.</p>
+<details class="method-advanced"><summary>Generic insertion pseudocode</summary>
+ <p>This teaching procedure describes a simple priority-based scheduler. The interactive example scans an integer-minute grid and keeps commitments already accepted fixed.</p>
+ <ol class="explain-list">
+  <li>Initialize the agenda with fixed activities and day boundaries.</li>
+  <li>Sort the requests by the chosen priority.</li>
+  <li>For each request, enumerate insertion gaps and eligible locations.</li>
+  <li>Compute both candidate travel legs and check time, operating hours and resources.</li>
+  <li>Try permitted adjustments and retain a feasible candidate using the chosen scoring rule.</li>
+  <li>Insert the candidate or record the request and the reason it remains unresolved.</li>
+  <li>Continue through all requests and validate the resulting agenda.</li>
+ </ol>
+</details>
+<p>Heuristics trade search time against behavioral detail and solution quality. A rule can produce a plausible, fast local schedule without guaranteeing a global optimum. Compare sensitivity to insertion order and log which decisions changed so the consequences are visible.</p>
+<p class="takeaway"><strong>Key takeaway</strong> The order and repair rules are part of the model. Evaluate their effects alongside computational performance.</p>
+<p class="misconception"><strong>Common misconception</strong> If no option fits at one insertion step, no feasible whole-day schedule exists. Earlier placements could be responsible.</p>
+</section>
+
+<section class="lesson" id="conflicts">
+<header class="lesson-head"><span class="section-no">4.13</span><h2>Managing Activity Conflicts</h2></header>
+<p class="objective"><strong>Learning objective</strong> Evaluate which flexible changes resolve a conflict and when a request should remain unresolved.</p>
+<p>A conflict can be handled by shifting start time, shortening duration, changing the location, resequencing the activities, or rescheduling them in a different part of the day. When the permitted changes cannot resolve a conflict, reject or record the request for later treatment. Changing an agreed appointment can affect another traveler, so availability and priorities should constrain the repair.</p>
+<p>A hypothetical local objective scores start displacement from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>s</mi><mo>*</mo></msup><annotation encoding="application/x-tex">s^*</annotation></semantics></math> and duration lost relative to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>d</mi><mo>*</mo></msup><annotation encoding="application/x-tex">d^*</annotation></semantics></math>. The weights <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>s</mi></msub><annotation encoding="application/x-tex">w_s</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>w</mi><mi>d</mi></msub><annotation encoding="application/x-tex">w_d</annotation></semantics></math> are nonnegative penalties per minute. The explicit duration upper bound ensures the duration penalty never rewards extending the activity past its request.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><msub><mi>w</mi><mi>s</mi></msub><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><msup><mi>s</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">|</mo><mi>+</mi><msub><mi>w</mi><mi>d</mi></msub><mo stretchy="false" form="prefix">(</mo><msup><mi>d</mi><mo>*</mo></msup><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">J=w_s|s-s^*|+w_d(d^*-d)</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><msup><mi>s</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msub><mi mathvariant="normal">Δ</mi><mi>s</mi></msub><mo>,</mo><mspace width="2.0em"></mspace><msub><mi>d</mi><mi mathvariant="normal">min</mi></msub><mo>≤</mo><mi>d</mi><mo>≤</mo><msup><mi>d</mi><mo>*</mo></msup></mrow><annotation encoding="application/x-tex">|s-s^*|\leq \Delta_s,\qquad d_{\min}\leq d\leq d^*</annotation></semantics></math>
+</div>
+<p class="example"><strong>Illustrative example</strong> Work ends at 17:00 and pickup is fixed at 18:00. The legs to and from the shop take 15 and 20 minutes. Shopping is requested at 17:05 for 30 minutes. The earliest start is 17:15 and the latest finish is 17:40. With a 10-minute shift allowed and a 25-minute minimum, a start of 17:15 and duration of 25 minutes fit. At unit weights the penalty is 10 + 5 = 15. A shift limit of five minutes or a 30-minute minimum leaves the request unresolved.</p>
+<div class="demo" data-schedule-demo="conflict" aria-labelledby="demo-conflict">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-conflict">Choose how much a flexible request can move</h3></div>
+ <p class="demo-intro">Keep work and pickup fixed. Change the allowable shift and minimum shopping duration, then inspect the accepted interval or rejection.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>A pure retention maximizer could force the wrong person to drop a commitment or place shopping at a time inconsistent with access. Check feasibility and review which people and purposes bear time losses or rejections. The bounds and weights in this example are chosen for teaching.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A meaningful repair respects protected commitments and makes the cost of accommodating other requests visible.</p>
+<p class="misconception"><strong>Common misconception</strong> Retaining more requests is always an improvement. Large shifts or severe shortening can reduce realism.</p>
+</section>
+
+<section class="lesson" id="physical-time">
+<header class="lesson-head"><span class="section-no">4.14</span><h2>Physical Travel Time and Door-to-Door Travel</h2></header>
+<p class="objective"><strong>Learning objective</strong> Construct complete elapsed travel times for scheduling and distinguish them from time-equivalent disutility.</p>
+<p>A schedule needs the clock time from leaving one activity to reaching the next. Depending on the mode, that can include access walking, initial waiting, riding, transfer walking and waiting, egress, and parking or other terminal time. Count each component once. In-vehicle minutes alone describe only movement on a vehicle. Generalized travel time weights components for behavioral modeling and measures equivalent disutility in time units.</p>
+<p class="example"><strong>Illustrative example</strong> Driving takes 20 minutes, parking takes 3, and walking from parking takes 3, so car travel uses 26 minutes. A transit trip has 5 minutes of access, 7 minutes of initial wait, 20 minutes on board, and 4 minutes of egress, totaling 36 minutes. A transfer would add its own elapsed walking and waiting if those were outside the existing fields.</p>
+<div class="demo" data-schedule-demo="door-to-door" aria-labelledby="demo-door-to-door">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-door-to-door">Build two door-to-door times</h3></div>
+ <p class="demo-intro">Vary each disjoint component. The transit transfer field adds extra walk and wait beyond the initial wait.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Scheduling tests the elapsed clock. Destination and mode choice can use the same physical components and value them differently. Coordinate directional travel times, departure periods, access assumptions and units across those modules. Generalized minutes or utility cannot be directly added to an activity clock. <a href="chapter03.html#generalized-cost">Chapter 03 on generalized cost</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Keep one consistent physical travel clock and a separate behavioral valuation.</p>
+<p class="misconception"><strong>Common misconception</strong> A 1.5 weight on waiting means a six-minute wait occupies nine minutes in the schedule. It still takes six elapsed minutes.</p>
+</section>
+
+<section class="lesson" id="mode-feasibility">
+<header class="lesson-head"><span class="section-no">4.15</span><h2>Scheduling Before Final Mode Choice</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare scheduling and mode choice architectures and identify limits of a single-leg screen.</p>
+<div class="table-wrap"><table class="content-table"><caption>General ways to connect scheduling and mode choice</caption><thead><tr><th scope="col">Approach</th><th scope="col">Benefit</th><th scope="col">Limitation</th></tr></thead><tbody>
+<tr><th scope="row">Representative mode during scheduling</th><td>Quick and easy to explain.</td><td>Intervals may be invalid for the modes travelers can actually use.</td></tr>
+<tr><th scope="row">Iterate scheduling and mode choice</th><td>Can repair conflicts after more detailed mode times are available.</td><td>Discrete changes can cycle. Require a stopping rule and record unresolved cases.</td></tr>
+<tr><th scope="row">Check feasible multimodal options during scheduling</th><td>Reserves a physical window and keeps feasible choices available.</td><td>Several feasible legs can still fail as one itinerary.</td></tr>
+<tr><th scope="row">Joint scheduling and mode choice</th><td>Can represent coupled commitments and resources throughout the decision.</td><td>Larger search and more demanding behavioral assumptions.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Illustrative example</strong> A 30-minute gap accommodates a 15-minute car trip, 25-minute transit trip and 20-minute bicycle trip, given availability. A 45-minute walk fails. If the car is unavailable, time alone cannot add it back.</p>
+<div class="demo" data-schedule-demo="multimodal" aria-labelledby="demo-multimodal">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-multimodal">Screen the physical modes for one leg</h3></div>
+ <p class="demo-intro">Change the time window and available resources. Transit and walking remain available in this toy choice set.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Each leg may separately have an option, yet the full itinerary can still fail. A person cannot drive a car from a shop they reached by walking if their car is elsewhere. A plan must track resource location across trips and check competition for vehicles across people. In an iterative scheduler, switching modes can require a later departure that changes feasibility and changes the mode back. This local consistency problem differs from regional assignment feedback, which updates network times when aggregate traffic changes. <a href="chapter05.html">Chapter 05 on tour mode choice and fleet allocation</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Screen individual legs, then confirm the complete physical sequence and any shared resource constraints.</p>
+<p class="misconception"><strong>Common misconception</strong> If every leg has at least one feasible mode, those modes can always be combined into a feasible day.</p>
+</section>
+
+<section class="lesson" id="trip-tours">
+<header class="lesson-head"><span class="section-no">4.16</span><h2>Trip and Tour Formation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive trip records, home-based tours and nested subtours from a completed activity day.</p>
+<p>A trip connects consecutive activities at distinct places. Its origin is the preceding location and its destination is the following location. Departure and arrival must fit between the end of the first activity and the start of the second. Waiting or idle time can occupy the rest of the gap. The example departs at the preceding activity’s end and adds a fixed physical travel time.</p>
+<p>A home-based tour starts at departure from home and ends on the next return. Work or shopping between those boundaries is an intermediate stop within the tour. An at-work subtour leaves a workplace, visits another place and returns to the same work anchor before the person returns home. Its legs remain part of the larger trip chain, so trip totals should count each movement once.</p>
+<div class="table-wrap"><table class="content-table"><caption>Counting distinct trips and tour boundaries in illustrative days</caption><thead><tr><th scope="col">Sequence</th><th scope="col">Trips</th><th scope="col">Home-based tours</th><th scope="col">Work subtours</th></tr></thead><tbody>
+<tr><th scope="row">Home → Work → Home</th><td>2</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Home → Work → Shopping → Home</th><td>3</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Home → Work → Lunch → Work → Home</th><td>4</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">Home → Work → Home → Shopping → Home</th><td>4</td><td>2</td><td>0</td></tr>
+</tbody></table></div>
+<div class="demo" data-schedule-demo="trip-tour" aria-labelledby="demo-trip-tour">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-trip-tour">Extract trips and tours from a day</h3></div>
+ <p class="demo-intro">Add lunch away from work and choose whether shopping is on the way home or after a separate home return.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Returning home releases a vehicle commitment if the vehicle returns too, potentially letting another person drive in a later interval. A tour-generation model draws or predicts tour structures as inputs to later scheduling. Activity-first extraction instead identifies tours in a day that has already been built. <a class="citation" href="#ref-mode">Miller, Roorda, and Carrasco, 2005</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Count the movements once and use anchor returns to identify the scopes of travel decisions.</p>
+<p class="misconception"><strong>Common misconception</strong> A nested lunch subtour adds its trips again to the day’s total. Its legs are already present in the enclosing tour.</p>
+</section>
+
+<section class="lesson" id="household-dependencies">
+<header class="lesson-head"><span class="section-no">4.17</span><h2>Household-Level Dependencies</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain when feasible individual plans cannot be executed together.</p>
+<p>Vehicles, joint activities, escort and passenger-serving travel link household members’ schedules. A person who is available to collect a child must reach the right place at the right time. A joint activity requires compatible participation and travel for everyone involved. A vehicle used by one member may be unavailable to others until it is released at a location they can reach.</p>
+<p class="example"><strong>Illustrative example</strong> One driver requires the household car 08:00–17:00 and another 09:00–13:00. Each fits when checked alone against a single vehicle. Their shared peak demand is two, so they cannot both drive. If the second driver departs at exactly 17:00 and the first has returned the vehicle home, the two half-open intervals meet without overlapping.</p>
+<div class="demo" data-schedule-demo="fleet" aria-labelledby="demo-fleet">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-fleet">Test two workers against a household fleet</h3></div>
+ <p class="demo-intro">Both drivers start and return at home; one reserves from 08:00 to 17:00. Change the second reservation and the available vehicle count.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>The 2003 scheduling prototype coordinated joint activity times. The 2005 mode-choice paper develops vehicle competition and distinguishes mechanisms proposed for passenger service and joint travel from the initial estimated implementation. <a class="citation" href="#ref-prototype">Miller and Roorda, 2003</a> <a class="citation" href="#ref-mode">Miller, Roorda, and Carrasco, 2005</a> <a href="chapter05.html">Chapter 05</a> develops the choice and allocation mechanisms.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Household feasibility must be checked over overlapping demands for the same resources and commitments.</p>
+<p class="misconception"><strong>Common misconception</strong> The best feasible plan for each person separately is automatically feasible for the household.</p>
+</section>
+
+<section class="lesson" id="research-directions">
+<header class="lesson-head"><span class="section-no">4.18</span><h2>Limitations and Research Directions</h2></header>
+<p class="objective"><strong>Learning objective</strong> Recognize what observed schedules can reveal and what claims require additional data or behavioral evidence.</p>
+<p>Travel diaries provide valuable trips and timing, with missing or rounded information and limited details on in-home activity. Preferences, constraints, and adjustments can produce the same observed time. Sparse segments make it hard to estimate dependencies among activities and household members. Fitting reconstructed days therefore cannot by itself identify how people would reschedule under changed constraints.</p>
+<p>Miller’s review argues for stronger behavioral models of participation and location, household interaction, in-home and out-of-home trade-offs, and scheduling across multiple days. In his account, remote work and online shopping expose limits of fixed historical participation patterns. These are research challenges, separate from the documented mechanisms summarized earlier. Multi-day learning, accessibility-sensitive participation, and responses to remote work should be treated as hypotheses to test wherever the implementation and data support them. <a class="citation" href="#ref-review">Miller, 2023</a></p>
+<p class="example"><strong>Illustrative example</strong> A historical weekday model can place office commutes and errands plausibly in one city yet overpredict travel after employers adopt hybrid schedules. New network data and population inputs do not establish attendance rates, household coordination or transferable timing preferences. Test the schedule and travel distributions on independent data, and examine responses to changes in access or service where credible comparisons are available.</p>
+<div class="table-wrap"><table class="content-table compact">
+ <caption>Evidence for different kinds of validation</caption>
+ <thead><tr><th scope="col">Question</th><th scope="col">What to check</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Can the schedule be executed?</th><td>Check times, travel and shared resources against modeled constraints.</td></tr>
+  <tr><th scope="row">Do the schedules resemble observed days?</th><td>Compare timing, participation and trip chains with independent travel diaries.</td></tr>
+  <tr><th scope="row">Does behavior transfer?</th><td>Test with data from another time or region, or use observations before and after a documented change.</td></tr>
+ </tbody>
+</table></div>
+<p class="takeaway"><strong>Key takeaway</strong> Structural feasibility checks verify an algorithm’s outputs. Behavioral validity and transferability require supporting evidence.</p>
+<p class="misconception"><strong>Common misconception</strong> A scheduler that eliminates overlaps necessarily represents how people actually negotiate or revise their days.</p>
+</section>
+
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">4.19</span><h2>Chapter summary</h2></header>
+<ul class="summary-list">
+ <li>Activity-first models begin with people, resources, usual places, and daily requests. Travel emerges as the accepted activities are connected.</li>
+ <li>Episode counts, timing, duration, and participation are related. Sampling observed patterns preserves some dependencies and reflects the constraints present in the source data.</li>
+ <li>Persistent anchors and everyday attendance are different decisions. Flexible destinations depend on opportunity, the surrounding activities, and physical feasibility.</li>
+ <li>In the documented TASHA approach, related requests enter project agendas and then person schedules. Detailed priority, feasibility and home-return rules depend on the version.</li>
+ <li>Heuristics make scheduling tractable by restricting the search. Check unresolved requests, timing changes, and sensitivity to the insertion order.</li>
+ <li>Door-to-door physical time, vehicle continuity, and joint commitments determine which plans can be carried out. Tour-level mode choice can evaluate travel emerging from an activity-first schedule.</li>
+</ul>
+</section>
+
+<section class="chapter-end" id="glossary">
+<header class="lesson-head"><span class="section-no">4.20</span><h2>Glossary</h2></header>
+<dl class="glossary">
+ <div><dt>Activity episode</dt><dd>One occurrence of an activity, described by purpose, time, duration and place, with participants where relevant.</dd></div>
+ <div><dt>Participation</dt><dd>Whether a person undertakes a type of activity at least once over the modeled period.</dd></div>
+ <div><dt>Desired request</dt><dd>An activity to be considered by the scheduler, with preferences and limits.</dd></div>
+ <div><dt>Persistent anchor</dt><dd>A recurring location attached to a traveler, such as home or the usual workplace.</dd></div>
+ <div><dt>Feasible choice set</dt><dd>Alternatives the person can actually take under the known constraints.</dd></div>
+ <div><dt>Incremental detour</dt><dd>Extra travel required to visit an intermediate activity compared with going directly to the next commitment.</dd></div>
+ <div><dt>Space–time prism</dt><dd>Possible locations and times between constrained anchors for a specified travel capability.</dd></div>
+ <div><dt>Project agenda</dt><dd>In TASHA terminology, a preliminary list of related episodes grouped by a common purpose.</dd></div>
+ <div><dt>Heuristic</dt><dd>A search or decision rule that helps construct a solution without exhaustively solving the entire joint problem.</dd></div>
+ <div><dt>Door-to-door time</dt><dd>Physical time from leaving one activity location to reaching the next, including relevant terminal and transit components.</dd></div>
+ <div><dt>Generalized travel time</dt><dd>Travel disutility in equivalent time units based on a stated weighting of components.</dd></div>
+ <div><dt>Home-based tour</dt><dd>The chain of trips bounded by leaving and returning home.</dd></div>
+ <div><dt>At-work subtour</dt><dd>An excursion away from a work anchor and back to that work anchor within a larger chain.</dd></div>
+ <div><dt>Resource continuity</dt><dd>The requirement to track when and where a shared or personal resource can be used between legs.</dd></div>
+</dl>
+</section>
+
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">4.21</span><h2>Review questions</h2></header>
+<p>Try each question before expanding the answer. Numerical examples are illustrative.</p>
+<details><summary>1. How can activity-first demand generation coexist with tour-based mode choice?</summary><p>The schedule generates the trip chains. A mode choice component can then evaluate feasible combinations across each resulting tour.</p></details>
+<details><summary>2. Can vehicle ownership be both a modeled output and a daily input?</summary><p>Yes. A long-term component can generate ownership while the daily model takes the resulting fleet as an input.</p></details>
+<details><summary>3. What information does a joint episode need beyond the four basic fields?</summary><p>It needs the participants and a common time and location that each participant can reach and attend.</p></details>
+<details><summary>4. In the shopping example, what are the participation probability and expected count for the work segment?</summary><p>Participation is 0.35 + 0.10 = 0.45. Expected count is 0.35 + 2 × 0.10 = 0.55 episodes.</p></details>
+<details><summary>5. Why can independent draws conflict even when both marginal distributions are correct?</summary><p>The separate distributions give probabilities for each activity. They leave the pairings unrestricted, allowing combinations that the compatible joint pattern excludes.</p></details>
+<details><summary>6. What can a whole-day donor reveal about timing preferences?</summary><p>It can help reproduce the dependence in observed days. It cannot distinguish preferred times from the constraints that produced them on its own.</p></details>
+<details><summary>7. Why is escort sometimes less flexible than a longer work task?</summary><p>Escort may have to meet someone at a fixed event or deadline, even when work hours can be changed.</p></details>
+<details><summary>8. Can someone work at home today while keeping a usual workplace?</summary><p>Yes. Remote attendance changes the day’s activity and travel outcomes while the usual workplace can remain attached to the person.</p></details>
+<details><summary>9. Where does an ineligible zone enter the illustrative destination logit denominator?</summary><p>Only the eligible choice set enters the denominator. If every zone is excluded, there is no probability distribution over the original list.</p></details>
+<details><summary>10. Why might capacity matter even when a zone has a positive count of opportunities?</summary><p>The immediate opportunity can be filled or ineligible, and multiple travelers can compete for the same places.</p></details>
+<details><summary>11. What are both shops’ detours relative to the 30-minute direct trip?</summary><p>Shop A adds 25 + 20 − 30 = 15 minutes. Shop B adds 22 + 10 − 30 = 2 minutes.</p></details>
+<details><summary>12. Can a future activity location always be used in the destination-choice model?</summary><p>It can be used when it is known at the modeled decision stage. Otherwise the predictor can introduce information the traveler or model would not have yet.</p></details>
+<details><summary>13. Which shop fits a 60-minute gap when shopping takes 20 minutes?</summary><p>Shop B needs 52 minutes. Shop A needs 65 minutes. Check opening hours and resource eligibility before finalizing the visit.</p></details>
+<details><summary>14. What information is lost when a full space–time prism is collapsed to a map?</summary><p>The map loses when a location is reachable and how long a person can remain there.</p></details>
+<details><summary>15. How did the 2003 TASHA prototype distinguish a project agenda from a person schedule?</summary><p>A project agenda organized related requests before final integration. The person schedule brought together different projects and included travel.</p></details>
+<details><summary>16. What does the V4.0 guide use for flexible destination feasibility in the scheduler?</summary><p>It describes screening with auto travel time and drawing a destination from the remaining feasible zones. This is a documented version-specific choice.</p></details>
+<details><summary>17. Why can swapping the grocery and gym requests change the accepted schedule?</summary><p>The toy greedy procedure keeps the first accepted interval fixed. When two fixed requests overlap, the one placed first uses the contested time.</p></details>
+<details><summary>18. What penalty results from a ten-minute shift and five-minute shortening at unit weights?</summary><p>The sum of the penalties is 15. The evaluation assumes the shortened duration and the start movement both remain within bounds.</p></details>
+<details><summary>19. Why should 20 minutes of transit riding not fill a 20-minute schedule gap automatically?</summary><p>The physical trip may also require access walking, waiting, a transfer, and egress. Add these elapsed components exactly once.</p></details>
+<details><summary>20. In the 30-minute gap, which options fit without an available car?</summary><p>Transit and bicycle fit if available. The 45-minute walk is over the limit.</p></details>
+<details><summary>21. How many trips, home-based tours and at-work subtours are in Home → Work → Lunch → Work → Home?</summary><p>Four trips, one home-based tour and one nested at-work subtour. The lunch legs are included in the four trips.</p></details>
+<details><summary>22. When can reservations 08:00–17:00 and 17:00–21:00 share a car?</summary><p>At the meeting time, the first traveler must have returned the car to a place the second can access. With both based at home, the half-open reservations do not overlap.</p></details>
+<details><summary>23. Does matching historical trip counts demonstrate a valid response to remote work?</summary><p>It describes historical fit. A response to remote work also needs evidence about participation, flexibility and the travel changes available to those people.</p></details>
+</section>
+
+<section class="chapter-end references" id="references">
+<header class="lesson-head"><span class="section-no">4.22</span><h2>References</h2></header>
+<ol>
+ <li id="ref-prototype">Miller, E. J., &amp; Roorda, M. J. (2003). <cite>Prototype Model of Household Activity-Travel Scheduling</cite>. Transportation Research Record, 1831(1), 114–121. <a href="https://doi.org/10.3141/1831-13">DOI</a></li>
+ <li id="ref-mode">Miller, E. J., Roorda, M. J., &amp; Carrasco, J. A. (2005). <cite>A tour-based model of travel mode choice</cite>. Transportation, 32, 399–422. <a href="https://doi.org/10.1007/s11116-004-7962-3">DOI</a></li>
+ <li id="ref-review">Miller, E. J. (2023, first published online). <cite>The current state of activity-based travel demand modelling and some possible next steps</cite>. Transport Reviews. <a href="https://doi.org/10.1080/01441647.2023.2198458">DOI</a></li>
+ <li id="ref-scheduler">Travel Modelling Group, University of Toronto. <cite>Scheduler</cite>. GTAModel V4.0 guide, documentation version 1.5. <a href="https://tmg.utoronto.ca/doc/1.5/gtamodel/guides/scheduler.html">Official scheduler documentation</a></li>
+ <li id="ref-gta">Travel Modelling Group, University of Toronto. <cite>GTAModel V4 Introduction</cite>. Documentation version 1.6. <a href="https://tmg.utoronto.ca/doc/1.6/gtamodel/index.html">Official regional model documentation</a></li>
+ <li id="ref-timegeo">Hägerstrand, T. (1970). <cite>What about people in regional science?</cite> Papers of the Regional Science Association, 24, 6–21 in the Springer record. <a href="https://doi.org/10.1007/BF01936872">DOI</a></li>
+</ol>
+</section>
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter05.html"><small>Chapter 05 · Coming Soon</small><strong>Tour Mode Choice and Household Vehicle Allocation</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="350" viewBox="0 0 466 350" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#355657" stroke-width=".7"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="464" height="348" rx="17"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="#14353a" d="M0 0h466v350H0z"/>
+    <path fill="url(#grid)" opacity=".62" d="M0 0h466v350H0z"/>
+    <g stroke="#698687" stroke-width="1.2">
+      <path d="M108 89v194m87-194v194m87-194v194m87-194v194" opacity=".45"/>
+      <path d="M52 133h363m-363 106h363"/>
+    </g>
+    <g stroke="#79d3c6" stroke-width="2">
+      <rect x="55" y="115" width="55" height="36" rx="6" fill="#1e4949"/>
+      <rect x="133" y="115" width="123" height="36" rx="6" fill="#1e4949"/>
+      <rect x="282" y="115" width="67" height="36" rx="6" fill="#513f38" stroke="#e3a67a"/>
+      <rect x="371" y="115" width="50" height="36" rx="6" fill="#1e4949"/>
+      <path d="M110 133h23m123 0h26m67 0h22" stroke-dasharray="4 4"/>
+    </g>
+    <g fill="#79d3c6" stroke="#79d3c6" stroke-width="2">
+      <path d="M110 239h17m129 0h20m73 0h16"/>
+      <path d="m128 235 5 4-5 4zm149 0 5 4-5 4zm89 0 5 4-5 4z" stroke="none"/>
+    </g>
+    <path d="M110 157v70m23-70v70m123-70v70m26-70v70m67-70v70m22-70v70" stroke="#698687" stroke-width="1.2" stroke-dasharray="5 5"/>
+    <g fill="#effaf6" font-family="system-ui,sans-serif" font-size="14" font-weight="650">
+      <text x="53" y="83">Scheduled activities</text><text x="53" y="208">Derived trips</text>
+      <g text-anchor="middle">
+        <text x="83" y="138">Home</text><text x="195" y="138">Work</text>
+        <text x="315" y="138">Shop</text><text x="396" y="138">Home</text>
+      </g>
+    </g>
+    <g fill="#b7d4d1" font-family="system-ui,sans-serif" font-size="12" text-anchor="middle">
+      <text x="108" y="304">08:00</text><text x="195" y="304">12:00</text>
+      <text x="282" y="304">16:00</text><text x="369" y="304">20:00</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="464" height="348" rx="17" stroke="#4b6c6c"/>
+</svg>

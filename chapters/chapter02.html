@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Random Utility and Discrete Choice Models · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/chapter02.js" defer></script>
+</head>
+<body data-chapter="2">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li><a href="chapter01.html"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></a></li>
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></summary>
+    <ol class="section-rail" aria-label="Chapter 02 sections">
+     <li><a href="#behavior"><span class="nav-num">2.1</span>Behavioral Foundations of Discrete Choice</a></li>
+     <li><a href="#random-utility"><span class="nav-num">2.2</span>Random Utility Theory</a></li>
+     <li><a href="#specification"><span class="nav-num">2.3</span>Systematic Utility Specification</a></li>
+     <li><a href="#multinomial-logit"><span class="nav-num">2.4</span>Multinomial Logit (MNL)</a></li>
+     <li><a href="#identification"><span class="nav-num">2.5</span>Alternative-Specific Constants and Identification</a></li>
+     <li><a href="#iia"><span class="nav-num">2.6</span>Independence of Irrelevant Alternatives (IIA)</a></li>
+     <li><a href="#nested-logit"><span class="nav-num">2.7</span>Nested Logit (NL)</a></li>
+     <li><a href="#dissimilarity"><span class="nav-num">2.8</span>Understanding the Dissimilarity Parameter</a></li>
+     <li><a href="#nested-to-mnl"><span class="nav-num">2.9</span>Mathematical Proof: Nested Logit Reduces to MNL</a></li>
+     <li><a href="#multinomial-probit"><span class="nav-num">2.10</span>Multinomial Probit (MNP)</a></li>
+     <li><a href="#monte-carlo"><span class="nav-num">2.11</span>Monte Carlo Choice Simulation</a></li>
+     <li><a href="#comparison"><span class="nav-num">2.12</span>Comparison of Discrete Choice Models</a></li>
+     <li><a href="#comparing-predictions"><span class="nav-num">2.13</span>Comparing Predictions on the Same Choices</a></li>
+     <li><a href="#summary"><span class="nav-num">2.14</span>Chapter summary</a></li>
+     <li><a href="#glossary"><span class="nav-num">2.15</span>Glossary</a></li>
+     <li><a href="#review"><span class="nav-num">2.16</span>Review questions</a></li>
+     <li><a href="#interview"><span class="nav-num">2.17</span>Interview practice</a></li>
+     <li><a href="#references"><span class="nav-num">2.18</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+  <li><a href="chapter03.html"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li><a href="chapter04.html"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter05.html"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li><a href="chapter07.html"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 02</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero">
+ <div class="chapter-hero-copy">
+  <p class="eyebrow">Chapter 02</p>
+  <h1>Random Utility and Discrete Choice Models</h1>
+  <p>How do differences in time, cost, and unobserved preferences turn into the probability of choosing a mode?</p>
+ </div>
+ <img class="hero-figure" src="../assets/figures/choice-tree.svg" width="466" height="350" alt="A choice tree branching from a traveler to car, bus and metro">
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>You’ll turn a traveler’s feasible modes and their utilities into choice probabilities. Worked examples show why logit, nested logit, and probit can predict different responses to a new bus or rail service. You’ll also simulate choices from seeded utility draws and learn how to compare models on the same travel choices.</p>
+</section>
+<article class="chapter-article" aria-label="Random Utility and Discrete Choice Models">
+<section class="lesson" id="behavior">
+<header class="lesson-head"><span class="section-no">2.1</span><h2>Behavioral Foundations of Discrete Choice</h2></header>
+<p class="objective"><strong>Learning objective</strong> Identify who is choosing, which alternatives are feasible, and why travelers facing similar conditions can choose differently.</p>
+<p>A traveler who could drive in 22 minutes may take a 30-minute metro trip to avoid parking, read on the train, or arrive at a more predictable time. Another traveler needs to carry groceries and values a door-to-door car trip. Travel time and fare are observable when measured. Comfort, familiarity, perceived reliability and personal obligations are often partly unobserved. Observed interactions can capture some preference differences, such as stronger fare sensitivity for a specified income group. Further heterogeneity can remain after accounting for those differences.</p>
+<p class="example"><strong>Transportation example</strong> An analyst may list car, bus and metro in the catalog of modes but code only bus and metro as feasible for a traveler without access to a car. A station that cannot be reached and a vehicle unavailable at the relevant time are separate constraints. A slow bus can still be feasible. An unavailable bus gets zero probability without requiring an arbitrary travel time.</p>
+<p>Write <math><msub><mi>A</mi><mi>n</mi></msub></math> for traveler <math><mi>n</mi></math>’s feasible choice set. A model returns a vector of probabilities that sum to one on that set. One traveler realizes one choice. Summing these individual probabilities across travelers gives expected counts under the modeled conditions. A population share can therefore combine people with different feasible modes and different probabilities.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Determine availability before using utility to compare alternatives.</p>
+<p class="misconception"><strong>Common misconception</strong> A mode with low modeled probability is equivalent to an unavailable mode. The low-probability mode remains in the choice set.</p>
+</section>
+
+<section class="lesson" id="random-utility">
+<header class="lesson-head"><span class="section-no">2.2</span><h2>Random Utility Theory</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive a choice probability from a utility comparison and explain the role of the error term.</p>
+<p>Write total utility <math><msub><mi>U</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub></math> as the sum of systematic utility <math><msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub></math> and an unobserved term <math><msub><mi>ε</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub></math>. Systematic utility uses the attributes and coefficients in the model. The error represents factors the analyst has not measured or included, among other sources of uncertainty. A traveler can consistently act on information the analyst does not have.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>U</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>=</mo>
+  <msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>+</mo>
+  <msub><mi>ε</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+ </math>
+ <math display="block">
+  <msub><mi>P</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>=</mo>
+  <mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mi>U</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub><mo>&gt;</mo><msub><mi>U</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub><mo>,</mo><mo>∀</mo><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub><mo>,</mo><mi>j</mi><mo>≠</mo><mi>i</mi><mo>)</mo></mrow></mrow>
+ </math>
+</div>
+<p>Random utility maximization assigns the choice to the feasible alternative with the highest realized utility. When the error distribution is continuous with no degenerate utility ties, the event that <math><mi>i</mi></math> wins is exactly the intersection of its pairwise winning events. Integrating their joint probability gives the expression above. The trip is a single realization, while its probability averages over possible unobserved terms. <a class="citation" href="#ref-train">Train, 2009</a></p>
+<p class="example"><strong>Transportation example</strong> For car, bus and metro, let <math><mi>V</mi></math> = (0.8, 0.3, 0.5). Errors (−0.6, 0.7, −0.1) give totals (0.2, 1.0, 0.4), so bus wins although car has the highest systematic utility. Draws (0.0, −0.2, 0.6) instead give totals (0.8, 0.1, 1.1) and metro wins.</p>
+<div class="demo" data-choice-demo="random" aria-labelledby="demo-random">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-random">Who wins this utility draw?</h3></div>
+ <p class="demo-intro">Edit the systematic and unobserved terms for each mode.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> A systematic utility ranking and a realized choice answer different questions.</p>
+</section>
+
+<section class="lesson" id="specification">
+<header class="lesson-head"><span class="section-no">2.3</span><h2>Systematic Utility Specification</h2></header>
+<p class="objective"><strong>Learning objective</strong> Build, interpret, and compare simple utilities with time, cost, constants and interactions.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>=</mo>
+  <msub><mi>α</mi><mi>i</mi></msub>
+  <mo>+</mo>
+  <msub><mi>β</mi><mi>T</mi></msub>
+  <msub><mi>T</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>+</mo>
+  <msub><mi>β</mi><mi>C</mi></msub>
+  <msub><mi>C</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+ </math>
+</div>
+<p><math><mi>T</mi></math> is physical travel time in minutes, <math><mi>C</mi></math> is monetary cost in dollars, and <math><msub><mi>α</mi><mi>i</mi></msub></math> is an alternative-specific constant (ASC). Slopes measure utility change per unit of the input. A generic time coefficient applies the same utility change per minute across the modeled alternatives. An alternative-specific slope would allow a car minute and a transit minute to have different effects. Time can also be separated into walking, riding and waiting, with a different utility weight for each. These weights change perceived disutility. They do not change the elapsed minutes.</p>
+<p>With time and cost defined as burdens, negative signs are generally expected, all else equal. An interaction such as age × transit indicator changes relative utility for transit. A term <math><mi>γ</mi><msub><mi>z</mi><mi>n</mi></msub></math> that is identical for every alternative disappears from every difference <math><msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub><mo>−</mo><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></math>. An interaction with a mode indicator or something that varies by mode, such as cost, can survive that subtraction.</p>
+<p class="example"><strong>Transportation example</strong> With <math><msub><mi>β</mi><mi>T</mi></msub><mo>=</mo><mo>−</mo><mn>0.06</mn></math> per minute and <math><msub><mi>β</mi><mi>C</mi></msub><mo>=</mo><mo>−</mo><mn>0.20</mn></math> per dollar, a 30-minute, $3 bus trip with a +0.40 constant gives <math><mi>V</mi><mo>=</mo><mn>0.40</mn><mo>−</mo><mn>1.80</mn><mo>−</mo><mn>0.60</mn><mo>=</mo><mo>−</mo><mn>2.00</mn></math>. A ten-minute saving raises this utility by 0.60 if the rest stays fixed.</p>
+<div class="demo" data-choice-demo="utility" aria-labelledby="demo-utility">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-utility">Build a bus utility</h3></div>
+ <p class="demo-intro">Change the physical attributes or the way the model weights them.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Specify coefficients and attributes together, including their units and which alternatives they affect.</p>
+</section>
+
+<section class="lesson" id="multinomial-logit">
+<header class="lesson-head"><span class="section-no">2.4</span><h2>Multinomial Logit (MNL)</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compute normalized logit probabilities and connect the formula to independent Gumbel errors.</p>
+<p>MNL assumes the utility errors are independent and identically distributed across alternatives, each with a Type-I extreme-value (Gumbel) distribution. Use location zero and scale one. For a feasible alternative, exponentiate its systematic utility and divide by the sum over feasible alternatives. Unavailable alternatives get probability zero. A choice event requires at least one available alternative.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>P</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub>
+  <mo>=</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>i</mi></mrow></msub></msup><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>∈</mo><msub><mi>A</mi><mi>n</mi></msub></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mrow><mi>n</mi><mi>j</mi></mrow></msub></msup></mrow></mfrac>
+ </math>
+</div>
+<p>To see where the formula comes from, suppress the traveler index and condition on total utility <math><msub><mi>U</mi><mi>i</mi></msub><mo>=</mo><mi>x</mi></math>. Each competitor is below <math><mi>x</mi></math> with Gumbel cumulative distribution function (CDF) <math><mrow><mi>F</mi><mo>⁡</mo><mrow><mo>(</mo><mi>x</mi><mo>−</mo><msub><mi>V</mi><mi>j</mi></msub><mo>)</mo></mrow></mrow><mo>=</mo><mrow><mi mathvariant="normal">exp</mi><mo>⁡</mo><mrow><mo>[</mo><mo>−</mo><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>j</mi></msub><mo>−</mo><mi>x</mi></mrow></msup><mo>]</mo></mrow></mrow></math>. Independence lets these CDFs multiply. The density of <math><msub><mi>U</mi><mi>i</mi></msub></math> contributes <math><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></math> times its own CDF. With <math><mi>D</mi><mo>=</mo><msub><mo>∑</mo><mi>j</mi></msub><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup></math> and <math><mi>t</mi><mo>=</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></math>, the integral simplifies to the expression below.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup>
+  <msubsup><mo>∫</mo><mn>0</mn><mo>∞</mo></msubsup>
+  <msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>D</mi><mi>t</mi></mrow></msup>
+  <mspace width="0.2em"></mspace>
+  <mi mathvariant="normal">d</mi>
+  <mi>t</mi>
+  <mo>=</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi></mfrac>
+ </math>
+</div>
+<p><a class="citation" href="#ref-logit">Train, Chapter 3</a></p>
+<ol class="explain-list">
+ <li>Give car, bus and metro utilities −1.00, −1.60 and −1.30.</li>
+ <li>Their exponential weights are 0.36788, 0.20190 and 0.27253. The sum is 0.84231.</li>
+ <li>Divide each weight by 0.84231. The probabilities are 0.43675, 0.23969 and 0.32355, with a sum of one before rounding.</li>
+</ol>
+<p>Negative utilities are normal because levels are arbitrary. For stable calculation, subtract the largest available utility before exponentiating.</p>
+<p>The <strong>odds</strong> of choosing car over bus are the probability of choosing car divided by the probability of choosing bus. In the example, that’s <math><mfrac><mn>0.43675</mn><mn>0.23969</mn></mfrac><mo>≈</mo><mn>1.82</mn></math>, or about 1.82 to 1. Under MNL, the utility difference gives the same odds, <math><msup><mi mathvariant="normal">e</mi><mn>0.60</mn></msup><mo>≈</mo><mn>1.822</mn></math>. An <strong>odds ratio</strong> divides one set of odds by another. If a hypothetical fare increase raises car-to-bus odds from 1.82 to 2.73, the after-to-before odds ratio is <math><mfrac><mn>2.73</mn><mn>1.82</mn></mfrac><mo>=</mo><mn>1.50</mn></math>.</p>
+<p>With only two offers, dividing the numerator and denominator by <math><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mn>1</mn></msub></msup></math> gives the binary logit probability.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>P</mi><mn>1</mn></msub>
+  <mo>=</mo>
+  <mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mrow><mo>(</mo><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>V</mi><mn>2</mn></msub><mo>)</mo></mrow></mrow></msup></mrow></mfrac>
+ </math>
+</div>
+<p>The difference between the two utilities determines the probability.</p>
+<div class="demo" data-choice-demo="mnl" aria-labelledby="demo-mnl">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-mnl">Compute the MNL probabilities</h3></div>
+ <p class="demo-intro">Edit utilities and remove offers to see how the denominator changes.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Utilities can be negative and arbitrary in level. Probabilities depend on their differences over the available set.</p>
+</section>
+
+<section class="lesson" id="identification">
+<header class="lesson-head"><span class="section-no">2.5</span><h2>Alternative-Specific Constants and Identification</h2></header>
+<p class="objective"><strong>Learning objective</strong> Distinguish the reference constant used for location identification from the fixed error scale used for scale identification.</p>
+<p>An ASC describes a remaining average utility difference at the same values of modeled attributes, relative to a reference alternative. It may reflect omitted comfort, convenience or a feature of the dataset and how variables were coded. A positive metro constant alone cannot tell you which of those explanations is responsible. At equal attributes, constants (0, 0, 0.6) give metro odds of <math><msup><mi mathvariant="normal">e</mi><mn>0.6</mn></msup><mo>≈</mo><mn>1.822</mn></math> to one relative to car. The reference could instead be metro, producing (−0.6, −0.6, 0) and the same probabilities.</p>
+<div class="demo" data-choice-demo="asc" aria-labelledby="demo-asc">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-asc">Isolate the constants</h3></div>
+ <p class="demo-intro">Time and cost are equal across modes. Car’s reference constant is zero.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>Location invariance follows because the common factor <math><msup><mi mathvariant="normal">e</mi><mi>c</mi></msup></math> cancels from every numerator and the common denominator. Consequently <math><mi>J</mi></math> alternatives normally need only <math><mi>J</mi><mo>−</mo><mn>1</mn></math> unrestricted constants. The availability design must connect the alternatives through overlapping comparisons and supply the variation and observed choices needed for finite estimates. An isolated group of modes needs its own reference. Connecting it to the others purely by selecting a reference constant cannot supply information.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <mfrac><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>+</mo><mi>c</mi></mrow></msup><mrow><munder><mo movablelimits="false">∑</mo><mi>j</mi></munder><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>j</mi></msub><mo>+</mo><mi>c</mi></mrow></msup></mrow></mfrac>
+  <mo>=</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mrow><munder><mo movablelimits="false">∑</mo><mi>j</mi></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup></mrow></mfrac>
+ </math>
+</div>
+<div class="demo" data-choice-demo="location" aria-labelledby="demo-location">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-location">Move the utility origin</h3></div>
+ <p class="demo-intro">Compare the same choice set before and after adding a common constant.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>Scale is a separate identification issue. For any <math><mi>s</mi><mo>&gt;</mo><mn>0</mn></math> the inequalities <math><msub><mi>U</mi><mi>i</mi></msub><mo>&gt;</mo><msub><mi>U</mi><mi>j</mi></msub></math> and <math><mi>s</mi><msub><mi>U</mi><mi>i</mi></msub><mo>&gt;</mo><mi>s</mi><msub><mi>U</mi><mi>j</mi></msub></math> are equivalent draw by draw. This scales <math><mi>V</mi></math> and <math><mi>ε</mi></math> together. MNL fixes the Gumbel error scale to one and expresses the utility coefficients in those units. In another normalization, coefficients encode both utility sensitivity and the chosen scale, so their absolute magnitudes are not directly comparable.</p>
+<p class="example"><strong>Transportation example</strong> In binary logit take <math><mi>V</mi></math> = (1, 0) and one error draw (−0.8, 0.3). Totals (0.2, 0.3) select the second mode. Doubling both terms gives (0.4, 0.6) and the same choice and probability, 0.7311 for mode 1 across all draws. Doubling only <math><mi>V</mi></math> gives totals (1.2, 0.3) and probability 0.8808 for mode 1 when the error scale stays at one.</p>
+<div class="demo" data-choice-demo="scale" aria-labelledby="demo-scale">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-scale">Scale one component or both</h3></div>
+ <p class="demo-intro">Keep the base draw fixed and compare one realized choice and its analytical probability.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Fix a utility origin and an error scale before comparing estimates. A common shift and common positive rescaling affect utilities in different ways.</p>
+</section>
+
+<section class="lesson" id="iia">
+<header class="lesson-head"><span class="section-no">2.6</span><h2>Independence of Irrelevant Alternatives (IIA)</h2></header>
+<p class="objective"><strong>Learning objective</strong> Use the probability ratio to predict how MNL reallocates shares when an alternative is added or removed.</p>
+<p>For any two available alternatives, dividing their MNL probabilities cancels the common denominator. Their odds depend only on their own utility difference. The odds stay fixed when the utility or availability of another alternative changes, as long as the original two utilities stay fixed. Their individual probabilities can still change.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <mfrac><msub><mi>P</mi><mi>i</mi></msub><msub><mi>P</mi><mi>j</mi></msub></mfrac>
+  <mo>=</mo>
+  <mfrac><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mi>D</mi></mfrac><mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup><mi>D</mi></mfrac></mfrac>
+  <mo>=</mo>
+  <msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mi>V</mi><mi>j</mi></msub></mrow></msup>
+ </math>
+</div>
+<p class="example"><strong>Transportation example</strong> Car and red bus start with equal utility and 50% each. Adding a blue bus with identical utility gives each of the three alternatives one-third. Car falls by one-sixth and total bus rises from one-half to two-thirds. If the change merely splits the same bus service into two labels, that additional bus share is hard to justify.</p>
+<div class="demo" data-choice-demo="iia" aria-labelledby="demo-iia">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-iia">Add the blue bus</h3></div>
+ <p class="demo-intro">Keep utilities equal and add an identical transit alternative.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>The same restriction matters when a new LRT service resembles an existing bus or metro service. If those services share unobserved appeal, drawing proportionally from every alternative may be implausible. MNL is still a useful starting point when the model captures the relevant differences or when proportional substitution is adequate for the question. <a class="citation" href="#ref-logit">Train, Chapter 3</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Check which existing modes a service change should draw passengers from, then examine the substitution imposed by the model.</p>
+</section>
+
+<section class="lesson" id="nested-logit">
+<header class="lesson-head"><span class="section-no">2.7</span><h2>Nested Logit (NL)</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compute branch, conditional and final probabilities in a two-level nested logit.</p>
+<p>Bus, metro and tram may share unobserved factors such as a traveler’s familiarity with a transit network. Standard nested logit groups them in a public transit nest and leaves car as a singleton at the root. The probability of one transit mode can be written as transit’s root probability times that mode’s probability conditional on transit. The factorization describes the joint probabilities and need not describe two decisions made in chronological order.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub>
+  <mo>=</mo>
+  <mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">PT</mi></mrow></munder><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>j</mi></msub><mo>/</mo><mi>λ</mi></mrow></msup></mrow>
+ </math>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo stretchy="false">|</mo><mi mathvariant="normal">PT</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>/</mo><mi>λ</mi></mrow></msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub></mfrac>
+ </math>
+ <math display="block">
+  <msub><mi>I</mi><mi mathvariant="normal">PT</mi></msub>
+  <mo>=</mo>
+  <mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mo>)</mo></mrow></mrow>
+  <mo>,</mo>
+  <mspace width="1em"></mspace>
+  <msub><mi>V</mi><mi mathvariant="normal">PT</mi></msub>
+  <mo>=</mo>
+  <mi>λ</mi>
+  <msub><mi>I</mi><mi mathvariant="normal">PT</mi></msub>
+ </math>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi mathvariant="normal">PT</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mi>λ</mi></msup><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>C</mi></msub></msup><mo>+</mo><msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mi>λ</mi></msup></mrow></mfrac>
+ </math>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi mathvariant="normal">PT</mi><mo>)</mo></mrow></mrow>
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo stretchy="false">|</mo><mi mathvariant="normal">PT</mi><mo>)</mo></mrow></mrow>
+ </math>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi mathvariant="normal">car</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mn>1</mn>
+  <mo>−</mo>
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi mathvariant="normal">PT</mi><mo>)</mo></mrow></mrow>
+ </math>
+</div>
+<p class="example"><strong>Transportation example</strong> Let utilities for car, bus, metro and tram be (−1.0, −1.0, −1.5, −2.0), with <math><mi>λ</mi><mo>=</mo><mn>0.50</mn></math>. Transit’s scaled utilities are (−2, −3, −4), giving weights (0.13534, 0.04979, 0.01832). Their sum is 0.20344, the logsum is −1.59239, and the adjusted root utility is −0.79620. The two root weights are 0.36788 for car and 0.45104 for transit, so the denominator is 0.81892. Transit receives 55.08% of root probability, leaving 44.92% for car.</p>
+<p>Within transit, dividing by the sum of the three transit weights gives 66.52%, 24.47% and 9.00%. Multiplying by the 55.08% branch probability yields final shares of 36.64%, 13.48% and 4.96%. Calculations use unrounded values. Dropping all transit offers would remove the branch from the root denominator. <a class="citation" href="#ref-gev">Train, Chapter 4</a></p>
+<div class="demo" data-choice-demo="nested" aria-labelledby="demo-nested">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-nested">Calculate the public transit branch</h3></div>
+ <p class="demo-intro">Adjust utilities, availability and the nest scale. The root has unit scale.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> A transit leaf’s unconditional probability includes both the branch and its share within the branch.</p>
+</section>
+
+<section class="lesson" id="dissimilarity">
+<header class="lesson-head"><span class="section-no">2.8</span><h2>Understanding the Dissimilarity Parameter</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret <math><mi>λ</mi></math> as a relative scale and connect it to within-nest correlation and limiting behavior.</p>
+<p>Set the root scale to one because choice data identify utility only relative to an error scale. Within a transit nest the conditional odds depend on differences divided by its relative scale <math><mi>λ</mi></math>. Multiplying the inclusive value by the same <math><mi>λ</mi></math> puts the composite utility back into root utility units. The same coefficient appears in both places because the formulas come from one generalized extreme-value (GEV) distribution. Different nests can have different relative scales when there is support for estimating them, but the divide and multiply within a nest are linked.</p>
+<div class="formula choice-equations">
+ <p>For a singleton nest</p>
+ <math display="block">
+  <mi>λ</mi>
+  <mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>[</mo><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>/</mo><mi>λ</mi></mrow></msup><mo>]</mo></mrow></mrow>
+  <mo>=</mo>
+  <msub><mi>V</mi><mi>i</mi></msub>
+ </math>
+ <p>For the standard two-level model with unit root scale</p>
+ <math display="block">
+  <mn>0</mn>
+  <mo>&lt;</mo>
+  <mi>λ</mi>
+  <mo>≤</mo>
+  <mn>1</mn>
+  <mo>,</mo>
+  <mspace width="1em"></mspace>
+  <msub><mi>ρ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub>
+  <mo>=</mo>
+  <mn>1</mn>
+  <mo>−</mo>
+  <msup><mi>λ</mi><mn>2</mn></msup>
+ </math>
+</div>
+<p>A singleton’s conditional probability is one and its own root utility survives, so its choices cannot identify a separate <math><mi>λ</mi></math>. The cancellation illustrates scale consistency. The GEV structure supplies the stochastic justification. In the stated two-level model, each error has the same Gumbel marginal variance <math><msup><mi>σ</mi><mn>2</mn></msup></math>. The within-nest error difference is logistic with scale <math><mi>λ</mi></math> and variance <math><mn>2</mn><msup><mi>λ</mi><mn>2</mn></msup><msup><mi>σ</mi><mn>2</mn></msup></math>. Equating that to <math><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mi>ρ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>)</mo></mrow></math> gives the displayed correlation. Thus <math><mi>λ</mi><mo>=</mo><mn>0.50</mn></math> implies correlation 0.75 under this convention. A Gaussian model uses a different joint distribution. <a class="citation" href="#ref-hess">Hess, 2005</a></p>
+<p>As <math><mi>λ</mi></math> approaches zero from above, <math><mi>λ</mi><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">PT</mi></mrow></msub><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>j</mi></msub><mo>/</mo><mi>λ</mi></mrow></msup><mo>)</mo></mrow></mrow></math> approaches the largest utility in the nest. Conditional probability approaches one for a unique best mode, or is divided equally among exactly tied maxima. The root can still allocate substantial probability to car. A duplicate of a transit alternative increases the root’s transit attraction less when the relative scale is small. The limit illustrates close substitutes and remains outside the usual positive-<math><mi>λ</mi></math> parameter range.</p>
+<div class="demo" data-choice-demo="dissimilarity" aria-labelledby="demo-dissimilarity">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-dissimilarity">From dissimilarity to correlation</h3></div>
+ <p class="demo-intro">Use the standard two-level model with unit root scale.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Lower <math><mi>λ</mi></math> implies stronger within-nest dependence in the conventional model and sharper conditional comparisons for fixed utilities.</p>
+</section>
+
+<section class="lesson" id="nested-to-mnl">
+<header class="lesson-head"><span class="section-no">2.9</span><h2>Mathematical Proof: Nested Logit Reduces to MNL</h2></header>
+<p class="objective"><strong>Learning objective</strong> Prove the logit special case and identify where IIA still holds in nested logit.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mi>λ</mi></msup><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>C</mi></msub></msup><mo>+</mo><msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mi>λ</mi></msup></mrow></mfrac>
+  <mo>⋅</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><mrow><msub><mi>V</mi><mi>i</mi></msub><mo>/</mo><mi>λ</mi></mrow></msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub></mfrac>
+ </math>
+ <p>At <math><mi>λ</mi><mo>=</mo><mn>1</mn></math>, the transit sum becomes</p>
+ <math display="block">
+  <msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub>
+  <mo>=</mo>
+  <mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">PT</mi></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup></mrow>
+ </math>
+ <p>Substitute into the product and cancel the common factor.</p>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>C</mi></msub></msup><mo>+</mo><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub></mrow></mfrac>
+  <mo>⋅</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><msub><mi>S</mi><mi mathvariant="normal">PT</mi></msub></mfrac>
+ </math>
+ <math display="block">
+  <mrow><mi>P</mi><mo>⁡</mo><mrow><mo>(</mo><mi>i</mi><mo>)</mo></mrow></mrow>
+  <mo>=</mo>
+  <mfrac><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>i</mi></msub></msup><mrow><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>C</mi></msub></msup><mo>+</mo><mrow><munder><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>∈</mo><mi mathvariant="normal">PT</mi></mrow></munder><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>j</mi></msub></msup></mrow></mrow></mfrac>
+ </math>
+</div>
+<p>The car weight is <math><msup><mi mathvariant="normal">e</mi><msub><mi>V</mi><mi>C</mi></msub></msup></math> divided by that same denominator. Every leaf therefore has its MNL probability, and the result generalizes when all nests have relative scale one. For a <math><mi>λ</mi></math> below one, dividing two conditional probabilities in the same nest still gives <math><msup><mi mathvariant="normal">e</mi><mrow><mrow><mo>(</mo><msub><mi>V</mi><mi>i</mi></msub><mo>−</mo><msub><mi>V</mi><mi>j</mi></msub><mo>)</mo></mrow><mo>/</mo><mi>λ</mi></mrow></msup></math>. The numerator for metro and denominator for bus both contain the same branch probability in their final shares, so their within-nest odds remain unchanged if only car availability changes. Odds between car and metro can change when tram is withdrawn because the transit logsum changes. <a class="citation" href="#ref-gev">Train, Chapter 4</a></p>
+<p class="example"><strong>Transportation example</strong> With equal utilities, all four offers receive 25% at <math><mi>λ</mi><mo>=</mo><mn>1</mn></math>. At <math><mi>λ</mi><mo>=</mo><mn>0.50</mn></math>, transit’s root weight is <math><msqrt><mn>3</mn></msqrt></math> and its branch share is 63.40%. Car gets 36.60% and each transit mode gets 21.13% before rounding.</p>
+<div class="demo" data-choice-demo="equivalence" aria-labelledby="demo-equivalence">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-equivalence">Check Nested Logit against MNL</h3></div>
+ <p class="demo-intro">Both models use the same utilities. Set λ to one to recover MNL.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Nested logit relaxes global IIA while retaining IIA among competing leaves of the same nest.</p>
+</section>
+
+<section class="lesson" id="multinomial-probit">
+<header class="lesson-head"><span class="section-no">2.10</span><h2>Multinomial Probit (MNP)</h2></header>
+<p class="objective"><strong>Learning objective</strong> Translate a Gaussian covariance matrix into a joint probability over utility differences.</p>
+<p>Probit uses normal utility errors. Each alternative’s variance measures its marginal spread, covariance measures how two errors vary together, and correlation divides their covariance by the product of their standard deviations. The multivariate normal uses the mean vector and covariance matrix to specify the joint distribution. A positive-definite covariance gives positive variance in every nonzero linear direction and allows a nonsingular Gaussian distribution over the specified errors.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <mi mathvariant="bold" style="font-weight: bold">ε</mi>
+  <mo>∼</mo>
+  <mrow><mi>N</mi><mo>⁡</mo><mrow><mo>(</mo><mi mathvariant="bold" style="font-weight: bold">0</mi><mo>,</mo><mi mathvariant="bold" style="font-weight: bold">Σ</mi><mo>)</mo></mrow></mrow>
+ </math>
+</div>
+<div class="formula choice-equations">
+ <p>Illustrative latent covariance in car, bus, metro order</p>
+ <math display="block">
+  <mi mathvariant="bold" style="font-weight: bold">Σ</mi>
+  <mo>=</mo>
+  <mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0.8</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0.8</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow>
+ </math>
+</div>
+<p>Car is independent of transit in this example. Bus and metro each have unit variance, so their covariance of 0.8 is also their correlation. The matrix has eigenvalues 0.2, 1 and 1.8, all positive. Choice data reveal only differences in utilities. A common level vanishes and a common positive scale is free. An identified Probit specification normalizes location and scale, for example by working with differences to a reference and fixing one variance in that difference system. A structured model can instead specify unit marginal variances and allow only selected errors to be correlated, as in the example above. A positive-definite latent matrix alone does not identify all its entries from choices. <a class="citation" href="#ref-probit">Train, Chapter 5</a></p>
+<p>For car to win, it has to beat bus and metro simultaneously. Subtracting the car error on the competitor side of each inequality gives:</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msub><mi>P</mi><mi>C</mi></msub>
+  <mo>=</mo>
+  <mrow><mi mathvariant="normal">Pr</mi><mo>⁡</mo><mrow><mo>[</mo><mtable><mtr><mtd><mrow><msub><mi>ε</mi><mi>B</mi></msub><mo>−</mo><msub><mi>ε</mi><mi>C</mi></msub><mo>&lt;</mo><msub><mi>V</mi><mi>C</mi></msub><mo>−</mo><msub><mi>V</mi><mi>B</mi></msub></mrow><mo>,</mo></mtd></mtr><mtr><mtd><mrow><msub><mi>ε</mi><mi>M</mi></msub><mo>−</mo><msub><mi>ε</mi><mi>C</mi></msub><mo>&lt;</mo><msub><mi>V</mi><mi>C</mi></msub><mo>−</mo><msub><mi>V</mi><mi>M</mi></msub></mrow></mtd></mtr></mtable><mo>]</mo></mrow></mrow>
+ </math>
+</div>
+<p class="example"><strong>Transportation example</strong> If <math><msub><mi>V</mi><mi>C</mi></msub></math> = −1.0, <math><msub><mi>V</mi><mi>B</mi></msub></math> = −1.6 and <math><msub><mi>V</mi><mi>M</mi></msub></math> = −1.3, the thresholds are 0.6 and 0.3. Both differences have variance 2, with covariance 1.8 because the shared subtraction of the car error adds 1 to the bus–metro covariance. The integral is a bivariate normal CDF. With <math><mi>J</mi></math> feasible alternatives there are <math><mi>J</mi><mo>−</mo><mn>1</mn></math> inequalities and, in general, evaluating this normal integral requires numerical integration or simulation.</p>
+<div class="demo" data-choice-demo="covariance" aria-labelledby="demo-covariance">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-covariance">Build correlated Gaussian errors</h3></div>
+ <p class="demo-intro">Compare the covariance matrix and the cloud of paired transit errors.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>With two alternatives, write <math><mi>Δ</mi><mo>=</mo><msub><mi>V</mi><mn>1</mn></msub><mo>−</mo><msub><mi>V</mi><mn>2</mn></msub></math>. The difference of two independent unit-variance normal errors has variance 2. Unit-scale logit comes from a difference of independent unit-scale Gumbel errors.</p>
+<div class="formula choice-equations">
+ <math display="block">
+  <msubsup><mi>P</mi><mn>1</mn><mi mathvariant="normal">Logit</mi></msubsup>
+  <mo>=</mo>
+  <mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi mathvariant="normal">e</mi><mrow><mo>−</mo><mi>Δ</mi></mrow></msup></mrow></mfrac>
+ </math>
+ <math display="block">
+  <msubsup><mi>P</mi><mn>1</mn><mi mathvariant="normal">Probit</mi></msubsup>
+  <mo>=</mo>
+  <mrow><mi>Φ</mi><mo>⁡</mo><mrow><mo>(</mo><mfrac><mi>Δ</mi><msqrt><mn>2</mn></msqrt></mfrac><mo>)</mo></mrow></mrow>
+ </math>
+ <p>The probit expression assumes independent unit-variance latent utility errors.</p>
+</div>
+<p>Here Φ denotes the standard normal CDF. At <math><mi>Δ</mi></math> = 1, the stated normalizations give about 0.7311 for logit and 0.7602 for probit. These curves compare specific scales, so the difference at one point is not a general behavioral result. Zero correlations in Probit yield independent normal errors. The distribution remains Gaussian, so this restriction does not produce MNL.</p>
+<div class="demo" data-choice-demo="binary" aria-labelledby="demo-binary">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-binary">Compare two probability curves</h3></div>
+ <p class="demo-intro">Move the utility gap under each stated normalization.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Probit’s dependence structure changes the joint probability of the utility comparisons.</p>
+</section>
+
+<section class="lesson" id="monte-carlo">
+<header class="lesson-head"><span class="section-no">2.11</span><h2>Monte Carlo Choice Simulation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Simulate choices with fixed parameters, check convergence, and distinguish Monte Carlo error from estimation uncertainty.</p>
+<ol class="explain-list">
+ <li>Generate one error per available alternative from the model’s joint error distribution.</li>
+ <li>Add the errors to the fixed systematic utilities.</li>
+ <li>Count the alternative with maximal realized utility as the choice.</li>
+ <li>Repeat with a new error vector for each replication.</li>
+ <li>Divide each mode’s win count <math><msub><mi>N</mi><mi>i</mi></msub></math> by the number of replications <math><mi>R</mi></math> to obtain <math><msub><mover accent="true"><mi>P</mi><mo>^</mo></mover><mi>i</mi></msub><mo>=</mo><mfrac><msub><mi>N</mi><mi>i</mi></msub><mi>R</mi></mfrac></math>.</li>
+</ol>
+<div class="formula choice-equations">
+ <p>For logit, use independent draws from the uniform distribution.</p>
+ <math display="block">
+  <msub><mi>ε</mi><mi>i</mi></msub>
+  <mo>=</mo>
+  <mo>−</mo>
+  <mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>[</mo><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><msub><mi>u</mi><mi>i</mi></msub><mo>)</mo></mrow></mrow><mo>]</mo></mrow></mrow>
+  <mo>,</mo>
+  <mspace width="1em"></mspace>
+  <msub><mi>u</mi><mi>i</mi></msub>
+  <mo>∼</mo>
+  <mrow><mi>U</mi><mo>⁡</mo><mrow><mo>(</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>)</mo></mrow></mrow>
+ </math>
+ <p>For probit, use independent standard normal draws <math><msub><mi>Z</mi><mn>1</mn></msub></math> and <math><msub><mi>Z</mi><mn>2</mn></msub></math>. Draw car independently.</p>
+ <math display="block">
+  <msub><mi>ε</mi><mi>B</mi></msub>
+  <mo>=</mo>
+  <msub><mi>Z</mi><mn>1</mn></msub>
+ </math>
+ <math display="block">
+  <msub><mi>ε</mi><mi>M</mi></msub>
+  <mo>=</mo>
+  <mi>ρ</mi>
+  <msub><mi>Z</mi><mn>1</mn></msub>
+  <mo>+</mo>
+  <msqrt><mn>1</mn><mo>−</mo><msup><mi>ρ</mi><mn>2</mn></msup></msqrt>
+  <msub><mi>Z</mi><mn>2</mn></msub>
+ </math>
+</div>
+<p>The Gaussian construction shares part of the bus error with metro. With <math><mi>ρ</mi></math> = 0.8, <math><msub><mi>Z</mi><mn>1</mn></msub></math> = 1 and <math><msub><mi>Z</mi><mn>2</mn></msub></math> = 0.5, the transit errors are 1.0 and 1.1. Repeat the process over random draws, including an independent car error. Inverse transform sampling produces Gumbel errors from uniforms strictly between zero and one. <a class="citation" href="#ref-train">Train, 2009</a></p>
+<div class="demo" data-choice-demo="probit-simulation" aria-labelledby="demo-probit-simulation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-probit-simulation">Simulate correlated Probit choices</h3></div>
+ <p class="demo-intro">Change the seed or replications. At fixed seed, scenarios share base normal draws.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>For independent replications the simulated share converges to the model probability as <math><mi>R</mi></math> grows. Its approximate Monte Carlo standard error is <math><msqrt><mfrac><mrow><msub><mover accent="true"><mi>P</mi><mo>^</mo></mover><mi>i</mi></msub><mrow><mo>(</mo><mn>1</mn><mo>−</mo><msub><mover accent="true"><mi>P</mi><mo>^</mo></mover><mi>i</mi></msub><mo>)</mo></mrow></mrow><mi>R</mi></mfrac></msqrt></math>, useful away from zero and one. At 50% and 2,500 draws it is about one percentage point. A larger run can still temporarily be farther from the exact value. A seed reproduces a sequence. Keeping the seed and base draws fixed across scenarios uses <strong>common random numbers</strong>, which can reduce noise in a difference where the two outcomes track one another.</p>
+<div class="demo" data-choice-demo="logit-simulation" aria-labelledby="demo-logit-simulation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical experiment</p><h3 id="demo-logit-simulation">Compare exact and simulated MNL</h3></div>
+ <p class="demo-intro">Change the replication count while keeping the seed fixed to extend the same sequence.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to use this example.</p></noscript>
+</div>
+<p>Routine MNL probabilities come from its analytical formula. Its simulation is an educational check. These examples hold parameters fixed. Parameter estimation would use observed choice information to infer the coefficients or error parameters. Miller, Roorda and Carrasco’s published TASHA mode-choice model uses person-mode and trip-mode errors and compares the total utility of feasible trip chains. <a href="chapter05.html">Chapter 05</a> develops trip-chain choice and household vehicle allocation. <a class="citation" href="#ref-tasha">Miller, Roorda and Carrasco, 2005</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> More draws reduce simulation noise while holding the modeled behavior and parameter uncertainty fixed.</p>
+</section>
+
+<section class="lesson" id="comparison">
+<header class="lesson-head"><span class="section-no">2.12</span><h2>Comparison of Discrete Choice Models</h2></header>
+<p class="objective"><strong>Learning objective</strong> Choose the simplest model whose error structure can represent the substitution in the application.</p>
+<div class="table-wrap"><table class="content-table choice-comparison">
+ <caption>Assumptions, computation and evidence needed</caption>
+ <thead><tr><th scope="col">Feature</th><th scope="col">MNL</th><th scope="col">Nested Logit</th><th scope="col">Multinomial Probit</th></tr></thead>
+ <tbody>
+  <tr><th scope="row">Errors</th><td>Independent, identically distributed Gumbel</td><td>Joint GEV with Gumbel marginals</td><td>Joint Gaussian</td></tr>
+  <tr><th scope="row">Dependence and substitution</th><td>Global IIA and proportional substitution</td><td>Within-nest dependence with conditional IIA</td><td>Covariance-driven substitution with no general IIA restriction</td></tr>
+  <tr><th scope="row">Probability and cost</th><td>Closed form, one normalization</td><td>Closed form, tree-based normalizations</td><td>Normal integration or simulation, with difficulty increasing as the choice set or covariance structure grows</td></tr>
+  <tr><th scope="row">Identification</th><td>Utility reference and fixed error scale</td><td>Also requires support for informative nest comparisons</td><td>Location and scale restrictions in utility differences plus defensible covariance restrictions</td></tr>
+  <tr><th scope="row">Flexibility</th><td>Observed utility differences and interactions</td><td>Structured dependence for a defensible grouping</td><td>More flexible dependence when the design supports it</td></tr>
+  <tr><th scope="row">Data emphasis</th><td>Choice and attributes over available competitors</td><td>Co-available modes within and outside a nest</td><td>Enough varied choice sets and outcomes to inform covariance parameters</td></tr>
+ </tbody>
+</table></div>
+<p class="example"><strong>Transportation example</strong> For two well-differentiated alternatives with measured costs and times, a binary model can be adequate. A bus and LRT network with many similar services can motivate a transit nest. A richer covariance structure may be useful when plausible dependence crosses the boundaries of a simple nest and the data can distinguish that dependence.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Added flexibility earns its place when it improves supported predictions or addresses a substitution mechanism central to the question.</p>
+</section>
+
+<section class="lesson" id="comparing-predictions">
+<header class="lesson-head" id="project-results"><span class="section-no">2.13</span><h2>Comparing Predictions on the Same Choices</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare probabilities on the same held-out choices and interpret the direction and uncertainty of a score difference.</p>
+<p>Suppose a city surveys commuters with access to car, bus, or metro. The city sets aside some households before fitting the models. Their trips become the <strong>held-out sample</strong>, meaning their choices do not contribute to estimating the model parameters. Each model predicts the same held-out trips with the same feasible modes. This lets us compare the probabilities the models assign to the modes people selected.</p>
+<p><strong>Log loss</strong> for one trip is the negative natural logarithm of the assigned probability of the chosen mode. For example, if a commuter took metro, predictions of 0.25 and 0.50 for metro give losses of <math><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mn>0.25</mn><mo>)</mo></mrow></mrow><mo>≈</mo><mn>1.386</mn></math> and <math><mo>−</mo><mrow><mi mathvariant="normal">ln</mi><mo>⁡</mo><mrow><mo>(</mo><mn>0.50</mn><mo>)</mo></mrow></mrow><mo>≈</mo><mn>0.693</mn></math> nats. A nat is the unit associated with the natural logarithm. Averaging these losses over the same trips gives one score per model. Smaller scores are better.</p>
+<table class="content-table compact">
+ <caption>Hypothetical mean log loss on the same held-out trips</caption>
+ <thead><tr><th scope="col">Model</th><th scope="col">Mean log loss (nats per trip)</th></tr></thead>
+ <tbody><tr><th scope="row">MNL</th><td>0.980</td></tr><tr><th scope="row">Nested Logit</th><td>0.940</td></tr><tr><th scope="row">Multinomial Probit</th><td>0.935</td></tr></tbody>
+</table>
+<p>Compare models by subtracting the reference model’s loss from the candidate’s. A negative difference favors the candidate. A <strong>paired interval</strong> describes uncertainty in that difference while keeping both models’ scores together for each evaluated trip or household. Here the values and intervals are invented for practice, so no survey or estimation files are needed.</p>
+<div class="demo" data-choice-demo="model-comparison" aria-labelledby="demo-model-comparison">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-model-comparison">Read the paired model comparisons</h3></div>
+ <p class="demo-intro">Choose a comparison and check where the interval falls relative to zero.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Nested Logit minus MNL is −0.040, with a 95% interval of [−0.060, −0.020]. Probit minus Nested Logit is −0.005, with a 95% interval of [−0.014, +0.004].</p></noscript>
+</div>
+<p>In the example, Nested Logit scores 0.040 nats per trip lower than MNL, and the supplied interval lies below zero. Probit has the lowest average loss, but its difference from Nested Logit has an interval that includes zero. The evidence therefore supports the first comparison more clearly. <a href="chapter03.html">Chapter 03</a> develops estimation and validation methods.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Compare models on the same choices and consider uncertainty before treating a small score difference as a practical advantage.</p>
+</section>
+
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">2.14</span><h2>Chapter summary</h2></header>
+<ul class="summary-list">
+ <li>Random utility models compare available alternatives. Only utility differences relative to an error scale are identified.</li>
+ <li>MNL turns independent Gumbel errors into a closed-form probability and implies proportional substitution.</li>
+ <li>Nested logit changes substitution through branch logits. At <math><mi>λ</mi><mo>=</mo><mn>1</mn></math> it recovers MNL, and within-nest odds still satisfy IIA.</li>
+ <li>Probit uses a joint Gaussian model. Its probabilities can be integrated or approximated by simulating utility draws.</li>
+ <li>On a common evaluation sample, compare the probability assigned to the choices people made and examine uncertainty in any score differences.</li>
+</ul>
+</section>
+
+<section class="chapter-end" id="glossary">
+<header class="lesson-head"><span class="section-no">2.15</span><h2>Glossary</h2></header>
+<dl class="glossary">
+ <div><dt>Available choice set</dt><dd>The modes or plans a chooser can actually select in the modeled context.</dd></div>
+ <div><dt>Systematic utility</dt><dd>The utility component represented by included attributes and coefficients.</dd></div>
+ <div><dt>Utility error</dt><dd>The random component representing unobserved influences in the model.</dd></div>
+ <div><dt>Alternative-specific constant</dt><dd>A baseline utility difference relative to a reference at equal measured attributes.</dd></div>
+ <div><dt>Location normalization</dt><dd>Fixing a utility origin, commonly by setting one ASC to zero.</dd></div>
+ <div><dt>Scale normalization</dt><dd>Fixing the size of the utility unit, usually through an error scale restriction.</dd></div>
+ <div><dt>IIA</dt><dd>Invariant odds between two available alternatives when only other alternatives change.</dd></div>
+ <div><dt>Inclusive value</dt><dd>A logsum of scaled systematic utilities. Its adjusted version enters the root utility of a nest.</dd></div>
+ <div><dt>Dissimilarity parameter</dt><dd>The lower-level scale relative to the root in the standard nested logit convention used here.</dd></div>
+ <div><dt>Covariance</dt><dd>A measure of joint variation. Standardized by marginal standard deviations, it becomes correlation.</dd></div>
+ <div><dt>Monte Carlo probability</dt><dd>The fraction of simulated draws where an alternative wins.</dd></div>
+ <div><dt>Held-out sample</dt><dd>Cases set aside while parameters are estimated, then used to evaluate predictions.</dd></div>
+ <div><dt>Log loss</dt><dd>The negative logarithm of the probability assigned to a realized choice. It can be averaged over a sample.</dd></div>
+</dl>
+</section>
+
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">2.16</span><h2>Review questions</h2></header>
+<p>Try each question before expanding its solution.</p>
+<details><summary>1. When is a slow bus unavailable?</summary><p>Only when it fails a feasibility rule, such as no reachable service at the needed time. A slow but feasible bus can receive a positive probability.</p></details>
+<details><summary>2. What does a traveler’s random utility term represent?</summary><p>It represents influences missing from the evaluator’s systematic specification, including information or preferences the traveler may know well.</p></details>
+<details><summary>3. Car has systematic utility 0.8 and bus 0.3. If their errors are −0.6 and 0.7, which wins?</summary><p>Bus. Total utility is 1.0 for bus and 0.2 for car.</p></details>
+<details><summary>4. What happens to utility when a trip saves five minutes at −0.06 utility per minute?</summary><p>Utility increases by 0.30 when all other terms stay fixed.</p></details>
+<details><summary>5. Why does a household-size term with the same coefficient across all alternatives cancel?</summary><p>Its contribution is common to each utility for that chooser, so all pairwise differences remain unchanged.</p></details>
+<details><summary>6. What is the probability of the only available alternative?</summary><p>One. The unavailable alternatives get zero. A slate with no available alternatives does not define a choice probability distribution.</p></details>
+<details><summary>7. What are the car-to-bus odds under MNL when car utility is 0.60 higher?</summary><p><math><msup><mi mathvariant="normal">e</mi><mn>0.60</mn></msup><mo>≈</mo><mn>1.822</mn></math>, or approximately 1.822 to 1. The odds depend only on the utility difference between car and bus.</p></details>
+<details><summary>8. Subtract 2 from the constant of every alternative. What changes?</summary><p>Displayed utility levels fall by two. Utilities retain the same differences and the probabilities remain the same.</p></details>
+<details><summary>9. Why does doubling just the systematic utility change MNL probabilities?</summary><p>It doubles utility differences relative to the same error scale. Doubling the random terms as well would leave all realized rankings unchanged.</p></details>
+<details><summary>10. Why does the blue-bus example expose the IIA restriction?</summary><p>With equal utilities, a third alternative gets one-third, even if its near-duplicate most plausibly draws riders from the original bus.</p></details>
+<details><summary>11. If transit gets 0.60 at the root and metro gets 0.35 within transit, what is metro’s final probability?</summary><p>0.60 × 0.35 = 0.21.</p></details>
+<details><summary>12. Why can a singleton nest have no identifiable dissimilarity?</summary><p>Its conditional probability is one and its composite root utility equals its own utility for every allowed value of the parameter.</p></details>
+<details><summary>13. What happens to transit probabilities at a very small lambda with two tied best modes?</summary><p>Conditional shares approach 0.5 for each tied mode and zero for weaker ones. Their final shares also depend on the root’s transit probability.</p></details>
+<details><summary>14. What are the implied within-nest correlation and probability model at lambda one?</summary><p>Correlation is zero in the stated two-level model. The unit-scale nest contributes the ordinary sum of the exponentiated utilities, giving MNL when all nest scales equal one.</p></details>
+<details><summary>15. Why is the Gaussian covariance between bus-minus-car and metro-minus-car 1.8 in the example?</summary><p>The bus–metro covariance contributes 0.8 and the same subtracted car error contributes its variance of 1.</p></details>
+<details><summary>16. If Probit errors are independent, why do the probabilities still differ from MNL?</summary><p>Independence changes the dependence assumption. Probit still uses normal errors, whose differences have a different distribution from Gumbel differences.</p></details>
+<details><summary>17. You observe 120 simulated bus wins in 400 independent replications. What are the share and approximate simulation standard error?</summary><p>The share is 0.30. The approximate standard error is <math><msqrt><mfrac><mrow><mn>0.30</mn><mo>×</mo><mn>0.70</mn></mrow><mn>400</mn></mfrac></msqrt><mo>≈</mo><mn>0.0229</mn></math>, or 2.29 percentage points.</p></details>
+<details><summary>18. What can you conclude if an interval for candidate-minus-reference log loss spans zero?</summary><p>The interval is compatible with an improvement, no difference, or a deterioration. Even with a lower mean loss for the candidate, you need more evidence to establish a predictive advantage.</p></details>
+</section>
+
+<section class="chapter-end review" id="interview">
+<header class="lesson-head"><span class="section-no">2.17</span><h2>Interview practice</h2></header>
+<details><summary>How would you explain an alternative-specific constant to a planner?</summary><p>“It’s the baseline advantage of a mode at equal measured attributes, relative to a reference mode. It can absorb features the model missed, so I wouldn’t interpret it as one specific preference.”</p></details>
+<details><summary>When would you try nested logit after MNL?</summary><p>“I’d try it when the policy changes a set of close substitutes, such as bus and rail. I’d want a defensible grouping, enough jointly available alternatives, and evidence that it improves the predictions we need.”</p></details>
+<details><summary>How would you explain a simulated probability?</summary><p>“I draw plausible unobserved utilities, find the winner each time, and report how often each mode won. I can repeat the run with the same seed and use more draws to reduce simulation noise.”</p></details>
+<details><summary>Why might you keep nested logit when Probit has the lowest average loss?</summary><p>“If the paired difference is small and uncertain, the simpler analytical model is easier to run and explain. I’d keep Probit as a useful comparison for the dependence assumption.”</p></details>
+</section>
+
+<section class="chapter-end references" id="references">
+<header class="lesson-head"><span class="section-no">2.18</span><h2>References</h2></header>
+<ol>
+ <li id="ref-train">Train, K. E. (2009). <cite>Discrete Choice Methods with Simulation</cite>, 2nd ed. Cambridge University Press. <a href="https://eml.berkeley.edu/books/choice2.html">Author’s edition and chapters</a></li>
+ <li id="ref-logit">Train, K. E. (2009). <cite>Logit</cite>, Chapter 3. <a href="https://eml.berkeley.edu/books/choice2nd/Ch03_p34-75.pdf">Chapter PDF</a></li>
+ <li id="ref-gev">Train, K. E. (2009). <cite>GEV</cite>, Chapter 4. <a href="https://eml.berkeley.edu/books/choice2nd/Ch04_p76-96.pdf">Chapter PDF</a></li>
+ <li id="ref-probit">Train, K. E. (2009). <cite>Probit</cite>, Chapter 5. <a href="https://eml.berkeley.edu/books/choice2nd/Ch05_p97-133.pdf">Chapter PDF</a></li>
+ <li id="ref-hess">Hess, S. (2005). <cite>Advanced Discrete Choice Models with Applications to Transport Demand</cite>, §2.4.2. Doctoral thesis, Imperial College London. <a href="https://www.stephanehess.me.uk/papers/Stephane%20Hess%20PhD%20thesis.pdf">Author’s copy</a></li>
+ <li id="ref-tasha">Miller, E. J., Roorda, M. J., &amp; Carrasco, J. A. (2005). <cite>A tour-based model of travel mode choice.</cite> Transportation, 32, 399–422. <a href="https://doi.org/10.1007/s11116-004-7962-3">DOI 10.1007/s11116-004-7962-3</a></li>
+</ol>
+</section>
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter03.html"><small>Chapter 03 · Coming Soon</small><strong>Model Estimation, Calibration, and Validation</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

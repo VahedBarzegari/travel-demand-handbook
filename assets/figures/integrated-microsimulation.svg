@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="808" height="1036" viewBox="0 0 808 1036" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">Integrated activity–travel microsimulation</title>
+  <desc id="architecture-desc">The population roster, zonal land use and directional multimodal skims supply the simulator. Trained activity and location models support whole-person-day generation of activity purpose, frequency, desired start time and duration, persistent school and work anchors, and scheduling with integrated discretionary destination choice. Committed activities define trips and home tours. Trip-level random utility uses illustrative constants, slopes and random-effect distribution parameters. Maximizing summed utility on compatible mode chains yields car and non-car bids. Dynamic programming allocates household vehicles under fleet capacity. Simulation outputs are frozen before independent structural validation and behavioral evaluation on 1,000 reserved households with eight simulation replications per scenario. A separate ActivitySim reference enters the behavioral comparison. The fitted coefficients of representative-tour MNL, nested logit and multinomial probit are used only in the separate research experiments.</desc>
+  <style>
+    svg {
+      --surface: #fff;
+      --panel: #f1f6f4;
+      --heading: #152724;
+      --muted: #4f6561;
+      --line: #c4d7d0;
+      --accent: #12665a;
+      --accent-soft: #e0f1ec;
+      --research: #884227;
+      --research-soft: #f9eee7;
+      --serif: Georgia, 'Times New Roman', serif;
+      --sans: 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      svg {
+        --surface: #182926;
+        --panel: #1c2e2b;
+        --heading: #f0f7f3;
+        --muted: #b0c5be;
+        --line: #526b64;
+        --accent: #8edac9;
+        --accent-soft: #25483f;
+        --research: #f1ad90;
+        --research-soft: #452e27;
+      }
+    }
+    .paper, .node { fill: var(--surface); }
+    .group { fill: var(--panel); stroke: var(--line); }
+    .rule, .node { stroke: var(--line); }
+    .deliverable { fill: var(--accent-soft); stroke: var(--accent); }
+    .research { fill: var(--research-soft); stroke: var(--research); stroke-dasharray: 5 4; }
+    .flow, .dependency, .research-flow { fill: none; stroke-width: 1.5; }
+    .flow { stroke: var(--accent); }
+    .dependency { stroke: var(--muted); }
+    .research-flow { stroke: var(--research); stroke-dasharray: 5 4; }
+    .arrow-flow { fill: var(--accent); }
+    .arrow-dependency { fill: var(--muted); }
+    .arrow-research { fill: var(--research); }
+    text { fill: var(--heading); font-family: var(--sans); }
+    .title { font: 500 29px var(--serif); letter-spacing: -.45px; }
+    .section-label { fill: var(--accent); font-size: 11.5px; font-weight: 750; letter-spacing: 1.15px; }
+    .research-label { fill: var(--research); }
+    .node-title { font-size: 15px; font-weight: 680; }
+    .note { fill: var(--muted); font-size: 13px; }
+    .handoff { fill: var(--muted); font-size: 11.5px; font-weight: 650; }
+    .math { font: 16px var(--serif); }
+  </style>
+  <defs>
+    <marker id="flow-end" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrow-flow" d="M0 0 8 4 0 8Z"/>
+    </marker>
+    <marker id="dependency-end" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrow-dependency" d="M0 0 8 4 0 8Z"/>
+    </marker>
+    <marker id="research-end" viewBox="0 0 8 8" refX="7.5" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+      <path class="arrow-research" d="M0 0 8 4 0 8Z"/>
+    </marker>
+  </defs>
+
+  <rect class="paper" width="808" height="1036"/>
+  <text class="title" x="20" y="36">Integrated activity–travel microsimulation</text>
+  <path class="rule" d="M20 48H788"/>
+
+  <g transform="translate(0 -20)">
+  <g id="runtime-inputs">
+    <rect class="group" x="16" y="80" width="536" height="83" rx="4"/>
+    <text class="section-label" x="28" y="99">Runtime inputs</text>
+    <rect class="node" x="28" y="107" width="166" height="44" rx="3"/>
+    <rect class="node" x="201" y="107" width="166" height="44" rx="3"/>
+    <rect class="node" x="374" y="107" width="166" height="44" rx="3"/>
+    <text class="node-title" x="38" y="125">Population roster</text>
+    <text class="note" x="38" y="142">Home, role, age, fleet</text>
+    <text class="node-title" x="211" y="125">Land use</text>
+    <text class="note" x="211" y="142">Jobs, schools, residents</text>
+    <text class="node-title" x="384" y="125">Multimodal skims</text>
+    <text class="note" x="384" y="142">Directional OD × period</text>
+  </g>
+
+  <g id="activity-construction">
+    <rect class="group" x="16" y="181" width="536" height="213" rx="4"/>
+    <text class="section-label" x="28" y="201">Activity construction</text>
+    <path class="flow" d="M284 163V181" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="218" width="248" height="73" rx="3"/>
+    <rect class="node" x="292" y="218" width="248" height="73" rx="3"/>
+    <text class="node-title" x="40" y="235">Conditional whole-person-day</text>
+    <text class="node-title" x="40" y="251">activity generation</text>
+    <text class="note" x="40" y="269">Activity purpose and frequency</text>
+    <text class="note" x="40" y="284">Desired start time and duration</text>
+    <text class="node-title" x="304" y="238">Persistent workplace and</text>
+    <text class="node-title" x="304" y="256">school location assignment</text>
+    <text class="note" x="304" y="273">Usual zones from home and land use</text>
+    <path class="flow" d="M152 291V300H416V291"/>
+    <path class="flow" d="M284 300V316" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="316" width="512" height="66" rx="3"/>
+    <text class="node-title" x="40" y="337">Integrated discretionary destination choice and activity scheduling</text>
+    <text class="note" x="40" y="355">Find feasible gaps and draw flexible zones within the reachable set</text>
+    <text class="note" x="40" y="372">Output · committed episodes, home windows and request dispositions</text>
+  </g>
+
+  <g id="development-branches">
+    <rect class="group" x="584" y="80" width="204" height="83" rx="4"/>
+    <text class="section-label" x="596" y="99">Development data</text>
+    <text class="node-title" x="596" y="122">ActivitySim fixture</text>
+    <text class="note" x="596" y="141">Roster, outcomes and network</text>
+
+    <path class="dependency" d="M648 163V202" marker-end="url(#dependency-end)"/>
+    <rect class="node" x="584" y="202" width="204" height="71" rx="3"/>
+    <text class="node-title" x="596" y="220">Trained activity and</text>
+    <text class="node-title" x="596" y="236">location models</text>
+    <text class="note" x="596" y="253">Whole-day donor pool</text>
+    <text class="note" x="596" y="267">Fitted destination models</text>
+    <path class="dependency" d="M584 237H561V210H152V218" marker-end="url(#dependency-end)"/>
+    <path class="dependency" d="M416 210V218" marker-end="url(#dependency-end)"/>
+    <path class="dependency" d="M561 237V350H540" marker-end="url(#dependency-end)"/>
+
+    <path class="research-flow" d="M748 163V181H798V326H788" marker-end="url(#research-end)"/>
+    <rect class="research" x="584" y="291" width="204" height="179" rx="4"/>
+    <text class="section-label research-label" x="596" y="312">Mode choice research</text>
+    <text class="node-title" x="596" y="336">Representative-tour fits</text>
+    <text class="note" x="596" y="358">Multinomial logit (MNL)</text>
+    <text class="note" x="596" y="376">Nested logit</text>
+    <text class="note" x="596" y="394">Multinomial probit</text>
+    <path class="research-flow" d="M596 405H776"/>
+    <text class="note" x="596" y="426">Predictive fit and substitution</text>
+    <text class="note" x="596" y="444">Coefficients used only in</text>
+    <text class="note" x="596" y="460">these research experiments</text>
+  </g>
+
+  <g id="derive-trips-tours">
+    <path class="flow" d="M284 382V415" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="415" width="512" height="54" rx="3"/>
+    <text class="node-title" x="40" y="437">Derive trips and home-to-home tours</text>
+    <text class="note" x="40" y="456">Link successive locations and carry forward protected activity windows</text>
+  </g>
+
+  <g id="operational-mode-choice">
+    <rect class="group" x="16" y="490" width="536" height="199" rx="4"/>
+    <text class="section-label" x="28" y="510">Operational mode choice</text>
+    <path class="flow" d="M284 469V517H152V525" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="525" width="248" height="66" rx="3"/>
+    <rect class="node" x="292" y="525" width="248" height="66" rx="3"/>
+    <text class="node-title" x="40" y="546">Feasible modes by trip</text>
+    <text class="note" x="40" y="566">Directional skims and time windows</text>
+    <text class="note" x="40" y="583">Age, bicycle access and fleet eligibility</text>
+    <path class="flow" d="M276 557H292" marker-end="url(#flow-end)"/>
+    <text class="node-title" x="304" y="546">Trip-level random utility</text>
+    <text class="math" x="304" y="566">U<tspan baseline-shift="sub" font-size="11">mtp</tspan> = V<tspan baseline-shift="sub" font-size="11">mtp</tspan> + μ<tspan baseline-shift="sub" font-size="11">mp</tspan> + η<tspan baseline-shift="sub" font-size="11">mtp</tspan></text>
+    <text class="note" x="304" y="583">Physical ride, walk and wait minutes</text>
+    <rect class="node" x="584" y="513" width="204" height="89" rx="3"/>
+    <text class="node-title" x="596" y="531">Illustrative utility</text>
+    <text class="node-title" x="596" y="547">parameters</text>
+    <text class="note" x="596" y="565">Fixed constants and slopes</text>
+    <text class="note" x="596" y="581">Random-effect distribution</text>
+    <text class="note" x="596" y="596">parameters</text>
+    <path class="dependency" d="M584 557H540" marker-end="url(#dependency-end)"/>
+    <path class="flow" d="M416 591V602H284V614" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="614" width="512" height="62" rx="3"/>
+    <text class="node-title" x="40" y="636">Construct feasible mode chains and maximize tour utility</text>
+    <text class="note" x="40" y="654">Keep cars and bicycles continuous, allow mixed walk–transit tours</text>
+    <text class="note" x="40" y="670">Maximize Σ trip utilities within each tour → best car and non-car plans</text>
+  </g>
+
+  <g id="household-allocation-and-outputs">
+    <path class="flow" d="M284 676V712" marker-end="url(#flow-end)"/>
+    <rect class="node" x="28" y="712" width="512" height="63" rx="3"/>
+    <text class="node-title" x="40" y="734">Household vehicle allocation</text>
+    <text class="note" x="40" y="752">Use dynamic programming to maximize utility over offered plans</text>
+    <text class="note" x="40" y="769">Respect fleet capacity and assign named cars without overlap</text>
+
+    <path class="flow" d="M284 775V796" marker-end="url(#flow-end)"/>
+    <rect class="deliverable" x="28" y="796" width="512" height="61" rx="3"/>
+    <text class="node-title" x="40" y="820">Final activity–travel schedules</text>
+    <text class="note" x="40" y="841">Activities, trips, tours, vehicle reservations and disposition ledgers</text>
+  </g>
+
+  <g id="independent-evaluation">
+    <rect class="group" x="16" y="900" width="772" height="140" rx="4"/>
+    <text class="section-label" x="28" y="922">Independent evaluation</text>
+    <text class="note" x="304" y="922">1,000 reserved households · eight replications per scenario</text>
+    <path class="flow" d="M284 857V934H207V948" marker-end="url(#flow-end)"/>
+    <path class="flow" d="M284 934H552V948" marker-end="url(#flow-end)"/>
+    <text class="handoff" x="295" y="879">Freeze simulation outputs before evaluation</text>
+    <rect class="node" x="584" y="796" width="204" height="61" rx="3"/>
+    <text class="node-title" x="596" y="819">Reserved reference</text>
+    <text class="note" x="596" y="839">Independent ActivitySim run</text>
+    <path class="dependency" d="M686 857V948" marker-end="url(#dependency-end)"/>
+    <rect class="node" x="28" y="948" width="358" height="76" rx="3"/>
+    <rect class="node" x="402" y="948" width="374" height="76" rx="3"/>
+    <text class="node-title" x="40" y="971">Structural validation</text>
+    <text class="note" x="40" y="991">Audit clocks, places, chains and fleet capacity</text>
+    <text class="note" x="40" y="1008">Reconcile every household, person-day and request</text>
+    <text class="node-title" x="414" y="971">Behavioural evaluation</text>
+    <text class="note" x="414" y="991">Compare reserved travel patterns with the reference</text>
+    <text class="note" x="414" y="1008">Report paired household-bootstrap intervals</text>
+  </g>
+  </g>
+</svg>

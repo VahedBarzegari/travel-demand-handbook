@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Tour Mode Choice and Household Vehicle Allocation · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/chapter05.js" defer></script>
+</head>
+<body data-chapter="5">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li><a href="chapter01.html"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></a></li>
+  <li><a href="chapter02.html"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></a></li>
+  <li><a href="chapter03.html"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation</span></a></li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li><a href="chapter04.html"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling</span></a></li>
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation</span></summary>
+    <ol class="section-rail" aria-label="Chapter 05 sections">
+     <li><a href="#schedule-to-mode"><span class="nav-num">5.1</span>From Activity Schedules to Travel Mode Decisions</a></li>
+     <li><a href="#independent-trips"><span class="nav-num">5.2</span>Limitations of Independent Trip Mode Choice</a></li>
+     <li><a href="#mode-combinations"><span class="nav-num">5.3</span>Feasible Mode Combinations</a></li>
+     <li><a href="#systematic-utility"><span class="nav-num">5.4</span>Trip-Level Utility Functions</a></li>
+     <li><a href="#random-utility"><span class="nav-num">5.5</span>Random Utility Structure in Miller et al. (2005)</a></li>
+     <li><a href="#persistent-preferences"><span class="nav-num">5.6</span>Persistent Preferences Do Not Imply Constant Choices</a></li>
+     <li><a href="#error-correlation"><span class="nav-num">5.7</span>Correlation Across Trips and Travel Chains</a></li>
+     <li><a href="#shared-draws"><span class="nav-num">5.8</span>Consistent Random Utility Draws</a></li>
+     <li><a href="#tour-utility"><span class="nav-num">5.9</span>Aggregating Utility Across a Tour</a></li>
+     <li><a href="#automobile-state"><span class="nav-num">5.10</span>Automobile Continuity and Resource State</a></li>
+     <li><a href="#auto-advantage"><span class="nav-num">5.11</span>Best Auto and Non-Auto Alternatives</a></li>
+     <li><a href="#household-utility"><span class="nav-num">5.12</span>Household Utility Maximization</a></li>
+     <li><a href="#dynamic-allocation"><span class="nav-num">5.13</span>Dynamic Household Vehicle Allocation</a></li>
+     <li><a href="#allocation-model"><span class="nav-num">5.14</span>Mathematical Optimization of Vehicle Allocation</a></li>
+     <li><a href="#greedy-allocation"><span class="nav-num">5.15</span>Why Greedy Allocation Can Fail</a></li>
+     <li><a href="#exact-allocation"><span class="nav-num">5.16</span>Exact and Heuristic Allocation Algorithms</a></li>
+     <li><a href="#ride-sharing"><span class="nav-num">5.17</span>Household Ride-Sharing and Passenger-Serving Travel</a></li>
+     <li><a href="#joint-travel"><span class="nav-num">5.18</span>Joint Activities and Linked Travel Chains</a></li>
+     <li><a href="#choice-probabilities"><span class="nav-num">5.19</span>Simulated Choice Probabilities</a></li>
+     <li><a href="#parameter-estimation"><span class="nav-num">5.20</span>Parameter Estimation</a></li>
+     <li><a href="#estimation-and-application"><span class="nav-num">5.21</span>Estimation Versus Operational Microsimulation</a></li>
+     <li><a href="#mode-model-comparison"><span class="nav-num">5.22</span>Comparison with MNL, Nested Logit, and Multinomial Probit</a></li>
+     <li><a href="#parameter-transfer"><span class="nav-num">5.23</span>Parameter Transferability and Behavioral Consistency</a></li>
+     <li><a href="#research-directions"><span class="nav-num">5.24</span>Limitations and Research Directions</a></li>
+     <li><a href="#summary"><span class="nav-num">5.25</span>Chapter summary</a></li>
+     <li><a href="#glossary"><span class="nav-num">5.26</span>Glossary</a></li>
+     <li><a href="#review"><span class="nav-num">5.27</span>Review questions</a></li>
+     <li><a href="#interview"><span class="nav-num">5.28</span>Technical interview practice</a></li>
+     <li><a href="#references"><span class="nav-num">5.29</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM<small>Coming Soon</small></span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li><a href="chapter07.html"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 05</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero">
+ <div class="chapter-hero-copy">
+  <p class="eyebrow">Chapter 05</p>
+  <h1>Tour Mode Choice and Household Vehicle Allocation</h1>
+  <p>Compare feasible trip-mode sequences and decide when travelers can share the same household car.</p>
+ </div>
+ <img class="hero-figure" src="../assets/figures/tour-mode-allocation.svg" width="466" height="350" alt="A three-leg tour and a timeline of three reservations for a household car">
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>You’ll check where a car is parked, compare feasible travel chains using shared trip utilities, and allocate a household vehicle over the day. You’ll also see what repeated utility draws can tell you about choice probabilities and how that differs from simulating one realized household day.</p>
+</section>
+<article class="chapter-article" aria-label="Tour Mode Choice and Household Vehicle Allocation">
+<section class="lesson" id="schedule-to-mode">
+<header class="lesson-head"><span class="section-no">5.1</span><h2>From Activity Schedules to Travel Mode Decisions</h2></header>
+<p class="objective"><strong>Learning objective</strong> Distinguish where utility is measured, where decisions are coupled, and where results are reported.</p>
+<p><a class="citation" href="chapter04.html#trip-tours">Chapter 04</a> derived trips from movements between scheduled activities. In a home-based chain, a person leaves home, travels between stops, and eventually returns home. A mode choice model takes this itinerary, the available transport services and household resources, and selects how those movements are made. Feasible mode choices may in turn indicate that the activity schedule needs repair.</p>
+<div class="table-wrap"><table class="content-table"><caption>Three different units in a travel-chain model</caption><thead><tr><th scope="col">Unit</th><th scope="col">Question</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Utility evaluation</th><td>Where is utility measured?</td><td>Transit from work to a shop.</td></tr>
+<tr><th scope="row">Joint decision</th><td>Which choices must work together?</td><td>The whole home-based chain, and any overlapping household calls on a car.</td></tr>
+<tr><th scope="row">Reporting</th><td>What is stored or counted?</td><td>One realized mode per trip, with person-day and household summaries as needed.</td></tr>
+</tbody></table></div>
+<p>Independent trip choice makes a separate decision for every leg. One conventional tour specification instead selects a main mode for the tour, possibly followed by trip choices conditional on that main mode. A third approach scores each trip-mode pair and chooses a feasible vector of trip modes jointly. Where household members compete for a car, even the vector on one tour can depend on what another traveler does. The 2005 proposal uses trip utilities with these chain and household decisions. The 2003 TASHA paper describes the scheduling framework that motivates them. In the later GTAModel V4.0 scheduler guide, trips from completed schedules are grouped into chains and then passed to mode choice. <a class="citation" href="#ref-modes">Miller, Roorda, and Carrasco, 2005, §§1–3</a> <a class="citation" href="#ref-tasha">Miller and Roorda, 2003</a> <a class="citation" href="#ref-scheduler">TMG, Scheduler</a></p>
+<p class="example"><strong>Illustrative example</strong> Transit may be best on a commute, while walking is best for a nearby errand. Both modes can appear in a feasible tour generated from a single activity schedule.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Activity schedules can generate the tours, trips can supply the utilities, and the household can constrain the final choices.</p>
+<p class="misconception"><strong>Common misconception</strong> Selecting modes at the tour level means recording one mode for every trip. The joint decision can select different feasible modes for different legs.</p>
+</section>
+
+<section class="lesson" id="independent-trips">
+<header class="lesson-head"><span class="section-no">5.2</span><h2>Limitations of Independent Trip Mode Choice</h2></header>
+<p class="objective"><strong>Learning objective</strong> Trace a car across a sequence of trips and identify infeasible mode combinations.</p>
+<p>Consider Home → Work → Shopping → Home. Assume the traveler has access to one car initially parked at home, nobody else moves it, and the car must be returned home. At each trip origin, driving requires the person and the car to be together. Traveling by transit or walking leaves that car where it was last parked.</p>
+<div class="table-wrap"><table class="content-table"><caption>Three independent decisions that fail as a home-based chain</caption><thead><tr><th scope="col">Mode sequence</th><th scope="col">What happens?</th></tr></thead><tbody>
+<tr><th scope="row">Car → Transit → Car</th><td>After transit to the shop the car remains at work, so the final drive cannot start.</td></tr>
+<tr><th scope="row">Transit → Car → Car</th><td>The car is at home when the traveler tries to start driving from work.</td></tr>
+<tr><th scope="row">Car → Walk → Walk</th><td>All legs could be physically possible if short enough. The required home return for the car fails.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Illustrative example</strong> Add a return stop at Work. A traveler can drive to work, walk to a nearby shop and back, then drive the parked car home if the timing fits. This is a work-based subtour nested within the home-based chain. Retrieval changes feasibility by changing the itinerary and resource state.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A leg’s availability can depend on earlier legs and on where a person or resource must end up.</p>
+<p class="misconception"><strong>Common misconception</strong> A driver’s license and a car in the household make drive available at any trip origin.</p>
+</section>
+
+<section class="lesson" id="mode-combinations">
+<header class="lesson-head"><span class="section-no">5.3</span><h2>Feasible Mode Combinations</h2></header>
+<p class="objective"><strong>Learning objective</strong> Calculate the upper bound on candidate combinations and apply itinerary and resource constraints.</p>
+<p>For <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> trips and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> modes offered on every trip, the unconstrained Cartesian product contains <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>M</mi><mi>K</mi></msup><annotation encoding="application/x-tex">M^K</annotation></semantics></math> sequences. With three trips and three modes this gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>3</mn></msup><mo>=</mo><mn>27</mn></mrow><annotation encoding="application/x-tex">3^3=27</annotation></semantics></math>. Per-leg travel-time windows or service gaps can remove alternatives even before testing the full chain. A state-based search keeps track of the traveler’s position, clock and any carried or parked resource, pruning a branch as soon as it fails. Enumeration is easy to audit for a few trips. For longer tours, state-based or other constrained searches can avoid building many infeasible sequences.</p>
+<p>In the initial 2005 prototype the modeled modes were auto-drive, walk-access transit, and walk all the way. A non-vehicle chain could mix transit and walking. A drive chain outside a recognized subtour committed the automobile between the relevant anchors. The prototype used the usual workplace for the non-home anchor. Additional design possibilities include tracking a bicycle from stop to stop, checking whether a park-and-ride station can be revisited, and carrying the vehicle state across separate tours. Any of these also needs physically timed connections and eligibility. The later GTAModel V4 documentation specifically describes bicycle continuity and drive-access transit. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.2, 4</a> <a class="citation" href="#ref-gtamode">TMG, Mode Choice</a></p>
+<div class="demo" data-tour-demo="combinations" aria-labelledby="demo-combinations">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-combinations">Screen the mode sequences of a fixed itinerary</h3></div>
+ <p class="demo-intro">The offered modes are available in time on each leg, except that driving requires the eligible-driver checkbox and the car at the trip origin. The car starts and must finish at home. Compare an all-car rule for mixed chains with a policy that allows explicit retrieval.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Feasible combinations are a subset of the product of the per-leg mode sets, and can include mixed sequences.</p>
+<p class="misconception"><strong>Common misconception</strong> Checking journey times on each leg also checks the location of every resource used across the chain.</p>
+</section>
+
+<section class="lesson" id="systematic-utility">
+<header class="lesson-head"><span class="section-no">5.4</span><h2>Trip-Level Utility Functions</h2></header>
+<p class="objective"><strong>Learning objective</strong> Define a trip-level utility with explicit units and separate its predictors from availability conditions.</p>
+<p>For mode <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>, trip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and person <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, systematic utility is the part explained by measured predictors. A linear-in-parameters specification with alternative-specific constant <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>α</mi><mi>m</mi></msub><annotation encoding="application/x-tex">\alpha_m</annotation></semantics></math>, coefficient vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝛃</mi><annotation encoding="application/x-tex">\boldsymbol{\beta}</annotation></semantics></math> and predictor vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>𝐱</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\mathbf{x}_{mtp}</annotation></semantics></math> is</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>α</mi><mi>m</mi></msub><mo>+</mo><msup><mi>𝛃</mi><mi>𝖳</mi></msup><msub><mi>𝐱</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">V_{mtp}=\alpha_m+\boldsymbol{\beta}^{\mathsf{T}}\mathbf{x}_{mtp}.</annotation></semantics></math></div>
+<p>In-vehicle, walk and wait minutes can carry distinct coefficients, in utility units per minute. Fare, operating cost and parking expense enter in specified currency units. Transfers, trip-purpose indicators, mode-specific constants and interactions with attributes like age or household income may explain systematic preference differences. A variable common to every alternative of the same choice must affect modes differently to alter their utility ranking.</p>
+<p>The 2005 prototype included mode constants relative to drive, separate auto and transit riding-time coefficients, walking including transit access and egress, transit waiting, travel and parking cost, and selected purpose and location indicators. Its listed predictors do not include a separate transfer count or generic age and income terms. Those are possible extensions. <a class="citation" href="#ref-modes">Miller et al., 2005, Table 2</a></p>
+<p class="example"><strong>Illustrative example</strong> With a wait coefficient of −0.10 per minute, five extra minutes of waiting reduce transit utility by 0.50. If the last scheduled bus has already left and no transit itinerary can meet the commitment, remove transit from the feasible set. An arbitrarily large finite penalty still allows the alternative to win under some random draws.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Use utility to rank feasible alternatives. Encode lack of physical access as a constraint.</p>
+<p class="misconception"><strong>Common misconception</strong> A capacity problem can always be reproduced by estimating a sufficiently negative utility coefficient.</p>
+</section>
+
+<section class="lesson" id="random-utility">
+<header class="lesson-head"><span class="section-no">5.5</span><h2>Random Utility Structure in Miller et al. (2005)</h2></header>
+<p class="objective"><strong>Learning objective</strong> Separate observed predictors, persistent tastes, and trip-specific unobserved utility.</p>
+<p>The prototype defines realized utility as the sum of systematic utility and two latent components.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">U_{mtp}=V_{mtp}+\mu_{mp}+\eta_{mtp}.</annotation></semantics></math></div>
+<dl class="definition-rows">
+<div><dt><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">V_{mtp}</annotation></semantics></math></dt><dd>Systematic utility conditional on attributes and model parameters.</dd></div>
+<div><dt><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{mp}</annotation></semantics></math></dt><dd>A person-mode preference held constant across that person’s trips and chains within a replication.</dd></div>
+<div><dt><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\eta_{mtp}</annotation></semantics></math></dt><dd>A trip-mode-specific deviation, such as an unmeasured circumstance that affects one trip.</dd></div>
+</dl>
+<p>The person’s vector of mode effects is multivariate normal with mean zero. In the simplest estimated specification the mode effects are independent with equal variances, normalized to 1. The heteroscedastic specification keeps a diagonal covariance matrix but lets the transit and walking variances differ from the drive variance, which remains the unit of scale. Trip-mode errors have a common zero-mean normal distribution, independent across pairs and separated from persistent effects. The paper discusses more general cross-mode covariances as possible specifications and leaves the off-diagonal terms at zero in both estimated versions. <a class="citation" href="#ref-modes">Miller et al., 2005, §4 and Appendix A</a></p>
+<p class="example"><strong>Illustrative example</strong> A mode-specific income interaction models observed heterogeneity. An unmeasured fondness for transit carried across a rider’s day enters the persistent transit component. A one-time need to carry a large box could instead shift the trip-specific component. Individual realizations of both latent terms are generally unobserved even when their distributional parameters can be estimated.</p>
+<p class="takeaway"><strong>Key takeaway</strong> A stable unobserved preference is shared across trips. A trip-specific error represents a distinct source of variation.</p>
+<p class="misconception"><strong>Common misconception</strong> A nonzero estimated taste variance reveals which individual travelers have positive unobserved preferences.</p>
+</section>
+
+<section class="lesson" id="persistent-preferences">
+<header class="lesson-head"><span class="section-no">5.6</span><h2>Persistent Preferences Do Not Imply Constant Choices</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compute distinct outcomes with an identical persistent taste for the same mode.</p>
+<p>Consider two separate travel decisions with both modes physically available. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msub><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\mu_{\mathrm{car}}=1</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>μ</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">k</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\mu_{\mathrm{walk}}=0</annotation></semantics></math>, with all trip-specific errors initially zero. For a commute, systematic utilities of −2 by car and −8 by walking yield realized utilities −1 and −8. For a park visit, values −3 by car and −0.5 by walking yield −2 and −0.5. The commuter drives and the park visitor walks, even though they are the same person with the same unobserved car preference.</p>
+<div class="demo" data-tour-demo="preferences" aria-labelledby="demo-preferences">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-preferences">Hold the persistent preferences across two trips</h3></div>
+ <p class="demo-intro">Adjust the two contexts and the shared mode tastes. Trip errors are set separately for the work and park decisions. Both modes remain available.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Distance, weather, carrying items, time of day and trip purpose can affect the relative systematic utilities when measured for all relevant alternatives. Observed interactions with purpose, or random coefficients with sufficient data and identification, can represent further differences in preferences across contexts.</p>
+<p class="takeaway"><strong>Key takeaway</strong> The choice depends on the complete utility comparison for that decision.</p>
+<p class="misconception"><strong>Common misconception</strong> A persistent driving preference commits a person to drive whenever it is feasible.</p>
+</section>
+
+<section class="lesson" id="error-correlation">
+<header class="lesson-head"><span class="section-no">5.7</span><h2>Correlation Across Trips and Travel Chains</h2></header>
+<p class="objective"><strong>Learning objective</strong> Derive the covariance from a shared preference and identify other sources of dependence.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ε</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\varepsilon_{mtp}=\mu_{mp}+\eta_{mtp}</annotation></semantics></math>. Assume the two components are independent and that distinct trip-mode errors are independent with common variance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>σ</mi><mi>η</mi><mn>2</mn></msubsup><annotation encoding="application/x-tex">\sigma_\eta^2</annotation></semantics></math>. For trips <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> of the same person and mode, with <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≠</mo><mi>t</mi></mrow><annotation encoding="application/x-tex">s\ne t</annotation></semantics></math>,</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Var</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ε</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>σ</mi><mrow><mi>μ</mi><mo>,</mo><mi>m</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>η</mi><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Var}(\varepsilon_{mtp})=\sigma_{\mu,m}^{2}+\sigma_{\eta}^{2}.</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>ε</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>,</mo><msub><mi>ε</mi><mrow><mi>m</mi><mi>s</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msubsup><mi>σ</mi><mrow><mi>μ</mi><mo>,</mo><mi>m</mi></mrow><mn>2</mn></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\varepsilon_{mtp},\varepsilon_{msp})=\sigma_{\mu,m}^{2}.</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ρ</mi><mo>=</mo><mfrac><msubsup><mi>σ</mi><mrow><mi>μ</mi><mo>,</mo><mi>m</mi></mrow><mn>2</mn></msubsup><mrow><msubsup><mi>σ</mi><mrow><mi>μ</mi><mo>,</mo><mi>m</mi></mrow><mn>2</mn></msubsup><mo>+</mo><msubsup><mi>σ</mi><mi>η</mi><mn>2</mn></msubsup></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\rho=\frac{\sigma_{\mu,m}^{2}}{\sigma_{\mu,m}^{2}+\sigma_{\eta}^{2}}.</annotation></semantics></math>
+</div>
+<p>To derive the covariance, expand <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">Cov</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>,</mo><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>η</mi><mrow><mi>m</mi><mi>s</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\operatorname{Cov}(\mu_{mp}+\eta_{mtp},\mu_{mp}+\eta_{msp})</annotation></semantics></math>. Independence makes each cross term zero, leaving the variance of the shared term. Dividing by the product of the standard deviations gives the correlation above. It is zero with trip-only variation, tends to one as persistent variation dominates, and is undefined when both variances vanish. With variance 1 in each component, the theoretical correlation is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1/2</annotation></semantics></math>.</p>
+<div class="demo" data-tour-demo="correlation" aria-labelledby="demo-correlation">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-correlation">See the dependence between two repeated trips</h3></div>
+ <p class="demo-intro">Both trips use the same car preference, with separate car trip errors. Systematic utility is zero and walking is a fixed outside benchmark. Change the variances to see both error pairs and repeated choices.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Candidate chains also share the identical <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\eta_{mtp}</annotation></semantics></math> when they use the same mode on the same trip. Cross-mode correlation can enter through nonzero covariances in the person-mode vector in an extended specification. Finally, household choices can be dependent even if preferences across people are independent. Assigning the last car to one traveler limits the other person’s available plan. These are distinct mechanisms. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.3, 4</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Shared errors produce statistical dependence, and shared resources produce dependence in the feasible decisions.</p>
+<p class="misconception"><strong>Common misconception</strong> A correlation of 0.5 in errors means two trips choose the same mode exactly half the time.</p>
+</section>
+
+<section class="lesson" id="shared-draws">
+<header class="lesson-head"><span class="section-no">5.8</span><h2>Consistent Random Utility Draws</h2></header>
+<p class="objective"><strong>Learning objective</strong> Reuse random draws for identical trip-mode pairs across competing chains.</p>
+<ol class="stage-flow" aria-label="Draw and evaluate within one replication">
+<li>Draw one persistent component per person and mode</li><li>Draw one error per trip-mode pair</li><li>Store a trip-mode utility matrix</li><li>Evaluate all chains against that matrix</li>
+</ol>
+<p class="example"><strong>Illustrative example</strong> Let the shared realized transit utility on trip 1 be −3. For transit–walk–transit, suppose the final two utilities are −1.5 and −2. The sum is −6.5. For transit–transit–walk, the remaining utilities are −1 and −3, so the sum is −7. The same −3 must appear in both comparisons. If only the independent trip-mode component varies with unit variance, each of these chains has score variance 3 and their shared first pair contributes a covariance of 1. Their correlation is therefore one-third.</p>
+<div class="demo" data-tour-demo="shared" aria-labelledby="demo-shared">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-shared">Reuse draws or redraw independently by chain</h3></div>
+ <p class="demo-intro">Compare score correlations and winning frequencies in 2,000 replications. Add duplicate entries of the first chain to see how a coding error can give a plan extra chances to win.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>With separate redraws in this experiment, three unique entries with identical score distributions give the first entry one chance in three. Adding four independently redrawn copies gives that plan or one of its duplicates five chances in seven. With consistent reuse, copies have identical scores, so the best plan is unchanged.</p>
+<p>New replications draw new person-mode and trip-mode errors. When comparing two parameter settings or policies, the modeler may deliberately match underlying standardized draws across those settings to reduce comparison noise. Within each replication, rerunning the same alternative must preserve the same draws, including when candidate chains are evaluated in a different order.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Generate randomness at the behavioral unit that owns each random component.</p>
+<p class="misconception"><strong>Common misconception</strong> Redrawing identical trip-mode errors independently for each candidate only changes the seed. It changes the implied covariance and choice probabilities.</p>
+</section>
+
+<section class="lesson" id="tour-utility">
+<header class="lesson-head"><span class="section-no">5.9</span><h2>Aggregating Utility Across a Tour</h2></header>
+<p class="objective"><strong>Learning objective</strong> Score and compare all feasible chains in a three-leg itinerary.</p>
+<p>For chain <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>c</mi><annotation encoding="application/x-tex">c</annotation></semantics></math> and person <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">T(c,p)</annotation></semantics></math> contain its trips and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>m</mi><mi>t</mi></msub><annotation encoding="application/x-tex">m_t</annotation></semantics></math> denote the mode on trip <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math> in vector <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝐦</mi><annotation encoding="application/x-tex">\mathbf{m}</annotation></semantics></math>. The feasible set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℱ</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal F_{cp}</annotation></semantics></math> contains vectors that meet trip and chain constraints. The additive specification and constrained choice rule are</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐦</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><mi>T</mi><mo stretchy="false" form="prefix">(</mo><mi>c</mi><mo>,</mo><mi>p</mi><mo stretchy="false" form="postfix">)</mo></mrow></munder><msub><mi>U</mi><mrow><msub><mi>m</mi><mi>t</mi></msub><mi>t</mi><mi>p</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">U_{cp}(\mathbf{m})=\sum_{t\in T(c,p)} U_{m_ttp}.</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>𝐦</mi><mo>*</mo></msup><mo>=</mo><munder><mrow><mrow><mi mathvariant="normal">arg</mi><mo>&#8289;</mo></mrow><mi mathvariant="normal">max</mi></mrow><mrow><mi>𝐦</mi><mo>∈</mo><msub><mi>ℱ</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub></mrow></munder><mspace width="0.222em"></mspace><msub><mi>U</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐦</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\mathbf{m}^{*}=\underset{\mathbf m\in\mathcal F_{cp}}{\arg\max}\ U_{cp}(\mathbf m).</annotation></semantics></math>
+</div>
+<div class="table-wrap"><table class="content-table compact"><caption>Hypothetical realized utilities, including random components</caption><thead><tr><th scope="col">Trip</th><th scope="col">Car</th><th scope="col">Transit</th><th scope="col">Walk</th></tr></thead><tbody>
+<tr><th scope="row">Home to Work</th><td>−2</td><td>−3</td><td>−5</td></tr>
+<tr><th scope="row">Work to Shopping</th><td>−2</td><td>−1</td><td>−1.5</td></tr>
+<tr><th scope="row">Shopping to Home</th><td>−1</td><td>−2</td><td>−3</td></tr>
+</tbody></table></div>
+<p>The independent choice car–transit–car sums to −4 and fails because the third leg starts away from the car. All-car scores −5, all-transit −6, and transit–walk–transit −6.5. Here all eight transit/walk combinations are feasible, and their best is all-transit. Hence all-car wins among all nine feasible options. The best non-car chain can be found by choosing the highest-scoring non-car mode leg by leg in this example because there are no additional constraints or interactions among those non-car alternatives.</p>
+<div class="demo" data-tour-demo="matrix" aria-labelledby="demo-matrix">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-matrix">Edit the realized utilities and optimize the chain</h3></div>
+ <p class="demo-intro">The car starts and ends at home and is used throughout any car chain in this itinerary. Transit and walking can be freely mixed. Use the nine controls to compare independent choices with the full feasible set.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Additivity assumes the effects of chosen trip modes can be scored and summed on a common scale, conditional on feasibility. Tour comfort, mode-switch penalties, round-trip fare caps, or parking costs incurred only once can require extra terms or careful accounting. <a class="citation" href="#ref-modes">Miller et al., 2005, §3.2</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Maximize the chain’s utility over feasible sequences, including mixed non-car chains when the constraints allow them.</p>
+<p class="misconception"><strong>Common misconception</strong> The alternative to driving on a tour is necessarily taking the same non-car mode on every leg.</p>
+</section>
+
+<section class="lesson" id="automobile-state">
+<header class="lesson-head"><span class="section-no">5.10</span><h2>Automobile Continuity and Resource State</h2></header>
+<p class="objective"><strong>Learning objective</strong> Track the person, car and time across a home-based tour and a work-based subtour.</p>
+<p>A state-based formulation can store the person’s location, vehicle location, clock, reservation or release status, and the condition that must hold at the tour boundary. Driving advances time and moves the person and car. Walking or riding transit advances time and moves the person only. A car that is parked away from home can remain committed to the touring person even though it makes no movement. Check both travel time and access to a vehicle at departure.</p>
+<div class="table-wrap"><table class="content-table"><caption>State changes in one hypothetical tour with a work-based subtour</caption><thead><tr><th scope="col">Move</th><th scope="col">Arrival</th><th scope="col">Person</th><th scope="col">Car</th></tr></thead><tbody>
+<tr><th scope="row">Drive from home</th><td>08:30</td><td>Work</td><td>Work, reserved</td></tr>
+<tr><th scope="row">Walk for lunch</th><td>12:10</td><td>Café</td><td>Work, parked</td></tr>
+<tr><th scope="row">Walk back after lunch</th><td>12:55</td><td>Work</td><td>Work, ready for retrieval</td></tr>
+<tr><th scope="row">Drive home after work</th><td>17:30</td><td>Home</td><td>Home, released</td></tr>
+</tbody></table></div>
+<p>The simplest home-based all-auto rule can approximate a chain with no retrieval opportunities. The prototype’s recognized work sub-chain allowed a separate non-vehicle lunch circuit while the car remained at work. A richer state model can allow extra parking anchors, household handoffs or park-and-ride when all spatial, temporal and resource conditions are explicit. <a class="citation" href="#ref-modes">Miller et al., 2005, §3.2 and Fig. 1</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Parking can preserve a car for later retrieval by its current user. Reuse by another person requires a valid handoff or release.</p>
+<p class="misconception"><strong>Common misconception</strong> A household vehicle is available whenever nobody is driving it.</p>
+</section>
+
+<section class="lesson" id="auto-advantage">
+<header class="lesson-head"><span class="section-no">5.11</span><h2>Best Auto and Non-Auto Alternatives</h2></header>
+<p class="objective"><strong>Learning objective</strong> Calculate the marginal benefit of giving a tour access to a vehicle.</p>
+<p>For tour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, find the best available sequence in each of two disjoint sets. The first requires a household automobile. The second can be completed without using a household automobile.</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>𝐦</mi><mo>∈</mo><msubsup><mi>ℱ</mi><mi>k</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup></mrow></munder><msub><mi>U</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐦</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U_k^{\mathrm{car}}=\max_{\mathbf m\in\mathcal F_k^{\mathrm{car}}} U_k(\mathbf m).</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext mathvariant="normal">-</mtext><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mo>=</mo><munder><mi mathvariant="normal">max</mi><mrow><mi>𝐦</mi><mo>∈</mo><msubsup><mi>ℱ</mi><mi>k</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext mathvariant="normal">-</mtext><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup></mrow></munder><msub><mi>U</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>𝐦</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">U_k^{\mathrm{non\text{-}car}}=\max_{\mathbf m\in\mathcal F_k^{\mathrm{non\text{-}car}}} U_k(\mathbf m).</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>k</mi></msub><mo>=</mo><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mo>−</mo><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mtext mathvariant="normal">-</mtext><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta U_k=U_k^{\mathrm{car}}-U_k^{\mathrm{non\text{-}car}}.</annotation></semantics></math>
+</div>
+<p>A positive advantage means automobile access improves the best outcome. A negative advantage favors non-car travel when both are available. A person without an eligible driver or feasible car sequence has no such car option. If a car sequence exists but no non-car alternative does, the difference is undefined as a finite behavioral trade-off. A constrained model can require a car for that tour, if serving it is compulsory, and detect an infeasible household schedule when all such requirements cannot be met.</p>
+<p class="example"><strong>Illustrative example</strong> A driver’s best car chain scores −5. Their best non-car chain scores −6, so the household gains 1 from assigning that tour the car. If the relevant transit service is unavailable and walking cannot fit, the baseline is missing and that gain cannot be computed from a feasible travel alternative.</p>
+<p>The 2005 authors describe representing a missing non-drive option with a very large negative utility for evaluating allocation trade-offs. This sentinel is a computational convention and cannot produce a feasible itinerary by itself. The paper discusses possible rescheduling outside the mode-choice model or seeking a passenger option, which its prototype did not implement. A different model could explicitly declare infeasibility or include cancellation with a separately specified utility. <a class="citation" href="#ref-modes">Miller et al., 2005, §3.3 and note 3</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> The relative value of the car depends on the best alternative the person can actually use.</p>
+<p class="misconception"><strong>Common misconception</strong> Substituting a large negative number for a missing mode creates a feasible fallback.</p>
+</section>
+
+<section class="lesson" id="household-utility">
+<header class="lesson-head"><span class="section-no">5.12</span><h2>Household Utility Maximization</h2></header>
+<p class="objective"><strong>Learning objective</strong> Evaluate competing allocations using comparable household utility changes.</p>
+<p>A simple household objective uses one comparable utility scale and adds each member’s realized utility.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>H</mi></msub><mo>=</mo><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><mi>H</mi></mrow></munder><msub><mi>U</mi><mi>p</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">U_H=\sum_{p\in H}U_p.</annotation></semantics></math></div>
+<p class="example"><strong>Illustrative example</strong> Person 1 has best car and non-car utilities −2 and −4. Person 2 has −3 and −10. Their car advantages are 2 and 7. If both tours overlap, assigning the only car to Person 1 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>2</mn><mo>−</mo><mn>10</mn><mo>=</mo><mi>−</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">-2-10=-12</annotation></semantics></math>, while assigning it to Person 2 gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mn>4</mn><mo>−</mo><mn>3</mn><mo>=</mo><mi>−</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">-4-3=-7</annotation></semantics></math>. Leaving the car idle gives −14. Person 2 gets the car under the specified objective, although Person 1 has the higher car utility in isolation.</p>
+<div class="demo" data-tour-demo="household" aria-labelledby="demo-household">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-household">Who should receive the household’s only car?</h3></div>
+ <p class="demo-intro">Both travelers have competing reservations and feasible non-car alternatives. Vary their utilities to see the total for every assignment, including leaving the vehicle unused.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Equal weights implement one household behavioral assumption. Relative gains should be in comparable utility units for this comparison. Bargaining, household priorities, unequal power or fairness objectives could motivate weights, minimum service requirements, or other decision rules. Behavioral interpretation of the resulting maximum requires independent evidence. <a class="citation" href="#ref-modes">Miller et al., 2005, §3.3</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Allocate by changes relative to each traveler’s alternative and make the household aggregation assumption explicit.</p>
+<p class="misconception"><strong>Common misconception</strong> The largest car utility by itself identifies who benefits most from automobile allocation.</p>
+</section>
+
+<section class="lesson" id="dynamic-allocation">
+<header class="lesson-head"><span class="section-no">5.13</span><h2>Dynamic Household Vehicle Allocation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Test vehicle availability with reservation intervals and custody rather than a daily trip count.</p>
+<p>Traveler 1 can reserve the car from 07:00 to 13:00 and Traveler 2 from 14:00 to 19:00 if it is returned to the required location. Each reservation covers every moment the car is tied to the tour, including time parked at work. The number of car trips neither tells when demand overlaps nor measures how many cars are needed. Simultaneous requests exceeding household fleet capacity indicate a conflict. Feasible assignments keep overlapping reservations within capacity and implement compatible handoffs.</p>
+<div class="demo" data-tour-demo="timeline" aria-labelledby="demo-timeline">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-timeline">Edit household reservations across the day</h3></div>
+ <p class="demo-intro">Each of the three travelers requests one home-to-home interval. Every car is identical and back at home at the interval end. Positive utility advantages represent requests, and selected reservations maximize total gain for the current fleet.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> Vehicle allocation is temporal and spatial. Separate uses can share a car when the release location and time support the next departure.</p>
+<p class="misconception"><strong>Common misconception</strong> One vehicle can support at most one driving tour per day.</p>
+</section>
+
+<section class="lesson" id="allocation-model">
+<header class="lesson-head"><span class="section-no">5.14</span><h2>Mathematical Optimization of Vehicle Allocation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Formulate a generic binary allocation problem and state its assumptions.</p>
+<p>Suppose tour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> has a fixed reservation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">[</mo><msub><mi>s</mi><mi>k</mi></msub><mo>,</mo><msub><mi>e</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">[s_k,e_k)</annotation></semantics></math> at home, an eligible driver if selected, and a feasible non-car baseline. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mi>k</mi></msub><annotation encoding="application/x-tex">x_k</annotation></semantics></math> equal one if the fleet serves it, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>N</mi><mi>H</mi></msub><annotation encoding="application/x-tex">N_H</annotation></semantics></math> be the number of otherwise identical cars, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">\Delta U_k</annotation></semantics></math> be its marginal utility gain. A generic fixed-interval model is</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">max</mi><mi>𝐱</mi></munder><mspace width="0.222em"></mspace><munder><mo>∑</mo><mi>k</mi></munder><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>k</mi></msub><msub><mi>x</mi><mi>k</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\max_{\mathbf x}\ \sum_k \Delta U_k x_k.</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mo>∑</mo><mrow><mi>k</mi><mo>:</mo><mspace width="0.167em"></mspace><msub><mi>s</mi><mi>k</mi></msub><mo>≤</mo><mi>t</mi><mo>&lt;</mo><msub><mi>e</mi><mi>k</mi></msub></mrow></munder><msub><mi>x</mi><mi>k</mi></msub><mo>≤</mo><msub><mi>N</mi><mi>H</mi></msub><mspace width="2.0em"></mspace><mo>∀</mo><mi>t</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">\sum_{k:\,s_k\le t&lt;e_k}x_k\le N_H\qquad\forall t.</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>∈</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="false" form="postfix">}</mo><mspace width="2.0em"></mspace><mo>∀</mo><mi>k</mi><mi>.</mi></mrow><annotation encoding="application/x-tex">x_k\in\{0,1\}\qquad\forall k.</annotation></semantics></math>
+</div>
+<p>When utilities are additive and baseline choices do not depend on other allocations, total household utility is the constant sum of non-car baselines plus the objective above. A half-open reservation includes its start and excludes its end. The constraint only changes at endpoints, with arrivals and releases available before acquisitions at the same instant. For a zero-buffer handoff, the car must already be accessible at that endpoint. With preparation time, include it in the interval or as a separate constraint.</p>
+<p class="example"><strong>Illustrative example</strong> With a single car and intervals [08:00, 12:00) and [12:00, 16:00), both fit in this model. If the first driver parks at a different site or the next driver needs ten minutes to collect the car, the boundary no longer permits instant reuse.</p>
+<p>Individual eligibility can force <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">x_k=0</annotation></semantics></math>. Heterogeneous cars can instead use tour–vehicle variables with type-specific eligibility and vehicle schedules. Flexible reservations require choosing among candidate intervals or modeling times directly. Location tracking adds transitions and travel times between uses. Joint tours can couple multiple people’s choices and utility terms, so a sum of independent marginal gains can cease to be valid. The displayed formulation is an educational optimization model. The 2005 article reports dynamic household allocation and a household utility criterion without specifying this binary program as its algorithm. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.3, 4</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> The simple capacity model is exact for fixed, compatible home-return intervals with additive gains and identical cars under the stated constraints.</p>
+<p class="misconception"><strong>Common misconception</strong> Capacity alone always proves that a particular driver can reach a particular car.</p>
+</section>
+
+<section class="lesson" id="greedy-allocation">
+<header class="lesson-head"><span class="section-no">5.15</span><h2>Why Greedy Allocation Can Fail</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain why the largest individual gain can be a poor fleet allocation.</p>
+<div class="table-wrap"><table class="content-table compact"><caption>Hypothetical reservations for one household car</caption><thead><tr><th scope="col">Tour</th><th scope="col">Reservation</th><th scope="col">Utility gain</th></tr></thead><tbody>
+<tr><th scope="row">A</th><td>08:00–17:00</td><td>10</td></tr>
+<tr><th scope="row">B</th><td>08:00–12:00</td><td>6</td></tr>
+<tr><th scope="row">C</th><td>13:00–16:00</td><td>7</td></tr>
+</tbody></table></div>
+<p>Assume compatible home returns. A greedy rule going from largest to smallest gain takes A, excluding both B and C. The resulting gain is 10. Serving B and C gives <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo>+</mo><mn>7</mn><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">6+7=13</annotation></semantics></math> without overlap. The other feasible assignments are the empty set and each single tour. The global optimum is therefore B and C.</p>
+<div class="demo" data-tour-demo="greedy" aria-labelledby="demo-greedy">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-greedy">Compare largest-first with exact allocation</h3></div>
+ <p class="demo-intro">Edit the three tours for a one-car household. The exact method uses the dynamic program in the next section. Compare the options, gains and compatible predecessors.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p class="takeaway"><strong>Key takeaway</strong> A decision that looks best on its own can displace a higher-value combination across the day.</p>
+<p class="misconception"><strong>Common misconception</strong> Taking the largest feasible gain at each step guarantees maximum total gain.</p>
+</section>
+
+<section class="lesson" id="exact-allocation">
+<header class="lesson-head"><span class="section-no">5.16</span><h2>Exact and Heuristic Allocation Algorithms</h2></header>
+<p class="objective"><strong>Learning objective</strong> Solve a single-vehicle allocation by weighted interval scheduling and reconstruct the selected tours.</p>
+<p>Exhaustive enumeration checks every subset and is a useful benchmark for small cases. Its worst-case size is <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>K</mi></msup><annotation encoding="application/x-tex">2^K</annotation></semantics></math> for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> tours. A greedy rule is fast and may be a useful approximation. In the single-vehicle, fixed-interval, additive-gain case, <strong>weighted interval scheduling</strong> uses dynamic programming. Sort tours by end time and let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(j)</annotation></semantics></math> be the largest earlier index with end no later than the start of tour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, or zero if none fit. Set <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mn>0</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">F(0)=0</annotation></semantics></math>.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mspace width="0.222em"></mspace><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>j</mi></msub><mo>+</mo><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">F(j)=\max\{F(j-1),\ \Delta U_j+F(p(j))\}.</annotation></semantics></math></div>
+<p>The first term skips <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>. The second serves it, so only the tours up through its latest compatible predecessor remain candidates. To reconstruct a solution, start at the end of the table. When the take term wins, record that tour and jump to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(j)</annotation></semantics></math>. On a skip, move to <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math>. Either branch is optimal in a tie.</p>
+<div class="table-wrap"><table class="content-table compact"><caption>Complete dynamic program for the preceding three-tour example</caption><thead><tr><th scope="col">j</th><th scope="col">Tour</th><th scope="col">p(j)</th><th scope="col">Skip</th><th scope="col">Take</th><th scope="col">F(j)</th></tr></thead><tbody>
+<tr><th scope="row">0</th><td>None</td><td>—</td><td>—</td><td>—</td><td>0</td></tr>
+<tr><th scope="row">1</th><td>B</td><td>0</td><td>0</td><td>6</td><td>6</td></tr>
+<tr><th scope="row">2</th><td>C</td><td>1</td><td>6</td><td>13</td><td>13</td></tr>
+<tr><th scope="row">3</th><td>A</td><td>0</td><td>13</td><td>10</td><td>13</td></tr>
+</tbody></table></div>
+<p>Skip A, take C, jump to B, take B, then stop. With multiple vehicles or stateful eligibility, use an appropriate mixed-integer or state-based model. For identical cars, fixed intervals and separable gains, an equivalent flow model can use event times as nodes, idle arcs between successive times, and a capacity-one shortcut arc for each selected tour with cost equal to minus its gain. Send one unit of flow per car along the time-ordered network. Location- and person-specific dependencies can require additional states or constraints.</p>
+<details class="method-advanced"><summary>Why the recurrence is exact</summary><p>Every feasible subset of the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> intervals either includes <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> or omits it. In the first case the remaining subset is contained within the prefix ending at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>j</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">p(j)</annotation></semantics></math>. In the second it is contained within the first <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j-1</annotation></semantics></math> intervals. Each branch therefore reduces to an optimal smaller subproblem plus any gain from <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>, establishing the recurrence by induction. Sorting costs <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false" form="prefix">(</mo><mi>K</mi><mrow><mi mathvariant="normal">log</mi><mo>&#8289;</mo></mrow><mi>K</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">O(K\log K)</annotation></semantics></math>. Binary searching the sorted ends for every predecessor keeps the full procedure within that order. The small demo scans predecessors directly for readability.</p></details>
+<p class="takeaway"><strong>Key takeaway</strong> Exactness follows from the structure of the one-car, fixed-interval problem. Changing the resource constraints can require a different solution method.</p>
+<p class="misconception"><strong>Common misconception</strong> Solving each car’s intervals independently always optimizes a multi-car fleet.</p>
+</section>
+
+<section class="lesson" id="ride-sharing">
+<header class="lesson-head"><span class="section-no">5.17</span><h2>Household Ride-Sharing and Passenger-Serving Travel</h2></header>
+<p class="objective"><strong>Learning objective</strong> Evaluate a feasible ride offer using changes in both the passenger’s and the driver’s utility.</p>
+<p>On a joint activity trip the travelers share an activity, such as going to a movie together. In a passenger-serving trip a driver helps another person reach an activity, such as a school drop-off made en route to work. Intra-household ride-sharing can include either arrangement. An inter-household carpool matches people from separate households, creating coordination and data needs beyond a single household’s decision.</p>
+<p>Passenger travel requires a compatible driver, vehicle seats, pickup and drop-off locations, and access at the right times. Detours, loading, waiting and lateness can change the utilities of both travelers. For a feasible pair with the passenger’s gain 5 and the driver’s loss 2, the net gain under equal weights is</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>H</mi></msub><mo>=</mo><mn>5</mn><mo>−</mo><mn>2</mn><mo>=</mo><mn>3</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">\Delta U_H=5-2=3.</annotation></semantics></math></div>
+<div class="demo" data-tour-demo="rideshare" aria-labelledby="demo-rideshare">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-rideshare">Test a passenger-serving offer against two deadlines</h3></div>
+ <p class="demo-intro">Assume a willing eligible driver, one free seat, and a passenger traveling separately in the baseline. Change the driver’s added minutes, the passenger’s savings, the time weights and the route and deadline checks.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p><strong>2005 proposal.</strong> When a new episode was considered for insertion, the procedure would provisionally make the primary mode choices and initial car allocations, then test passenger options in a second pass. Candidate ride offers would be accepted where driver schedules permit and the household gains utility from the arrangement. The first prototype did not implement intra-household passenger-serving, inter-household carpooling or joint activity chains. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.4–4</a></p>
+<p><strong>Later GTAModel documentation.</strong> The GTAModel V4 mode choice guide describes a post-choice passenger procedure that first checks drivers already traveling and then checks people at home with a vehicle. The guide separately describes a rideshare mode for non-leading members of a joint chain when its leader drives. These are documented V4 features. The 2005 second-pass proposal and this later two-pass procedure have different scopes. <a class="citation" href="#ref-gtamode">TMG, Mode Choice</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> A passenger alternative is a compatible arrangement among people. A positive household utility gain is meaningful only for a feasible arrangement.</p>
+<p class="misconception"><strong>Common misconception</strong> A passenger can choose a ride without a driver, seat or compatible schedule.</p>
+</section>
+
+<section class="lesson" id="joint-travel">
+<header class="lesson-head"><span class="section-no">5.18</span><h2>Joint Activities and Linked Travel Chains</h2></header>
+<p class="objective"><strong>Learning objective</strong> Specify which legs and activities must be synchronized across people’s travel plans.</p>
+<div class="table-wrap"><table class="content-table"><caption>Hypothetical patterns of linked travel</caption><thead><tr><th scope="col">Case</th><th scope="col">Example</th><th scope="col">Constraint</th></tr></thead><tbody>
+<tr><th scope="row">Pure joint tour</th><td>Two adults go from home to dinner and back together.</td><td>Both legs and the dinner episode are synchronized.</td></tr>
+<tr><th scope="row">Mixed individual–joint tour</th><td>One adult travels from work and the other from home. They meet for dinner and return together.</td><td>Independent arrivals must meet the common schedule. The shared return must be physically compatible.</td></tr>
+<tr><th scope="row">Shared segment of separate tours</th><td>Two colleagues share a ride to a station, then go to separate destinations.</td><td>They must meet for the shared segment, even without a joint destination activity.</td></tr>
+<tr><th scope="row">Escort or passenger-serving activity</th><td>A parent drops a child at school on the way to work.</td><td>The school arrival and the child’s handoff must work with the parent’s itinerary.</td></tr>
+</tbody></table></div>
+<p>Separate optima might send the two diners home at different times or reserve the same car for two incompatible purposes. Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℱ</mi><mrow><mi mathvariant="normal">l</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">d</mi></mrow></msub><annotation encoding="application/x-tex">\mathcal F_{\mathrm{linked}}</annotation></semantics></math> be the feasible set of vectors of all linked chains. A generic equal-weight model picks the feasible set of chains maximizing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>p</mi></msub><msub><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><msub><mi>T</mi><mi>p</mi></msub></mrow></msub><msub><mi>U</mi><mrow><msub><mi>m</mi><mi>t</mi></msub><mi>t</mi><mi>p</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\sum_p \sum_{t\in T_p} U_{m_ttp}</annotation></semantics></math>, with shared-leg and joint-activity constraints enforced together. Utility can count each person’s elapsed time while charging an actual shared fare or operating cost using an explicit cost-incidence rule. Household members’ schedules and vehicle states can make the search grow rapidly.</p>
+<p>The conceptual joint-travel model in the 2005 paper proposed evaluating the linked utilities and representing shared automobile travel without separately determining driver and passenger identities. The estimated prototype left out joint activity chains. Later version guides should be consulted for specific operational rules. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.5–4</a> <a class="citation" href="#ref-gtamode">TMG, Mode Choice</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Link the legs and commitments the people actually share, and check both their time and mode compatibility.</p>
+<p class="misconception"><strong>Common misconception</strong> Sharing a single trip segment makes every trip or activity in the participants’ tours joint.</p>
+</section>
+
+<section class="lesson" id="choice-probabilities">
+<header class="lesson-head"><span class="section-no">5.19</span><h2>Simulated Choice Probabilities</h2></header>
+<p class="objective"><strong>Learning objective</strong> Estimate a trip’s marginal mode probability by replicating the complete constrained decision.</p>
+<p>The combination of normal person and trip terms, shared components among chains, and resource-dependent choices makes the solution regions for each trip mode complex. The model in the 2005 paper uses simulation instead of a simple MNL probability formula. The target marginal probability and its raw Monte Carlo estimator are</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">Pr</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><msubsup><mi>m</mi><mrow><mi>t</mi><mi>p</mi></mrow><mo>*</mo></msubsup><mo>=</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">P_{mtp}=\Pr(m_{tp}^{*}=m).</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>P</mi><mo accent="true">̂</mo></mover><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>=</mo><mfrac><mn>1</mn><mi>R</mi></mfrac><munderover><mo>∑</mo><mrow><mi>r</mi><mo>=</mo><mn>1</mn></mrow><mi>R</mi></munderover><mn>𝟙</mn><mo stretchy="false" form="prefix">{</mo><msubsup><mi>m</mi><mrow><mi>t</mi><mi>p</mi></mrow><mrow><mi>*</mi><mo stretchy="false" form="prefix">(</mo><mi>r</mi><mo stretchy="false" form="postfix">)</mo></mrow></msubsup><mo>=</mo><mi>m</mi><mo stretchy="false" form="postfix">}</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\widehat P_{mtp}=\frac{1}{R}\sum_{r=1}^{R}\mathbb{1}\{m_{tp}^{*(r)}=m\}.</annotation></semantics></math>
+</div>
+<ol class="explain-list">
+<li>Draw one persistent error per person and mode.</li>
+<li>Draw each trip-mode error and construct the utility matrix.</li>
+<li>Evaluate feasible chains with the shared matrix.</li>
+<li>Resolve household resource conflicts.</li>
+<li>Record the realized trip choices, then repeat with independent draws.</li>
+</ol>
+<p class="example"><strong>Illustrative example</strong> If 1,000 independent household draws yield 620 car, 290 transit and 90 walk choices on a focal trip, the estimates are 0.620, 0.290 and 0.090. With independent draws and a fixed model, the Monte Carlo standard error for the car estimate is about 0.015, using <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mover><mi>P</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>−</mo><mover><mi>P</mi><mo accent="true">̂</mo></mover><mo stretchy="false" form="postfix">)</mo><mi>/</mi><mi>R</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{\widehat P(1-\widehat P)/R}</annotation></semantics></math>. Increasing <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> by a factor of four approximately halves this component of uncertainty. Zero or all-mode counts make this plug-in estimate zero, even when rare contrary outcomes remain possible.</p>
+<div class="demo" data-tour-demo="monte" aria-labelledby="demo-monte">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-monte">Simulate the first leg of a competing household tour</h3></div>
+ <p class="demo-intro">Two travelers have overlapping fixed home-to-home tours. Both can use transit or walk on every leg. A car chain uses the car throughout. Each draw optimizes feasible household assignments and counts the first traveler’s first trip. The chart shows cumulative estimates.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>A reproducible seed fixes the simulated sample. Use stable random streams so that comparisons across parameter values or scenarios reuse underlying draws when intended. This reduces simulation noise in the difference without changing the target probability under either setting. Independent replications remain important for estimating sampling variability. <a class="citation" href="#ref-modes">Miller et al., 2005, §§3.2, 6</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Count realized outcomes after applying the same chain and household constraints used in the model.</p>
+<p class="misconception"><strong>Common misconception</strong> Trip probability equals the fraction of draws in which that mode has the highest utility before household allocation.</p>
+</section>
+
+<section class="lesson" id="parameter-estimation">
+<header class="lesson-head"><span class="section-no">5.20</span><h2>Parameter Estimation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Interpret the published simulated objective, its zero-count adjustment, and its identification assumptions.</p>
+<p>Let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>𝛉</mi><annotation encoding="application/x-tex">\boldsymbol{\theta}</annotation></semantics></math> contain the systematic coefficients and parameters of the error distributions. For household <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>h</mi><annotation encoding="application/x-tex">h</annotation></semantics></math>, let <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>H</mi><mi>h</mi></msub><annotation encoding="application/x-tex">H_h</annotation></semantics></math> contain its people, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>C</mi><mi>p</mi></msub><annotation encoding="application/x-tex">C_p</annotation></semantics></math> the home-based chains for person <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>, and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">T_{cp}</annotation></semantics></math> the component trips. Write <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>m</mi><mrow><mi>c</mi><mi>t</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msubsup><annotation encoding="application/x-tex">m^{\mathrm{obs}}_{ctp}</annotation></semantics></math> for the observed mode. At each parameter trial the model simulates choices, predicts marginal probabilities, and evaluates</p>
+<div class="formula choice-equations">
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>ℓ</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>t</mi><mo>∈</mo><msub><mi>T</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub></mrow></munder><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mover><mi>P</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><msubsup><mi>m</mi><mrow><mi>c</mi><mi>t</mi><mi>p</mi></mrow><mrow><mi mathvariant="normal">o</mi><mi mathvariant="normal">b</mi><mi mathvariant="normal">s</mi></mrow></msubsup><mo>∣</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell_{cp}(\boldsymbol{\theta})=\sum_{t\in T_{cp}}\ln \widetilde P(m_{ctp}^{\mathrm{obs}}\mid\boldsymbol{\theta}).</annotation></semantics></math>
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ℓ</mi><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>h</mi></munder><munder><mo>∑</mo><mrow><mi>p</mi><mo>∈</mo><msub><mi>H</mi><mi>h</mi></msub></mrow></munder><munder><mo>∑</mo><mrow><mi>c</mi><mo>∈</mo><msub><mi>C</mi><mi>p</mi></msub></mrow></munder><msub><mi>ℓ</mi><mrow><mi>c</mi><mi>p</mi></mrow></msub><mo stretchy="false" form="prefix">(</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mi>.</mi></mrow><annotation encoding="application/x-tex">\ell(\boldsymbol{\theta})=\sum_h\sum_{p\in H_h}\sum_{c\in C_p}\ell_{cp}(\boldsymbol{\theta}).</annotation></semantics></math>
+</div>
+<p>The tilde denotes the historical adjustment. To avoid the logarithm of a zero simulation count, the paper added one to every feasible mode’s count and used the number of draws <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> plus the number <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mi>t</mi></msub><annotation encoding="application/x-tex">n_t</annotation></semantics></math> of feasible modes for that trip in the denominator.</p>
+<div class="formula choice-equations"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover><mi>P</mi><mo accent="true">̃</mo></mover><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>∣</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mfrac><mrow><mi>F</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>∣</mo><mi>𝛉</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mn>1</mn></mrow><mrow><mi>R</mi><mo>+</mo><msub><mi>n</mi><mi>t</mi></msub></mrow></mfrac><mi>.</mi></mrow><annotation encoding="application/x-tex">\widetilde P(m\mid\boldsymbol{\theta})=\frac{F(m\mid\boldsymbol{\theta})+1}{R+n_t}.</annotation></semantics></math></div>
+<p class="example"><strong>Illustrative example</strong> With 100 draws, three feasible modes and counts 75, 25 and 0, the adjusted probabilities are <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>76</mn><mi>/</mi><mn>103</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>26</mn><mi>/</mi><mn>103</mn><mo>,</mo><mspace width="0.222em"></mspace><mn>1</mn><mi>/</mi><mn>103</mn></mrow><annotation encoding="application/x-tex">76/103,\ 26/103,\ 1/103</annotation></semantics></math>. They sum to one. An unavailable mode must be handled in the choice set or flagged as a data or feasibility inconsistency. Smoothing a Monte Carlo zero for a feasible mode does not justify smoothing a structural zero. Regularly observing zeros can also indicate a poor specification or inaccurate availability.</p>
+<p><strong>Published estimator.</strong> The authors call the objective a log-likelihood and use 100 simulated draws per trip, with a numerical random search over parameter sets and successively narrower ranges around the best point. A finite-draw frequency objective is stepwise in parameters. The paper used likelihood-ratio comparisons in place of conventional asymptotic t-statistics. Statistically, summing marginal trip log-probabilities for a model that induces dependence is a <strong>marginal composite likelihood</strong> objective. The full household likelihood would use the simulated joint probability of the observed vector of choices. A product of marginals is not that joint probability. In modern inference for a composite objective, within-household dependence calls for corresponding uncertainty methods, such as a household-level sandwich or household bootstrap with enough independent households and controlled simulation noise. <a class="citation" href="#ref-modes">Miller et al., 2005, §§6–7</a></p>
+<details class="method-advanced"><summary>Identification and scale normalization</summary><p>Multiplying every utility by the same positive constant preserves the optimizing chain and household allocation. Accordingly, the empirical model fixes the variance of the persistent drive effect to one. The equal-variance version fixes all persistent mode variances and estimates one relative trip variance. In the independent heteroscedastic version, the transit and walk persistent variance ratios are also free. Drive supplies the reference systematic mode constant. These are the parameter counts argued in Appendix A under the stated error structures and normalization. Whether the data identify persistent and transitory variation also depends on observing multiple relevant choices per person, available modes and sufficient variation. A set of single-trip observations with no linked choice structure generally supplies little information about how variance divides into persistent and trip-specific parts. Similar likelihood values can mask weak identification. <a class="citation" href="#ref-modes">Miller et al., 2005, Table 2 and Appendix A</a></p></details>
+<p><strong>Published historical evidence.</strong> The estimation used a restricted subset of the 1996 Transportation Tomorrow Survey weekday diaries in the Greater Toronto Area. After removing households with joint or shared travel in the target sample, drawing an initial sample of 4,000 households and screening for the prototype’s modes and choice-set rules, the paper’s sample description reports 3,511 households, 5,684 travelers, 6,490 chains and 14,570 trips. This is a historical estimation sample for three modeled modes. <a class="citation" href="#ref-modes">Miller et al., 2005, §5 and Table 1</a></p>
+<div class="table-wrap"><table class="content-table compact"><caption>Selected in-sample findings reported by the authors</caption><thead><tr><th scope="col">Measure</th><th scope="col">Equal persistent variances</th><th scope="col">Unequal persistent variances</th></tr></thead><tbody>
+<tr><th scope="row">Adjusted fit index, rounded</th><td>0.567</td><td>0.570</td></tr>
+<tr><th scope="row">Predicted drive / transit / walk shares</th><td>71.2% / 20.8% / 8.0%</td><td>71.5% / 20.4% / 8.1%</td></tr>
+<tr><th scope="row">Observed shares in the restricted sample</th><td colspan="2">70.2% drive, 21.5% transit, 8.2% walk, rounded</td></tr>
+</tbody></table></div>
+<p>The authors report that both variants correctly reproduced over 89% of observed modes on average in the estimation sample, and regard the unequal-variance specification’s time and cost trade-offs as more plausible. These results describe a fitted historical prototype. They do not test present-day GTAModel or independently validate the proposed joint-travel model. <a class="citation" href="#ref-modes">Miller et al., 2005, Tables 3–4 and §7</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> An estimation objective needs a defined probability target, a scale normalization, and independent data for assessing prediction.</p>
+<p class="misconception"><strong>Common misconception</strong> Precisely computing marginal trip probabilities makes their product the full joint likelihood.</p>
+</section>
+
+<section class="lesson" id="estimation-and-application">
+<header class="lesson-head"><span class="section-no">5.21</span><h2>Estimation Versus Operational Microsimulation</h2></header>
+<p class="objective"><strong>Learning objective</strong> Distinguish probability estimation, generation of one realized day, and replication of population results.</p>
+<div class="table-wrap"><table class="content-table"><caption>What is repeated depends on the question</caption><thead><tr><th scope="col">Task</th><th scope="col">What is repeated?</th><th scope="col">Output</th></tr></thead><tbody>
+<tr><th scope="row">Estimate parameters</th><td>Many draws of the same observation set per trial parameter vector.</td><td>Simulated probabilities fed into an objective and, across parameter trials, fitted coefficients.</td></tr>
+<tr><th scope="row">Generate one population-day</th><td>One internally consistent draw and constrained decision per household.</td><td>Realized trips, tours and vehicle use.</td></tr>
+<tr><th scope="row">Study variability</th><td>Multiple population runs, often paired across scenarios.</td><td>Distributions of aggregate outcomes or differences.</td></tr>
+</tbody></table></div>
+<div class="demo" data-tour-demo="operations" aria-labelledby="demo-operations">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-operations">Switch among probabilities, one realization and repeated populations</h3></div>
+ <p class="demo-intro">The same toy model gives a frequency distribution for one household, a single pair of realized chains, or paired scenario outcomes from mini-populations.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>Repeated population runs quantify stochastic variability under fixed specification, parameters and inputs. Running more replications helps with rare outcomes and scenario comparisons. Parameter uncertainty requires varying the fitted parameters under an appropriate uncertainty model or refitting on resamples. Input uncertainty requires varying assumptions such as transit supply, costs or the population roster. Holding those fixed while changing only the seed measures neither of these additional sources. <a class="citation" href="chapter03.html">Chapter 03</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> A single coherent household draw is sufficient to generate one realized choice. Replication answers a different question about probabilities or variability.</p>
+<p class="misconception"><strong>Common misconception</strong> A simulated population-day should assign a household the most frequent mode on every trip from many replications.</p>
+</section>
+
+<section class="lesson" id="mode-model-comparison">
+<header class="lesson-head"><span class="section-no">5.22</span><h2>Comparison with MNL, Nested Logit, and Multinomial Probit</h2></header>
+<p class="objective"><strong>Learning objective</strong> Compare representative model specifications by the alternatives they define, their dependence, and their estimation demands.</p>
+<p><a class="citation" href="chapter02.html">Chapter 02</a> introduced the error structures of MNL, Nested Logit, and Multinomial Probit. Any of these can be applied to suitably defined plan alternatives. The examples below contrast common formulations with a simulated chain and household model, so the structural differences depend on how the alternatives and errors are specified.</p>
+<div class="table-wrap"><table class="content-table"><caption>Four representative specifications</caption><thead><tr><th scope="col">Specification</th><th scope="col">Utility and dependence</th><th scope="col">Constraints and probability calculation</th></tr></thead><tbody>
+<tr><th scope="row">Independent trip MNL</th><td>Trip mode utilities and independent type-I extreme value errors.</td><td>Unavailable alternatives can be removed on each trip. Closed-form probabilities. No cross-trip continuity is encoded in this specification.</td></tr>
+<tr><th scope="row">Tour-level Nested Logit</th><td>Main mode or plan alternatives with a valid generalized extreme value nest structure capturing substitution within groups.</td><td>Screen whole-tour alternatives or condition subchoices on the tour mode. Closed-form nested probabilities and estimation with nest parameters.</td></tr>
+<tr><th scope="row">Multinomial Probit</th><td>Utilities have jointly normal errors. Covariances can link alternatives and, in structured versions, decisions.</td><td>Apply a feasible set. Normal probability integrals typically require numerical computation or simulation as dimension increases.</td></tr>
+<tr><th scope="row">Trip utility plus constrained household allocation</th><td>Sum realized trip-mode utilities. Persistent tastes, shared leg components and shared fleet constraints affect choices.</td><td>Build feasible chains and enforce resource and linking constraints before counting choices. Simulation and optimization recur during estimation.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Illustrative example</strong> With an all-car rule and both non-car modes available in both directions, a two-trip tour logit can have five alternatives. These include one driving sequence and four transit/walk sequences, such as transit out and walk back. An MNL specification over those sequences has a different error and substitution structure from independent trip MNL, even on the same itinerary.</p>
+<p>A panel mixed logit can let a person share taste coefficients across repeated choices. Structured probit can share covariance terms across outcomes. A constrained plan-choice model can build household resource rules directly into joint alternatives. The practical questions are how to enumerate or search those alternatives, identify utility and error parameters, and compute probabilities or draws at acceptable cost.</p>
+<p class="takeaway"><strong>Key takeaway</strong> Compare choice units, feasible sets, utility and error structures, and inference requirements for the particular specifications being used.</p>
+<p class="misconception"><strong>Common misconception</strong> Choosing a model family determines whether a tour or household can be the decision unit.</p>
+</section>
+
+<section class="lesson" id="parameter-transfer">
+<header class="lesson-head"><span class="section-no">5.23</span><h2>Parameter Transferability and Behavioral Consistency</h2></header>
+<p class="objective"><strong>Learning objective</strong> Explain why moving an estimated parameter across choice specifications can change predictions.</p>
+<p>A coefficient is identified in a particular choice unit, utility function, error scale and data-generating process, conditional on the variables and availability rules used in estimation. Trip-level inputs, tour-level inputs and household joint alternatives can assign different meanings to the same named variable. Differences in survey selection, available modes, conditioning information and geographic context also matter.</p>
+<p class="example"><strong>Illustrative example</strong> A tour-level automobile constant of 2 adds 2 once to a driving tour. Applied to each of three driving trips, it adds 6, changing the car advantage by 4. It now makes the constant’s contribution depend on the number of trips, changing substitution between chains.</p>
+<div class="demo" data-tour-demo="transfer" aria-labelledby="demo-transfer">
+ <div class="demo-heading"><p class="demo-type">Hypothetical example</p><h3 id="demo-transfer">Watch a tour constant change when applied to every trip</h3></div>
+ <p class="demo-intro">Compare one constant per tour against the same coefficient added to every driving leg. All other contributions are held fixed for this comparison.</p>
+ <div class="choice-controls"></div>
+ <p class="live-result choice-result" aria-live="polite"></p>
+ <div class="choice-display"></div>
+ <noscript><p class="caption">Enable JavaScript to change the example inputs.</p></noscript>
+</div>
+<p>For additive minutes, one time coefficient times the sum of consistently measured trip minutes can equal the sum of trip-time terms. An estimated coefficient is transferable only with compatible utility scales, definitions, error models, availability and behavioral assumptions. Algebraic additivity alone is insufficient. Also distinguish information available before the choice, such as scheduled headways or candidate skims, from a realized parking search, assigned route or duration that results from that choice. Conditioning on the realized consequences can introduce endogeneity, selection or leakage. Build counterfactual attributes for available alternatives using a coherent observation and timing model. <a class="citation" href="chapter03.html">Chapter 03</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Transfer a parameter only after establishing compatibility of its estimand, utility units, data definitions and behavioral context.</p>
+<p class="misconception"><strong>Common misconception</strong> A coefficient named “auto constant” has the same meaning in a trip, tour and household specification.</p>
+</section>
+
+<section class="lesson" id="research-directions">
+<header class="lesson-head"><span class="section-no">5.24</span><h2>Limitations and Research Directions</h2></header>
+<p class="objective"><strong>Learning objective</strong> Separate historical omissions from present scientific and implementation questions.</p>
+<p>The 2005 prototype included dynamic household fleet allocation and an estimated two-component normal error structure for three modes. Its authors identified more modes, joint travel, passenger-serving, better estimation procedures, new data and dynamic integration with activity scheduling as further work. Later documented GTAModel features should be evaluated with their own version and evidence. <a class="citation" href="#ref-modes">Miller et al., 2005, §8</a> <a class="citation" href="#ref-gtamode">TMG, Mode Choice</a></p>
+<div class="table-wrap"><table class="content-table"><caption>Questions for empirical testing and method development</caption><thead><tr><th scope="col">Challenge</th><th scope="col">What to investigate</th></tr></thead><tbody>
+<tr><th scope="row">Computation and feasibility</th><td>Compare constrained search methods as mode combinations, uncertain travel times and vehicle states grow. Test continuity and availability against actual service and vehicle access.</td></tr>
+<tr><th scope="row">Identification and data</th><td>Combine repeated observations and household diaries to separate latent preferences from missing service or schedule information. Establish whether observed variation identifies the intended parameters.</td></tr>
+<tr><th scope="row">Household decisions</th><td>Measure bargaining, escort obligations, and participation in joint or shared trips. Evaluate who benefits or bears inconvenience, including distributional consequences of any aggregation rule.</td></tr>
+<tr><th scope="row">Multi-day plans and adaptive decisions</th><td>Observe replanning after missed connections, dynamic information and changes in transit reliability. Test whether holding preferences and resources constant across days is supported.</td></tr>
+<tr><th scope="row">Emerging mobility</th><td>Represent wait times, repositioning, access, pricing and uncertain availability for shared and autonomous services before assessing their demand.</td></tr>
+</tbody></table></div>
+<p class="example"><strong>Illustrative example</strong> A traveler may take transit to work anticipating a lift home, then revise the return when the driver cancels. Testing a model for this behavior needs event ordering, the traveler’s information and fallback options, plus records of multiple days. Observed end-of-day modes alone cannot reveal the abandoned plan.</p>
+<p>Miller’s 2023 review emphasizes household interactions, sequencing, passive observation with limited household detail, multi-day behavior, and new services as research priorities for activity scheduling. These questions require more than improving a simulator’s ability to enumerate feasible sequences. <a class="citation" href="#ref-review">Miller, 2023</a></p>
+<p class="takeaway"><strong>Key takeaway</strong> Validate physical consistency, predicted behavior and responses to change with evidence appropriate to each question.</p>
+<p class="misconception"><strong>Common misconception</strong> Adding a sophisticated optimizer or a larger simulated choice set makes every household mechanism empirically valid.</p>
+</section>
+
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">5.25</span><h2>Chapter summary</h2></header>
+<ul class="summary-list">
+<li>Activity schedules generate trips. The trip-mode pair can be the unit of utility while the tour or household is the unit of joint choice, and the trip remains the reporting unit.</li>
+<li>Check all available legs and the chain’s spatial, temporal, and resource constraints. A car must be available at departure and comply with the tour’s boundary conditions.</li>
+<li>The 2005 prototype combined systematic utility, a persistent person-mode term and a trip-mode disturbance. Reuse both components at their appropriate level when comparing chains.</li>
+<li>Sum trip utilities over feasible chains, then compare the best car and non-car plans. The gain from a car is relative to the best feasible alternative.</li>
+<li>Vehicle use spans the whole reservation. Fixed home-to-home intervals with identical vehicles and separable gains support explicit capacity constraints. With one vehicle, weighted interval scheduling finds an exact maximum under these assumptions.</li>
+<li>Passenger-serving and joint activities couple the schedules and utilities of different travelers. The 2005 article proposed these mechanisms, and later GTAModel guides document specific procedures.</li>
+<li>Many constrained draws estimate marginal probabilities and help fit parameters. One coherent draw per household yields a single realized day. Repeated population runs characterize Monte Carlo variability.</li>
+<li>Coefficients are conditional on their utility and error specifications. Historical in-sample fit and a logically consistent simulator do not establish predictive validity in a new population.</li>
+</ul>
+</section>
+
+<section class="chapter-end" id="glossary">
+<header class="lesson-head"><span class="section-no">5.26</span><h2>Glossary</h2></header>
+<dl class="glossary">
+<div><dt>Chain</dt><dd>An ordered set of linked trips. A home-based chain starts and ends at home.</dd></div>
+<div><dt>Mode sequence</dt><dd>A vector giving the mode of each trip in a particular itinerary.</dd></div>
+<div><dt>Choice set</dt><dd>Available alternatives over which the model compares utility.</dd></div>
+<div><dt>Vehicle continuity</dt><dd>Physical consistency of vehicle location, reservation and use through the itinerary.</dd></div>
+<div><dt>At-work subtour</dt><dd>A sequence of trips returning to the workplace within a wider daily chain.</dd></div>
+<div><dt>Systematic utility</dt><dd>The utility contribution determined by measured attributes and coefficients.</dd></div>
+<div><dt>Persistent effect</dt><dd>A person-mode random component held constant across that person’s trips.</dd></div>
+<div><dt>Trip-mode error</dt><dd>A random utility term specific to one mode on one trip.</dd></div>
+<div><dt>Heteroscedasticity</dt><dd>Unequal variances, here of persistent random components across modes.</dd></div>
+<div><dt>Reservation interval</dt><dd>The full period in which a vehicle is committed to a tour, including time parked away.</dd></div>
+<div><dt>Automobile utility advantage</dt><dd>The best feasible household-car utility minus the best feasible utility without that car.</dd></div>
+<div><dt>Half-open interval</dt><dd>A reservation that includes its start and excludes its end.</dd></div>
+<div><dt>Weighted interval scheduling</dt><dd>A method for selecting a nonoverlapping subset of fixed intervals with maximum total weight.</dd></div>
+<div><dt>Passenger-serving</dt><dd>A driver’s travel or detour to pick up, transport or drop off another person.</dd></div>
+<div><dt>Joint activity chain</dt><dd>A chain that includes one or more activities undertaken together by multiple travelers.</dd></div>
+<div><dt>Marginal probability</dt><dd>The probability of a focal outcome summing over other outcomes of the linked decision.</dd></div>
+<div><dt>Composite likelihood</dt><dd>An objective built from selected marginal or conditional likelihood contributions rather than the full joint likelihood.</dd></div>
+<div><dt>Scale normalization</dt><dd>Fixing a utility scale, such as one reference error variance, when choices identify only relative scale.</dd></div>
+<div><dt>Common random numbers</dt><dd>Matching underlying simulation draws across model settings or scenarios to reduce noise in their comparison.</dd></div>
+</dl>
+</section>
+
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">5.27</span><h2>Review questions</h2></header>
+<details><summary>1. Distinguish the utility, decision and reporting units in a chain model.</summary><p>Each trip-mode pair has utility. A feasible vector of trip modes is jointly chosen for a tour, with potential further household coordination. The recorded mode is per trip.</p></details>
+<details><summary>2. Why does car–transit–car fail on Home–Work–Shop–Home?</summary><p>The car stays at work while the traveler rides to the shop. They cannot begin the final driving leg there.</p></details>
+<details><summary>3. What itinerary change can make a car–walk–walk–car sequence feasible?</summary><p>Add an explicit return to the workplace after the errand. The car stays parked there while the traveler walks out and back.</p></details>
+<details><summary>4. What is the unconstrained upper bound for four legs and three offered modes?</summary><p>There are 81 possible sequences before checking mode availability and continuity.</p></details>
+<details><summary>5. Which travel modes were included in the 2005 prototype?</summary><p>Auto-drive, walk-access transit and walk all the way. The model allowed mixtures of transit and walk on non-vehicle chains.</p></details>
+<details><summary>6. Why exclude a physically unavailable mode instead of giving it a large utility penalty?</summary><p>Some error draws could still place a finite penalized mode first. Exclusion ties the choice set to physical feasibility.</p></details>
+<details><summary>7. What distinguishes a person-mode error from a trip-mode error?</summary><p>The first is shared across the person’s trips for a given mode. The second belongs to one mode on one trip.</p></details>
+<details><summary>8. What does the 2005 heteroscedastic specification change?</summary><p>It allows transit and walk persistent variances to differ from drive’s variance, while keeping cross-mode covariances zero in that component.</p></details>
+<details><summary>9. With persistent variance 3 and trip variance 1, what is same-mode error correlation across trips?</summary><p>Three-fourths under the stated independent-component assumptions.</p></details>
+<details><summary>10. When could choices of two people correlate despite independent errors?</summary><p>When a shared resource or joint activity constrains available combinations, such as competing for the same car.</p></details>
+<details><summary>11. Why reuse a trip-mode draw that appears in multiple chains?</summary><p>The alternatives share the identical utility contribution. Drawing another value changes the covariance and may give duplicated plans more chances to win.</p></details>
+<details><summary>12. With the fixed matrix in §5.9, which chain wins and why?</summary><p>Car–car–car wins with −5. Car–transit–car scores −4 but is infeasible. The best feasible non-car plan scores −6.</p></details>
+<details><summary>13. When could summing trip utility omit an important effect?</summary><p>When tour-wide costs or benefits depend on the combination, such as a fare cap or a penalty for changing modes.</p></details>
+<details><summary>14. How is vehicle advantage handled when there is no feasible non-car fallback?</summary><p>There is no finite difference to a feasible baseline. A model can explicitly require the car if serving the tour is compulsory and report an infeasible schedule when it cannot be assigned. The 2005 convention used a very negative sentinel in the calculation.</p></details>
+<details><summary>15. Why does Person 2 get the car in the two-person example?</summary><p>Person 2’s gain is 7 instead of 2, yielding a household utility of −7 instead of −12.</p></details>
+<details><summary>16. Can a car be simultaneously parked and unavailable to others?</summary><p>Yes. It can be away from the relevant departure location or committed to its current tour until release.</p></details>
+<details><summary>17. What makes two adjacent half-open reservations compatible?</summary><p>The first reservation ends before the second starts in event order. The vehicle must be present, accessible and ready for the second driver at that instant.</p></details>
+<details><summary>18. Why does greedy allocation of tour A lose in the three-tour example?</summary><p>A blocks both B and C for gain 10, while compatible B and C add to 13.</p></details>
+<details><summary>19. Explain the two branches of the weighted interval recurrence.</summary><p>Skip the newest interval and retain the prefix optimum, or take it and add its weight to the optimum ending at the latest compatible predecessor.</p></details>
+<details><summary>20. In the ride-sharing example, what if the driver has six minutes of slack for an eight-minute detour?</summary><p>The offer is infeasible because the driver misses the next commitment even if household utility would increase.</p></details>
+<details><summary>21. How does a mixed joint tour differ from a pure joint tour?</summary><p>In a pure joint tour all legs are shared. Mixed tours include both shared legs or activities and independent segments.</p></details>
+<details><summary>22. Can later GTAModel passenger rules be attributed to the 2005 estimated prototype?</summary><p>The prototype excluded passenger-serving and joint chains. The contemporary documentation of a later version is separate evidence for its own procedures.</p></details>
+<details><summary>23. What happens to Monte Carlo standard error when the number of draws quadruples?</summary><p>With independent draws and fixed underlying probability it is halved. The realized error in a particular run can still change irregularly.</p></details>
+<details><summary>24. How is a count of zero adjusted with 100 draws and three feasible modes in the 2005 probability estimator?</summary><p>The adjusted estimate is 1/103. Counts for each of the other feasible modes also get one added to the numerator.</p></details>
+<details><summary>25. Why is a sum of trip log-probabilities a composite objective here?</summary><p>It uses marginal probabilities even when the joint distribution of household choices has dependence across trips or tours.</p></details>
+<details><summary>26. Why fix the persistent drive variance?</summary><p>Multiplying all utility values by the same positive constant leaves choices unchanged. A fixed reference variance sets the units for estimating the other scale-dependent parameters.</p></details>
+<details><summary>27. Why can one operational draw suffice for a simulated household?</summary><p>One consistent draw determines a single feasible realization. Many replications estimate the probability distribution or quantify variability.</p></details>
+<details><summary>28. What changes when a constant of 2 is used on every trip rather than once on a three-trip tour?</summary><p>The utility contribution becomes 6. This changes the modeled relative advantage by 4 even before any other specification or scale differences.</p></details>
+</section>
+
+<section class="chapter-end review" id="interview">
+<header class="lesson-head"><span class="section-no">5.28</span><h2>Technical interview practice</h2></header>
+<details><summary>How would you debug an infeasible auto assignment?</summary><p>Trace the car and traveler through each departure and arrival. Check driver eligibility, service times, parked locations, reservation boundaries, and simultaneous commitments. Test one small itinerary with a known valid retrieval and one that should fail.</p></details>
+<details><summary>What makes the marginal value of a car a better allocation signal than the utility of driving?</summary><p>It accounts for what each person would do without the car. A high utility from driving can imply a small gain if transit is almost as attractive.</p></details>
+<details><summary>How would you test a dynamic vehicle allocator before using it in a regional model?</summary><p>Compare small cases with exhaustive enumeration, check adjacent and overlapping reservations, test zero and multiple vehicles, and confirm that alternatives with invalid intervals are rejected before optimization.</p></details>
+<details><summary>How would you compare two scenarios using a stochastic household model?</summary><p>Use common underlying random draws for matched households across scenarios, repeat independent pairs of population runs, and report the variation in paired differences separately from input and parameter uncertainty.</p></details>
+<details><summary>Which published result supports transferring a historical parameter directly into a new model?</summary><p>An in-sample fit statistic alone cannot do this. Compatibility of variables, scales, choice sets, data and behavioral mechanisms requires a specific case, followed by validation in the target context.</p></details>
+</section>
+
+<section class="chapter-end references" id="references">
+<header class="lesson-head"><span class="section-no">5.29</span><h2>References</h2></header>
+<ol>
+<li id="ref-modes">Miller, E. J., Roorda, M. J., &amp; Carrasco, J. A. (2005). <cite>A tour-based model of travel mode choice</cite>. Transportation, 32, 399–422. <a href="https://doi.org/10.1007/s11116-004-7962-3">DOI</a></li>
+<li id="ref-tasha">Miller, E. J., &amp; Roorda, M. J. (2003). <cite>Prototype model of household activity-travel scheduling</cite>. Transportation Research Record, 1831(1), 114–121. <a href="https://doi.org/10.3141/1831-13">DOI</a></li>
+<li id="ref-review">Miller, E. J. (2023). <cite>The current state of activity-based travel demand modelling and some possible next steps</cite>. Transport Reviews, 43(4), 565–570. <a href="https://doi.org/10.1080/01441647.2023.2198458">DOI</a></li>
+<li id="ref-gtamode">Travel Modelling Group, University of Toronto. <cite>Mode Choice</cite>. GTAModel V4 design documentation, version 1.6. <a href="https://tmg.utoronto.ca/doc/1.6/gtamodel/model_design/mode_choice.html">Official mode choice documentation</a></li>
+<li id="ref-scheduler">Travel Modelling Group, University of Toronto. <cite>Scheduler</cite>. GTAModel V4.0 guide, documentation version 1.5. <a href="https://tmg.utoronto.ca/doc/1.5/gtamodel/guides/scheduler.html">Official scheduler documentation</a></li>
+</ol>
+</section>
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter06.html"><small>Chapter 06 · Coming Soon</small><strong>Regional Travel Demand Models: GTAModel and GGHM</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="350" viewBox="0 0 466 350" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" stroke="#355657" stroke-width=".7"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="464" height="348" rx="17"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <path fill="#14353a" d="M0 0h466v350H0z"/>
+    <path fill="url(#grid)" opacity=".62" d="M0 0h466v350H0z"/>
+    <g stroke="#70c6bb" stroke-width="3" stroke-linecap="round">
+      <path d="M148 175h32q22 0 22-22V89q0-22 22-22h96"/>
+      <path d="M148 175h172"/>
+      <path d="M148 175h32q22 0 22 22v64q0 22 22 22h96" stroke="#dfaa79" stroke-dasharray="6 7"/>
+    </g>
+    <g fill="#193e43" stroke="#79d3c6" stroke-width="2">
+      <rect x="29" y="149" width="122" height="52" rx="9"/>
+      <rect x="320" y="44" width="117" height="46" rx="8"/>
+      <rect x="320" y="152" width="117" height="46" rx="8"/>
+      <rect x="320" y="260" width="117" height="46" rx="8" stroke="#dfaa79"/>
+    </g>
+    <g fill="#effaf6" font-family="system-ui,sans-serif" font-size="18" font-weight="650" text-anchor="middle">
+      <text x="90" y="182">Traveler</text>
+      <text x="378" y="73">Car</text>
+      <text x="378" y="181">Bus</text>
+      <text x="378" y="289">Metro</text>
+    </g>
+  </g>
+  <rect x="1" y="1" width="464" height="348" rx="17" stroke="#4b6c6c"/>
+</svg>

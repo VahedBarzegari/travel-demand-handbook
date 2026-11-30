@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 466 350" role="img" aria-labelledby="title desc">
+<title id="title">A day across the city</title>
+<desc id="desc">An illustrated route connects home, work, shopping and recreation on a schematic city map.</desc>
+<defs>
+  <pattern id="blocks" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path d="M0 0h38v38" fill="none" stroke="#44686a" stroke-width="1" opacity=".55"/></pattern>
+  <clipPath id="frame"><rect x="16" y="12" width="434" height="326" rx="18"/></clipPath>
+  <marker id="tip" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0l10 5-10 5z" fill="#7edacf"/></marker>
+</defs>
+<g clip-path="url(#frame)">
+  <rect x="16" y="12" width="434" height="326" fill="#14383b"/>
+  <rect x="16" y="12" width="434" height="326" fill="url(#blocks)"/>
+  <path d="M207-12c-9 61 17 81 51 123s67 75 45 130-17 76 28 122" fill="none" stroke="#31595e" stroke-width="33" opacity=".85"/>
+  <path d="M207-12c-9 61 17 81 51 123s67 75 45 130-17 76 28 122" fill="none" stroke="#6b9398" stroke-width="1" opacity=".6"/>
+  <path d="M36 155l392-106M31 251l411-97M77 327l-62-244m127 221L63 45m145 277L123 21m265 299L309 44" fill="none" stroke="#567476" stroke-width="1.2" opacity=".58"/>
+  <path d="M76 240h45c17 0 25-9 25-26v-92c0-18 9-29 27-29h81c23 0 36 14 36 37v36c0 16 9 25 25 25h65" fill="none" stroke="#0c2528" stroke-width="12" stroke-linecap="round"/>
+  <path d="M76 240h45c17 0 25-9 25-26v-92c0-18 9-29 27-29h81c23 0 36 14 36 37v36c0 16 9 25 25 25h65" fill="none" stroke="#7edacf" stroke-width="4" stroke-linecap="round" marker-end="url(#tip)"/>
+  <path d="M380 191v50c0 23-15 38-38 38H114c-19 0-38-14-38-39" fill="none" stroke="#e5b27c" stroke-width="2" stroke-dasharray="5 7" opacity=".88"/>
+  <g fill="#14383b" stroke="#7edacf" stroke-width="3"><circle cx="76" cy="240" r="8"/><circle cx="173" cy="93" r="8"/><circle cx="290" cy="143" r="8"/><circle cx="380" cy="191" r="8"/></g>
+  <circle cx="76" cy="240" r="3" fill="#e5b27c"/>
+  <g font-family="system-ui,sans-serif" font-size="13" font-weight="650" fill="#e8f4f1">
+    <text x="56" y="222">Home</text><text x="158" y="73">Work</text><text x="307" y="147">Shopping</text><text x="349" y="173">Recreation</text>
+  </g>
+  <g font-family="system-ui,sans-serif" font-size="10" letter-spacing="1.2" fill="#9fbcbb">
+    <text x="34" y="38">PERSON-DAY</text><text x="334" y="316">SCHEMATIC CITY</text>
+  </g>
+</g>
+<rect x="16.5" y="12.5" width="433" height="325" rx="17.5" fill="none" stroke="#567879" opacity=".8"/>
+</svg>

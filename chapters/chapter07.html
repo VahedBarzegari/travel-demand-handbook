@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="A build-free educational handbook for graduate transportation engineering.">
+<title>Case Study: Building an Activity-Based Microsimulation Model · Travel Demand Modeling Handbook</title>
+<link rel="icon" href="../assets/figures/book-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/chapter07.css">
+<script src="../assets/js/main.js" defer></script>
+<script src="../assets/js/chapter07-data.js" defer></script>
+<script src="../assets/js/chapter07.js" defer></script>
+</head>
+<body data-chapter="7">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+ <div class="topbar-inner">
+  <a class="brand" href="../index.html"><img src="../assets/figures/book-mark.svg" width="38" height="38" alt=""><span>Travel Demand<span class="brand-secondary"> Modeling Handbook</span></span></a>
+  <div class="topbar-actions">
+   <a class="contents-link" href="../index.html#contents">Chapters</a>
+   <button class="rail-toggle control-button" aria-controls="chapter-sidebar" aria-expanded="false" hidden>Contents</button>
+   <button class="theme-toggle control-button" type="button" aria-label="Dark theme" aria-pressed="false">
+    <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15.2A8.1 8.1 0 0 1 8.8 4a8.6 8.6 0 1 0 11.2 11.2Z"/></svg>
+    <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    <span class="theme-label">Theme</span>
+   </button>
+  </div>
+ </div>
+ <div class="progress-track"><progress id="reading-progress" max="100" value="0" aria-label="Chapter reading progress">0%</progress></div>
+</header>
+<div class="book-layout">
+<aside class="sidebar" id="chapter-sidebar"><div class="sidebar-inner">
+<a class="back-link" href="../index.html#contents">Handbook contents</a>
+<nav aria-label="Chapters">
+ <h2 class="rail-label">Part I — Theoretical Foundations</h2>
+ <ol class="chapter-nav" start="1">
+  <li><a href="chapter01.html"><span class="nav-num">01</span><span>Travel Demand Modeling Fundamentals</span></a></li>
+  <li><a href="chapter02.html"><span class="nav-num">02</span><span>Random Utility and Discrete Choice Models</span></a></li>
+  <li><a href="chapter03.html"><span class="nav-num">03</span><span>Model Estimation, Calibration, and Validation</span></a></li>
+ </ol>
+ <h2 class="rail-label">Part II — Advanced Travel Demand Modeling</h2>
+ <ol class="chapter-nav" start="4">
+  <li><a href="chapter04.html"><span class="nav-num">04</span><span>Activity Generation, Location Choice, and TASHA Scheduling</span></a></li>
+  <li><a href="chapter05.html"><span class="nav-num">05</span><span>Tour Mode Choice and Household Vehicle Allocation</span></a></li>
+  <li><a href="chapter06.html"><span class="nav-num">06</span><span>Regional Travel Demand Models: GTAModel and GGHM</span></a></li>
+ </ol>
+ <h2 class="rail-label">Part III — Practical Implementation and Applications</h2>
+ <ol class="chapter-nav" start="7">
+  <li>
+   <details class="chapter-group" open>
+    <summary aria-current="page"><span class="nav-num">07</span><span>Case Study: Building an Activity-Based Microsimulation Model</span></summary>
+    <ol class="section-rail" aria-label="Chapter 07 sections">
+     <li><a href="#overview"><span class="nav-num">7.1</span>Project overview and objectives</a></li>
+     <li><a href="#architecture"><span class="nav-num">7.2</span>Integrated model architecture</a></li>
+     <li><a href="#data"><span class="nav-num">7.3</span>Data sources and preparation</a></li>
+     <li><a href="#protocol"><span class="nav-num">7.4</span>Experimental design and evaluation protocol</a></li>
+     <li><a href="#generation"><span class="nav-num">7.5</span>Activity generation</a></li>
+     <li><a href="#location"><span class="nav-num">7.6</span>Activity location choice</a></li>
+     <li><a href="#scheduling"><span class="nav-num">7.7</span>Activity scheduling</a></li>
+     <li><a href="#derivation"><span class="nav-num">7.8</span>Trip and tour derivation</a></li>
+     <li><a href="#choice-research"><span class="nav-num">7.9</span>Discrete choice model experiments</a></li>
+     <li><a href="#integrated-mode"><span class="nav-num">7.10</span>Integrated tour mode choice</a></li>
+     <li><a href="#allocation"><span class="nav-num">7.11</span>Household vehicle allocation</a></li>
+     <li><a href="#household-case"><span class="nav-num">7.12</span>End-to-end household case study</a></li>
+     <li><a href="#structure"><span class="nav-num">7.13</span>Structural validation</a></li>
+     <li><a href="#behavior"><span class="nav-num">7.14</span>Independent behavioral evaluation</a></li>
+     <li><a href="#sensitivity"><span class="nav-num">7.15</span>Controlled sensitivity analysis</a></li>
+     <li><a href="#contributions"><span class="nav-num">7.16</span>Scientific contributions and key findings</a></li>
+     <li><a href="#limitations"><span class="nav-num">7.17</span>Limitations and research opportunities</a></li>
+     <li><a href="#review"><span class="nav-num">7.18</span>Project review and interview practice</a></li>
+     <li><a href="#summary"><span class="nav-num">7.19</span>Scientific summary</a></li>
+     <li><a href="#sources"><span class="nav-num">7.20</span>References</a></li>
+    </ol>
+   </details>
+  </li>
+  <li><a href="chapter08.html"><span class="nav-num">08</span><span>Transit Planning and Policy Applications<small>Coming Soon</small></span></a></li>
+  <li><a href="chapter09.html"><span class="nav-num">09</span><span>Technical Interview Preparation<small>Coming Soon</small></span></a></li>
+ </ol>
+</nav>
+
+</div></aside>
+<main id="main" class="chapter-main">
+<nav class="crumb" aria-label="Breadcrumb"><a href="../index.html">Handbook</a><span aria-hidden="true">/</span><span>Chapter 07</span><span class="progress-count" id="progress-count">0% read</span></nav>
+<div class="chapter-hero case-hero">
+ <div class="chapter-hero-copy">
+  <p class="eyebrow">Chapter 07 · Practical implementation</p>
+  <h1>Case Study: Building an Activity-Based Microsimulation Model</h1>
+  <p>From a population roster to daily schedules, multimodal trips and shared vehicle assignments.</p>
+ </div>
+ <figure class="case-cover">
+  <svg role="img" aria-labelledby="cover-case-title" viewBox="0 0 410 218">
+   <title id="cover-case-title">Two residents’ work tours overlap. The household assigns its only car to one of them.</title>
+   <path class="cover-line" d="M16 62H394 M16 116H394 M16 170H394 M16 203H394"/>
+   <rect class="cover-work" x="136.75" y="48" width="168.53" height="28" rx="3"/>
+   <rect class="cover-work" x="154.6" y="102" width="136.76" height="28" rx="3"/>
+   <rect class="cover-car" x="134.23" y="157" width="173.57" height="26" rx="3"/>
+   <text x="16" y="55">Resident A</text><text x="16" y="109">Resident B</text><text x="16" y="163">Household car</text>
+   <text x="221" y="66" text-anchor="middle">Work</text><text x="223" y="120" text-anchor="middle">Work</text>
+   <text x="221" y="175" text-anchor="middle">Reserved for A</text>
+   <text class="cover-axis" x="16" y="217">00:00</text><text class="cover-axis" x="205" y="217" text-anchor="middle">12:00</text><text class="cover-axis" x="394" y="217" text-anchor="end">24:00</text>
+  </svg><figcaption>Two work commitments and the assigned car interval · <a href="#household-case">Reserved household 2307211</a></figcaption>
+ </figure>
+</div>
+<section class="chapter-preview" aria-labelledby="chapter-preview-heading">
+ <h2 id="chapter-preview-heading">In this chapter</h2>
+ <p>Follow a household from requested activities through schedule insertion, trip and tour construction, and vehicle allocation. Compare the fitted mode-choice experiments, then interpret agreement and discrepancies on an independently reserved population.</p>
+</section>
+<article class="chapter-article" aria-label="Case Study: Building an Activity-Based Microsimulation Model">
+<section class="lesson" id="overview">
+<header class="lesson-head"><span class="section-no">7.1</span><h2>Project overview and objectives</h2></header>
+<p>How can individual and household characteristics, land-use opportunities and network conditions become internally consistent daily activity–travel patterns? This educational implementation answers with a complete microsimulation inspired by the Toronto Area Scheduling Model for Household Agents (TASHA). A person first requests activities. Locations and clocks give each request a place in the day. Travel follows from those commitments, and competing drivers draw on the same household fleet. The unit of analysis is a full person-day within a household. <a href="https://doi.org/10.3141/1831-13">Miller and Roorda (2003)</a></p>
+<dl class="case-stats"><div><dt>Matched households</dt><dd>5,000</dd></div><div><dt>Matched people</dt><dd>8,212</dd></div><div><dt>Traffic analysis zones</dt><dd>25</dd></div><div><dt>Reserved household draws, main run</dt><dd>8,000</dd></div></dl>
+<p class="takeaway"><strong>Executive finding</strong> The simulator links persistent work and school locations, space–time scheduling and trip-level random utility in one activity-first workflow. It derives trips and tours from scheduled activities and assigns shared cars within household fleet limits. All 8,000 reserved household draws completed in the main run, with zero violations in the independent structural audit. <a href="#structure">Structural validation</a> · <a href="#behavior">Behavioural results</a></p>
+</section>
+<section class="lesson" id="architecture">
+<header class="lesson-head"><span class="section-no">7.2</span><h2>Integrated model architecture</h2></header>
+<figure class="case-figure case-architecture">
+ <p class="case-architecture-hint">Scroll horizontally to read the full flowchart.</p>
+ <div class="case-architecture-view" tabindex="0" role="region" aria-label="Integrated microsimulation flowchart">
+  <img src="../assets/figures/integrated-microsimulation.svg" width="808" height="1036"
+       alt="The simulator generates activity purpose, frequency, desired start time and duration, and assigns persistent anchors. Scheduling and location choice determine trips and tours. An illustrative trip utility scores feasible mode chains, and dynamic programming allocates cars. Outputs are frozen before evaluation on 1,000 reserved households with eight replications per scenario. Representative-tour model coefficients are used only in separate research experiments.">
+ </div>
+ <figcaption>The trained activity and location models feed the simulator. Fitted MNL, nested logit and multinomial probit coefficients are used only in the representative-tour experiments. Operational mode choice uses illustrative trip-level utility parameters. The independent evaluation uses 1,000 reserved households and eight simulation replications per scenario. <a href="../assets/figures/integrated-microsimulation.svg">Open full-size SVG</a></figcaption>
+</figure>
+<div class="demo case-demo" data-case-demo="architecture" aria-labelledby="demo-architecture">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-architecture">Architecture explorer</h3></div>
+ <p class="demo-intro">Select a component to trace its inputs, outputs and connections.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+</section>
+<section class="lesson" id="data">
+<header class="lesson-head"><span class="section-no">7.3</span><h2>Data sources and preparation</h2></header>
+<p>The matched environment uses the Metropolitan Transportation Commission (MTC) 25-zone ActivitySim fixture, tagged revision 5963d038c5c05798ef061ea9ad469a62326e363c (v1.5.1). The frozen Open Matrix file (OMX) contains 826 arrays, each indexed by origin and destination. The fixture maps matrix positions to consecutive zone IDs 1–25. Departure selects EA (00:00–05:00), AM (05:00–09:00), MD (09:00–14:00), PM (14:00–18:00) or EV (18:00–24:00). Read the reverse direction from the reverse matrix cell. Auto times are in minutes, transit times in hundredths of a minute before conversion, and walking and cycling use distance divided by the configured speed.</p>
+<div class="table-wrap"><table><caption>Dataset inventory and keys</caption><thead><tr><th scope="col">Inputs or outcomes</th><th scope="col">Join and use</th></tr></thead><tbody>
+<tr><th scope="row">Households and persons</th><td>Household ID links people to home zone, income, size and available vehicles. Person ID identifies age, employment and enrollment. Keep all roster members, including people with no travel.</td></tr>
+<tr><th scope="row">Land use</th><td>Zone ID links population, employment, enrollment and other attraction measures plus road terminal walk time.</td></tr>
+<tr><th scope="row">OMX network</th><td>Origin × destination × path × period supplies directional physical components and service support.</td></tr>
+<tr><th scope="row">Tagged tours and trips</th><td>Person → tour ID → trip ID. The development export contains 8,009 tours and 19,279 trips across categories. Purpose, observed synthetic mode and departure code are outcomes.</td></tr>
+<tr><th scope="row">Choice offers</th><td>Tour or trip key × alternative links raw availability, tagged probability, chosen flag and network checks. Tour offers include 155,841 rows before research screening.</td></tr>
+<tr><th scope="row">Episode context</th><td>Linked incoming/outgoing trips locate an activity and bracket its clock. The modeled individual scope yields 10,287 episodes, of which 8,851 have coherent nominal clocks.</td></tr>
+</tbody></table></div>
+<figure class="case-figure"><div class="case-relation"><b>Household</b><span>1 → many</span><b>Person</b><span>1 → many</span><b>Tour</b><span>1 → many</span><b>Trip</b></div><div class="case-relation"><b>Trip pair</b><span>reconstructs</span><b>Episode</b><span>zone joins</span><b>Land use and OMX</b></div><figcaption>Tagged choice offers branch from the chooser key. Joint participation uses a separate household-tour/person link.</figcaption></figure>
+<p>Pair the incoming trip with the next linked departure from the same destination. The preferred reconstruction bounds each departure to its coded hour, links consecutive departures using rounded-up directional travel minutes and at least one minute of dwell, then takes the integer midpoint of the earliest and latest feasible departure sequences. Arrival plus the next departure gives the activity duration. Same-hour stops can have only a one-minute witness. Reversed codes, unsupported travel and broken chains lose timing support. Purpose counts can survive missing clocks. These reconstructed times describe feasible approximations to tagged trip chains rather than observed appointment preferences.</p>
+<div data-case-chart="records"></div>
+<div data-case-chart="population"></div>
+<div class="demo case-demo" data-case-demo="network" aria-labelledby="demo-network">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-network">Network skim and OD explorer</h3></div>
+ <p class="demo-intro">Each row is an origin zone and each column is a destination zone. The matrix shows travel times for the selected path and departure period. Choose an origin and destination to outline their cell and inspect its time components.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+</section>
+<section class="lesson" id="protocol">
+<header class="lesson-head"><span class="section-no">7.4</span><h2>Experimental design and evaluation protocol</h2></header>
+<p>The development population contains 4,000 households and 6,659 people. A roster-level lock reserved 1,000 disjoint households and 1,553 people. Household grouping keeps all people, tours, donor records and replications of a shared setting together. Splitting trips would let related observations and household constraints inform both the fit and its test.</p>
+<figure class="case-figure"><div class="case-folds"><div><h3>Outer split × 5</h3><div class="case-fold-row"><b>Train</b><b>Train</b><b>Train</b><b>Train</b><b class="test-fold">Test</b></div><p>Rotate the held-out household block. Score each outer household once per comparison.</p></div><div><h3>Inner split × 4</h3><div class="case-fold-row"><b>Fit</b><b>Fit</b><b>Fit</b><b class="test-fold">Select</b></div><p>Rotate within outer training only. Refit the selected specification on all outer-training households.</p></div></div><figcaption>Deterministic exogenous features use registered rules. Fitted transformations, donor distributions and utility coefficients use training records only. Deployment fits use all 4,000 approved development households.</figcaption></figure>
+<figure class="case-figure"><ol class="case-inline-flow"><li>Lock cohorts, model and metrics</li><li>Simulate and verify replay</li><li>Register output hashes</li><li>Generate and hash reference</li><li>Run independent checks and compare</li></ol><figcaption>Reserved simulator seed 20261204 with draws 0–7. Tagged reference seed 9401 produces one reference day per person.</figcaption></figure>
+<p>The fitted mode experiments reused common out-of-fold (OOF) choice keys, labels, masks and weights. The generator study used eight inner draws and 24 evaluation draws per outer holdout. Destination comparisons also distinguish all flexible episodes from stops with known previous/next context. Model comparisons use paired household bootstrap intervals for predictive score differences. Clustered coefficient intervals describe parameter uncertainty. Draw-to-draw variability holds fitted parameters fixed. For the reserved evaluation, each bootstrap sample carries the same households and all eight simulation draws plus their single reference days. The reported 95% intervals use 2,000 household resamples (seed 20261205).</p>
+</section>
+<section class="lesson" id="generation">
+<header class="lesson-head"><span class="section-no">7.5</span><h2>Activity generation</h2></header>
+<p>The deployed generator draws an entire purpose-and-timing agenda from a development person-day. Match first on role (employment and enrollment), age band and household vehicle band, then on role and age, then on role alone. The first two cells require ten distinct development households. The final cell requires one. Draw uniformly over eligible donor person-days, including empty days. If no cell qualifies, fall back to conditional count and marginal timing sampling. A donor contributes the number, purpose, desired start and desired duration of visits. Identities, destinations, modes and tour structures come from separate mechanisms.</p>
+<p>For missing clocks in a donor’s mandatory block, try a complete block with the same work/school counts, dropping age then role as needed. If no complete block qualifies, keep the available clocks and draw missing timing components from conditional margins. Discretionary missing clocks use those margins directly. Whole-day draws preserve dependencies between visits such as repeated work and the placement of shopping around other activities.</p>
+<div class="table-wrap"><table><caption>Development OOF person-draw overlap and timing energy</caption><thead><tr><th scope="col">Generator</th><th scope="col">Mandatory overlap</th><th scope="col">Mandatory–discretionary</th><th scope="col">Discretionary overlap</th><th scope="col">Timing energy</th></tr></thead><tbody>
+<tr><th scope="row">Conditional counts and independent clocks</th><td>2.76%</td><td>14.14%</td><td>10.95%</td><td>0.74727</td></tr>
+<tr><th scope="row">Joint mandatory clocks</th><td>0.013%</td><td>13.64%</td><td>10.95%</td><td>0.74461</td></tr>
+<tr><th scope="row">Conditional whole-day donors</th><td>0.005%</td><td>3.27%</td><td>1.71%</td><td>0.74584</td></tr>
+</tbody></table></div>
+<div data-case-chart="generation"></div>
+<p>The whole-day and joint-mandatory comparison has a timing-energy interval spanning zero (whole-day minus joint [−0.00176, +0.00440]). Fewer conflicting requests and higher retention in the integrated evaluation support the whole-day method. Retention is an end-to-end measure after destination and scheduling constraints. <a href="#sensitivity">Integrated comparison</a></p>
+</section>
+<section class="lesson" id="location">
+<header class="lesson-head"><span class="section-no">7.6</span><h2>Activity location choice</h2></header>
+<h3>Persistent work and school locations</h3>
+<p>Eligible workers have full-time or part-time employment. Enrolled students enter the grade-school segment through age 14, the high-school segment above that threshold or the university segment through the university enrollment code. Work attraction is total employment (TOTEMP). School attraction uses AGE0519, HSENROLL or COLLFTE + COLLPTE, respectively, with zero-attraction school zones masked. The MD directional solo-auto skim from home measures one-way impedance in minutes. Sample each usual anchor once per person and reuse it on repeat mandatory visits and across draws. A missing required anchor leaves an unresolved request.</p>
+<div class="case-equation" role="region" aria-label="Equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>V</mi><mi>z</mi><mrow><mi mathvariant="normal">w</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">k</mi></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mn>0.192821</mn><mspace width="0.167em"></mspace><msub><mi>T</mi><mrow><mi>h</mi><mi>z</mi></mrow></msub><mo>+</mo><mn>1.000449</mn><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>A</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msubsup><mi>V</mi><mi>z</mi><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">l</mi></mrow></msubsup></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mi>−</mi><mn>0.494152</mn><mspace width="0.167em"></mspace><msub><mi>T</mi><mrow><mi>h</mi><mi>z</mi></mrow></msub><mo>+</mo><mn>1.038177</mn><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>A</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned} V^{\mathrm{work}}_z&amp;=-0.192821\,T_{hz}+1.000449\ln(1+A_z)\\ V^{\mathrm{school}}_z&amp;=-0.494152\,T_{hz}+1.038177\ln(1+A_z)\end{aligned}
+</annotation></semantics></math></div>
+<p>Normalize exponentiated utility over eligible zones. For home zone 17, work zone 2 contributes 42,078 jobs and 3.77 minutes, yielding a utility of 9.9252 and probability 10.70%. Zone 14 is a minute closer and has 28,433 jobs. Its probability is 8.77%. The work anchors drawn for two residents of the example household are 2 and 14. A draw can select a zone below the top-ranked alternative. <a href="#household-case">Household example</a></p>
+<div data-case-chart="destinations"></div>
+<h3>Flexible destinations inside the agenda</h3>
+<p>The utility uses directional MD minutes, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>A</mi><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">L=\ln(1+A_z)</annotation></semantics></math>, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mrow><mi mathvariant="normal">ln</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">T</mi><mi mathvariant="normal">P</mi><mi mathvariant="normal">O</mi><mi mathvariant="normal">P</mi></mrow><mi>z</mi></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Q=\ln(1+\mathrm{TOTPOP}_z)</annotation></semantics></math>, an escort time interaction and a shopping attraction interaction. The opportunity sums are purpose-specific.</p>
+<div class="table-wrap"><table><caption>Deployed utility coefficients, rounded from the full-development location artifact</caption><thead><tr><th scope="col">Specification</th><th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></th><th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>L</mi><annotation encoding="application/x-tex">L</annotation></semantics></math></th><th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Q</mi><annotation encoding="application/x-tex">Q</annotation></semantics></math></th><th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1</mn><mrow><mi mathvariant="normal">e</mi><mi mathvariant="normal">s</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">r</mi><mi mathvariant="normal">t</mi></mrow></msub><mi>T</mi></mrow><annotation encoding="application/x-tex">1_{\mathrm{escort}}T</annotation></semantics></math></th><th scope="col"><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mn>1</mn><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">h</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">p</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">g</mi></mrow></msub><mi>L</mi></mrow><annotation encoding="application/x-tex">1_{\mathrm{shopping}}L</annotation></semantics></math></th></tr></thead><tbody><tr><th scope="row">Home-based L0</th><td>−0.170725</td><td>0.599904</td><td>0.351729</td><td>−0.029410</td><td>−0.125507</td></tr><tr><th scope="row">Previous-origin L1</th><td>−0.382715</td><td>0.405190</td><td>1.021407</td><td>0.013605</td><td>−0.668646</td></tr></tbody></table></div>
+<p>Shopping uses retail employment (RETEMPN). Maintenance and eating out add HEREMPN to retail. Social uses TOTHH and RETEMPN. Escort uses AGE0519, HSENROLL and HEREMPN. The discretionary residual uses RETEMPN, FPSEMPN and HEREMPN. The runtime cache supplies positive weights and the scheduler zeros every zone outside its feasible mask. Home-based <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>h</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">T_{hz}</annotation></semantics></math> is the default. When inserting between two committed stops with a direct stay-away witness, use previous-origin <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>a</mi><mi>z</mi></mrow></msub><annotation encoding="application/x-tex">T_{az}</annotation></semantics></math> and restrict the draw to directly reachable zones. The tested detour measure <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>a</mi><mi>z</mi></mrow></msub><mo>+</mo><msub><mi>T</mi><mrow><mi>z</mi><mi>b</mi></mrow></msub><mo>−</mo><msub><mi>T</mi><mrow><mi>a</mi><mi>b</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{az}+T_{zb}-T_{ab}</annotation></semantics></math> incorporates the next stop. The deployed previous-origin model uses only the inbound term. Its impedance uses an auto skim independent of the subsequently selected mode.</p>
+<div data-case-chart="location-results"></div>
+<p>On the common 2,664-stop OOF scope, previous-origin scores 2.513 nats versus 2.610 for home-based and 2.531 for detour. Across all 6,369 discretionary choices, the zone-constant benchmark scores 2.716 versus 2.945 for home-based and 2.827 for a context-dependent hybrid using the detour model at observed stops. Zone 7 accounts for 27.1% of reference choices but about 6.7% of home-based predicted choices. Aggregate destination fit remains limited even when contextual impedance helps.</p>
+</section>
+<section class="lesson" id="scheduling">
+<header class="lesson-head"><span class="section-no">7.7</span><h2>Activity scheduling</h2></header>
+<p>Schedule mandatory requests first. Work precedes school except for enrolled people in the configured full-time student person types (3, 6 and 7), for whom school precedes work. Insert individual other projects (maintenance, social, discretionary, eating out and escort) before market projects (shopping). Each group uses desired start then episode ID to order ties. Work/school use a fixed anchor. Flexible sites are drawn only after a feasible insertion slot exists.</p>
+<p>For each gap between commitments, build time envelopes from reachable strategy states toward and away from home. Their intersection bounds the candidate’s start and finish by the surrounding activities and required door-to-door travel. The search can continue on a compatible strategy or return to home and reset the resource. The mask enforces walk and bicycle distance caps (3 and 8 miles), age and resource rules and positive path service. Physical minutes include transit access, waits, rides and egress, or the road skim plus away-end terminal walking. Generalized disutility weights tastes and therefore belongs in choice, while a clock advances by physical minutes.</p>
+<div class="case-equation" role="region" aria-label="Equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">min</mi><mrow><mi>s</mi><mo>,</mo><mi>d</mi></mrow></munder><mspace width="0.278em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><msup><mi>s</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">|</mo><mi>+</mi><mn>0.5</mn><mo stretchy="false" form="prefix">(</mo><msup><mi>d</mi><mo>*</mo></msup><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo>−</mo><msup><mi>s</mi><mo>*</mo></msup><mo stretchy="false" form="prefix">|</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>ℓ</mi><mi>p</mi></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mo stretchy="false" form="prefix">⌈</mo><mn>0.5</mn><msup><mi>d</mi><mo>*</mo></msup><mo stretchy="false" form="postfix">⌉</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>d</mi><mo>≤</mo><msup><mi>d</mi><mo>*</mo></msup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mn>0</mn></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><mi>s</mi><mo>&lt;</mo><mi>s</mi><mo>+</mo><mi>d</mi><mo>≤</mo><mn>1440</mn><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}\min_{s,d}\;&amp;|s-s^*|+0.5(d^*-d)\\ |s-s^*|&amp;\leq\ell_p\\ \lceil 0.5d^*\rceil&amp;\leq d\leq d^*\\ 0&amp;\leq s&lt;s+d\leq1440.\end{aligned}
+</annotation></semantics></math></div>
+<p>The shift limit <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>ℓ</mi><mi>p</mi></msub><annotation encoding="application/x-tex">\ell_p</annotation></semantics></math> is 60 minutes for each mandatory purpose and 120 minutes otherwise. For equal scores, prefer less displacement, longer duration, earlier start and earlier insertion gap. The model compares feasible integer-minute slots in the current partial agenda. Committed activities stay in place. The complete-day strategy witness favors more feasible home returns, then lower elapsed travel and deterministic ties. It protects one minute at each day boundary and at least 15 minutes at intermediate home. An impossible time/space insertion, exceeded shift cap or missing anchor receives a recorded disposition. The result is a feasible priority-based schedule, without a claim of global optimality across all requests.</p>
+<div class="demo case-demo" data-case-demo="schedule" aria-labelledby="demo-schedule">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-schedule">Requested and realized activity clocks</h3></div>
+ <p class="demo-intro">Begin with the separate timing example. The social request competes for the same desired start as eating out and shopping. Select a resident to view the full request ledger and a zone-by-time witness.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+<p>In household 906361, person 1722693’s 16:30 social request begins at 16:14 and lasts 15 instead of 30 minutes. The request’s score is 23.5. Two shopping activities move +31 and +120 minutes, while the school anchor keeps its 17:48 start. The other resident stays home. These outcomes illustrate the interaction of mandatory clocks, insertion order and physical reachability.</p>
+</section>
+<section class="lesson" id="derivation">
+<header class="lesson-head"><span class="section-no">7.8</span><h2>Trip and tour derivation</h2></header>
+<ol class="case-inline-flow"><li>Purpose and desired clocks</li><li>Committed places and times</li><li>Moves between adjacent activities</li><li>Closed home-to-home tours</li></ol>
+<p>Each spatially separate pair of consecutive activities needs a movement. An identical known location can preserve continuity without a trip. A shared zone alone does not prove co-location. A home return closes a tour, and the next departure begins another. The model protects a home dwell at the midpoint of the provisional interval, then recomputes travel clocks with the selected modes. Movement-free days have a single full-day home record. Tour primary purpose uses work, school, shopping, maintenance, escort, eating out, social and discretionary in descending order, with start time and episode ID breaking ties. Stops count away episodes after the primary episode has been counted once. An away episode contributes no extra trip when exact location continuity applies.</p>
+<div class="demo case-demo" data-case-demo="tours" aria-labelledby="demo-tours">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-tours">Trip and tour explorer</h3></div>
+ <p class="demo-intro">Trace actual movement endpoints and modes. The default resident combines a work tour and a four-trip tour. The second household includes a home-only day.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+</section>
+<section class="lesson" id="choice-research">
+<header class="lesson-head"><span class="section-no">7.9</span><h2>Discrete choice model experiments</h2></header>
+<p>The matched six-way study estimates utility for 6,075 individual main tours in 3,225 development households. The alternatives are walk, bicycle, free solo auto and three walk-access transit families (local, light rail and heavy rail). Representative outbound and return legs connect home and the primary destination using directional features at the coded periods. They approximate main-destination access for a multistop tour. Offers must satisfy registered eligibility and directional network service checks, including positive key-submode time for rail. The fitted probabilities normalize on the resulting mask. All formulations fix the walk constant at zero and estimate five other constants on the common slate.</p>
+<p>The generic T0 specification pools all physical minutes. T1P separates riding, walking and waiting (initial plus transfer). Nested Logit groups the three transit paths in one nest, estimating dissimilarity <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>. Multinomial Probit fixes marginal latent error variance to one. MNP-C allows shared transit correlation <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ρ</mi><annotation encoding="application/x-tex">\rho</annotation></semantics></math> through a common standard-normal factor with loading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>ρ</mi></msqrt><annotation encoding="application/x-tex">\sqrt{\rho}</annotation></semantics></math> plus an independent term with loading <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mrow><mn>1</mn><mo>−</mo><mi>ρ</mi></mrow></msqrt><annotation encoding="application/x-tex">\sqrt{1-\rho}</annotation></semantics></math>. Within Nested Logit, setting the transit dissimilarity to 1 gives MNL. MNP-I fixes the latent transit correlation to zero. These parameters describe different error distributions. Coefficients across the two link functions have different utility scales. <a href="chapter02.html">Choice model theory</a></p>
+<div class="table-wrap"><table><caption>Common development scope. Full fit log likelihood and OOF predictive scores</caption><thead><tr><th scope="col">Model</th><th scope="col">Log likelihood</th><th scope="col">Log loss</th><th scope="col">Brier</th><th scope="col">Top-1 accuracy</th></tr></thead><tbody>
+<tr><th scope="row">MNL-T0</th><td>−5,572.74</td><td>0.91885</td><td>0.51352</td><td>62.85%</td></tr>
+<tr><th scope="row">MNL-T1P</th><td>−5,558.91</td><td>0.91697</td><td>0.51255</td><td>62.88%</td></tr>
+<tr><th scope="row">NL-T1P</th><td>−5,454.77</td><td>0.90016</td><td>0.50701</td><td>62.62%</td></tr>
+<tr><th scope="row">MNP-I</th><td>−5,544.11</td><td>0.91457</td><td>0.51087</td><td>62.88%</td></tr>
+<tr><th scope="row">MNP-C</th><td>−5,450.21</td><td>0.89943</td><td>0.50654</td><td>62.80%</td></tr>
+<tr><th scope="row">Captured ActivitySim</th><td>—</td><td>0.69541</td><td>0.39572</td><td>70.90%</td></tr>
+</tbody></table></div>
+<p>NL-T1P reduces paired OOF log loss by 0.01681 nats versus MNL-T1P (95% interval −0.02089 to −0.01247 for NL minus MNL). MNP-C minus NL-T1P is −0.00073 (−0.00161 to +0.00023). The latter comparison does not distinguish their average predictive losses at the stated interval level. The full-fit transit dissimilarity is 0.4348 [0.3795, 0.4902] and the normal latent correlation is 0.7613 [0.7048, 0.8177]. On available light-rail slates, mean own-time elasticity is −0.558 (MNL), −0.775 (NL) and −0.749 (MNP-C). The associated local transit cross-elasticities are +0.821, +2.559 and +2.863 on co-available offers. When removing light rail, 38.3%, 58.4% and 57.1% of its lost probability shift to the remaining transit paths on the affected multiple-transit-and-outside slates. Tagged replay sends 70.2% there. These are conditional comparisons at fixed utilities and offers.</p>
+<div class="demo case-demo" data-case-demo="research" aria-labelledby="demo-research">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-research">Fitted mode model comparison</h3></div>
+ <p class="demo-intro">Inspect household-clustered coefficients, pooled out-of-fold reliability and light-rail withdrawal for the three common-sample formulations.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+<h3>Monetary cost on a separate sample</h3>
+<p>The complete-cost study screens to 4,154 four-way tours (walk, bicycle, free solo auto, local transit) with usable prices. Auto proxy dollars sum operating distance at $0.1829 per mile, directional bridge toll and main-stop parking once (tariff × coded duration, with an eligible tagged workplace benefit). The route class has zero value-lane toll. Transit sums the two supported directional fares. Active modes have zero posted proxy dollars. Ambiguous zero fares, unresolved parking incidence and other incomplete cases are screened under the frozen rules. The six-way complete-cost scope was audited separately.</p>
+<p>On the same four-way screen, disaggregated time-only C1 scores 0.80701 OOF log loss and time-plus-cost C3 scores 0.80081 (Brier 0.46692, accuracy 66.92%). C3 estimates −0.0877 utility per proxy dollar [−0.1176, −0.0578]. A 20% fare reduction shifts local transit probability by +0.998 points on this sample. The C3 walking time–cost ratio is 16.79 proxy dollars per hour [9.34, 29.07] using a Fieller interval. Parking dominates the auto bundle and has 0.974 within-choice correlation with total cost. The estimate’s magnitude varies with parking accounting. These ratios and counterfactuals describe the tagged cost design.</p>
+<div data-case-chart="cost"></div>
+</section>
+<section class="lesson" id="integrated-mode">
+<header class="lesson-head"><span class="section-no">7.10</span><h2>Integrated tour mode choice</h2></header>
+<p>Every closed tour has protected windows between its committed activities. Build each leg’s walk, bicycle, auto and walk-access transit offers using clock-indexed physical paths and eligibility. A solo driver must be at least 16 with a positive household fleet. Cycling requires access and age 12 or older. Escort makes the tour ineligible for solo driving and cycling. Walk and transit can mix. A car or bicycle chain returns the resource to home after carrying it on the tour. Home-to-home closure enables a later resource handoff. The frozen runner omits parked at-work loops.</p>
+<p>Within a window the transit offer uses the shortest physically feasible local, light or heavy rail path, then a clock and path tie break. At home departures, prefer the later departure when the physical ranking permits it. Away departures favor earlier arrival. The chosen departure must lie in its skim period, and arrival must respect the next protected activity. This step selects one path per mode and leg before the random utility draw.</p>
+<div class="case-equation" role="region" aria-label="Equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>U</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>V</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><mo>+</mo><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>V</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msub><mi>α</mi><mi>m</mi></msub><mo>−</mo><mn>0.108</mn><msub><mi>R</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>−</mo><mn>0.060</mn><msub><mi>W</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mo>−</mo><mn>0.100</mn><msub><mi>I</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}U_{mtp}&amp;=V_{mtp}+\mu_{mp}+\eta_{mtp}\\V_{mtp}&amp;=\alpha_m-0.108R_{mtp}-0.060W_{mtp}-0.100I_{mtp}.\end{aligned}
+</annotation></semantics></math></div>
+<p>Here <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>R</mi><annotation encoding="application/x-tex">R</annotation></semantics></math> pools in-vehicle and bicycle riding, <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>W</mi><annotation encoding="application/x-tex">W</annotation></semantics></math> pools all walking (including terminal walking), and <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>I</mi><annotation encoding="application/x-tex">I</annotation></semantics></math> pools initial and transfer waiting. Time is in minutes. Constants are 0 (walk), −0.35 (auto), −0.75 (transit) and −0.52 (bicycle). The illustrative operational vector carries no monetary or separate transfer term. The person-mode shock <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>μ</mi><mrow><mi>m</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\mu_{mp}</annotation></semantics></math> has standard deviation 1, shared across that person’s trips in the draw. The trip-mode shock <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>η</mi><mrow><mi>m</mi><mi>t</mi><mi>p</mi></mrow></msub><annotation encoding="application/x-tex">\eta_{mtp}</annotation></semantics></math> has standard deviation 1.3 and is independent across trips and modes before restrictions. Reuse the same shocks when comparing chains containing a leg. Sum realized leg utilities to identify the strongest feasible non-car and car plans. <a href="chapter05.html">Tour random utility theory</a></p>
+<p>The research fits use representative-tour decision units, usual two-leg attributes, and a different error scale and choice set. Operational tours have variable leg counts, feasibility windows and resource continuity. Tagged trip offers are conditioned on the previously chosen parent-tour mode, and some intermediate stops are chosen after the parent tour’s mode. Fitting on those offers directly would import post-choice information into unconditional multi-stop planning. A controlled known-parameter simulation instead used fresh joint draws, scored simulated marginal trip probabilities and checked tour persistence and whole-household support. Across three controlled samples, the fitted trip-only and person-plus-trip models achieved held-out log loss of 0.7511 and 0.7482 at 512 simulation draws. Their cross-tour first-leg transit covariances were 0.0047 and 0.0403, versus 0.0415 in the generated holdouts. This comparison tests preference persistence within the controlled design. It The operational vector remains illustrative.</p>
+</section>
+<section class="lesson" id="allocation">
+<header class="lesson-head"><span class="section-no">7.11</span><h2>Household vehicle allocation</h2></header>
+<p>For tour <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>, compare its best car plan with its best non-car plan. A car-required tour has no feasible non-car plan. An empty tour has neither. Each car bid holds a vehicle from home departure until return, across stops and activity dwell. Reservations are half-open, so a return at the next departure can reuse the same vehicle.</p>
+<div class="case-equation" role="region" aria-label="Equation" tabindex="0"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi mathvariant="normal">Δ</mi><msub><mi>U</mi><mi>k</mi></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup><mo>−</mo><msubsup><mi>U</mi><mi>k</mi><mrow><mi mathvariant="normal">n</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow></msubsup></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mi mathvariant="normal">max</mi><mi>x</mi></munder><mspace width="0.278em"></mspace></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><munder><mo>∑</mo><mi>k</mi></munder><msub><mi>U</mi><mi>k</mi></msub><mo stretchy="false" form="prefix">(</mo><msub><mi>x</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">)</mo></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><munder><mo>∑</mo><mi>k</mi></munder><mn>1</mn><mo stretchy="false" form="prefix">{</mo><msub><mi>x</mi><mi>k</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">c</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo>,</mo><mspace width="0.222em"></mspace><msub><mi>a</mi><mi>k</mi></msub><mo>≤</mo><mi>t</mi><mo>&lt;</mo><msub><mi>b</mi><mi>k</mi></msub><mo stretchy="false" form="postfix">}</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>≤</mo><msub><mi>C</mi><mi>h</mi></msub><mi>.</mi></mtd></mtr></mtable><annotation encoding="application/x-tex">
+\begin{aligned}\Delta U_k&amp;=U_k^{\mathrm{car}}-U_k^{\mathrm{noncar}}\\\max_x\;&amp;\sum_k U_k(x_k)\\\sum_k 1\{x_k=\mathrm{car},\ a_k\leq t&lt;b_k\}&amp;\leq C_h.\end{aligned}
+</annotation></semantics></math></div>
+<p>Sort required and positive-gain car bids by reservation start, end and key. At each bid, a memoized state keeps the sorted return times of occupied cars. Remove returns at or before the next start. Branch to car when fleet capacity remains, or keep the non-car plan if feasible. In ties keep the non-car branch. The 30,000-state cap has a separate unresolved outcome. For a complete solution, interval coloring assigns named vehicles at home. Exactness covers the offered starts, ends and chains at the fixed home partition. Activities and partitions are outside this search.</p>
+<div class="demo case-demo" data-case-demo="fleet" aria-labelledby="demo-fleet">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-fleet">When two people want the same car</h3></div>
+ <p class="demo-intro">Switch between individual preferences and the named reservation. The archived main household has one vehicle and a preferred peak of two.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+<p>Both work tours prefer the car. Their reconstructed gains are 6.029 for person 5584062 and 0.443 for person 5584063. Reserving 2307211-V1 for the first work tour retains the larger gain. The second resident walks for work. This is a household-constrained solution even though the mode utilities were calculated for each person’s trips.</p>
+</section>
+<section class="lesson" id="household-case">
+<header class="lesson-head"><span class="section-no">7.12</span><h2>End-to-end household case study</h2></header>
+<p>Household 2307211 lives in zone 17 with one car and three residents. Draw 6 has nine accepted requests, five tours and fourteen trips. Two full-time workers (43 and 42) have usual work zones 2 and 14. The 19-year-old non-worker has no usual school anchor. All nine starts and durations match their requests in this draw. Home returns separate earlier obligations from later departures.</p>
+<ol class="case-steps"><li><strong>Person 5584062</strong> works 07:40–18:22 in zone 2, driving the household car. A later bicycle tour visits discretionary activity (zone 4), shopping (zone 17) and eating out (zone 16). Shopping uses previous-origin weights inside the feasible mask.</li><li><strong>Person 5584063</strong> completes an escort tour by walking out and returning by transit. After a home interval this resident walks to work in zone 14. The overlapping higher-gain reservation holds the household car.</li><li><strong>Person 5584064</strong> completes three discretionary visits in a four-leg bicycle tour. The tour serves zones 22, 5 and 16 with shopping as the primary purpose.</li></ol>
+<div class="demo case-demo" data-case-demo="household" aria-labelledby="demo-household">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-household">Household record explorer</h3></div>
+ <p class="demo-intro">Choose a household and a resident. Read the person inputs, anchor assignments, accepted request clocks, final activities, modes, tours and named reservations together.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+<p>Tour offers for the main household were reconstructed from archived accepted commitments and frozen draw keys. The extraction verifies the selected utilities, paths, leg modes and clocks against archived records. The archive logs insertion model names and mask sizes. Full zone-by-zone insertion menus and rejected location draws are unavailable. The second household illustrates timing changes and a home-only day independently of the car-conflict case.</p>
+</section>
+<section class="lesson" id="structure">
+<header class="lesson-head"><span class="section-no">7.13</span><h2>Structural validation</h2></header>
+<p>The independent audit reads exports rather than relying on the scheduler’s own feasibility flags. It reconciles household/day/request keys and outcomes, then checks episode clocks and links, origin/destination continuity, tour boundaries, eligibility, directional travel components, and home-based vehicle and bicycle continuity. It verifies nonoverlapping reservations per named car and peak fleet capacity. All four runs replayed byte-for-byte. The 28 registered negative controls inject failures such as a missing roster day, corrupt trip timing or inconsistent resource use and verify that the intended detection fires.</p>
+<div data-case-chart="structure"></div>
+<p>The main run has 463 scheduling rejections and 50 unresolved anchors, all reconciled to their requests. No household remains unresolved in that run. In the access sensitivities, 13 household draws are infeasible over the offered reservations. They are reported as incomplete while the exported completed schedules pass validation. This certification concerns the implemented contracts, available skim paths and fixed commitments.</p>
+</section>
+<section class="lesson" id="behavior">
+<header class="lesson-head"><span class="section-no">7.14</span><h2>Independent behavioral evaluation</h2></header>
+<p>The main run completed all 8,000 household draws and 12,424 person-days. It finalized 18,897 of 19,410 activity requests (97.36%), including 7,337 of 7,387 mandatory requests (99.32%), and produced 32,523 trips and 13,916 tours. The 1,553-person ActivitySim reference contributes 2,392 away activities, 4,137 trips and 1,745 individual main tours. The comparison accounts separately for 25 joint tours and 121 at-work subtours. Keep 99 reference trips in the unsupported mode category when comparing shares.</p>
+<div class="table-wrap"><table><caption>Same reserved roster. Differences are main simulator minus reference. Intervals are paired household bootstrap (95%).</caption><thead><tr><th scope="col">Outcome</th><th scope="col">Simulator</th><th scope="col">Reference</th><th scope="col">Difference and interval</th></tr></thead><tbody>
+<tr><th scope="row">Activities per person-day</th><td>1.521</td><td>1.540</td><td data-case-interval="activities_per_person_day">-0.019 [-0.095, 0.056]</td></tr>
+<tr><th scope="row">Trips per person-day</th><td>2.618</td><td>2.664</td><td data-case-interval="trips_per_person_day">-0.046 [-0.161, 0.067]</td></tr>
+<tr><th scope="row">Tours per person-day</th><td>1.120</td><td>1.124</td><td data-case-interval="tours_per_person_day">-0.004 [-0.050, 0.041]</td></tr>
+<tr><th scope="row">Work participation</th><td>42.28%</td><td>42.88%</td><td data-case-interval="participation_work">-0.60 [-2.25, 0.92] pp</td></tr>
+<tr><th scope="row">School participation</th><td>10.99%</td><td>11.14%</td><td data-case-interval="participation_school">-0.15 [-1.10, 0.98] pp</td></tr>
+<tr><th scope="row">Bicycle trip share</th><td>43.52%</td><td>3.14%</td><td data-case-interval="trip_share_bicycle">40.38 [39.03, 41.83] pp</td></tr>
+<tr><th scope="row">Transit trip share</th><td>11.87%</td><td>29.95%</td><td data-case-interval="trip_share_transit">-18.08 [-20.16, -16.10] pp</td></tr>
+</tbody></table></div>
+<div data-case-chart="behavior"></div>
+<div data-case-chart="od"></div>
+<p>Activity-purpose, trips-per-tour, common departure-band and OD total variation distances are 0.013, 0.010, 0.041 and 0.249. Mixed-mode tours account for 15.08% versus 21.66% of the reference tours. Median school duration is 354 versus 391 minutes among timed school activities. Reference durations use the reconstructed timing subset, so timing coverage accompanies the estimate. Mean simulator physical trip time is 10.2 minutes versus a 16.7-minute proxy on 4,020 supported reference trips. The mean directional road distance proxy is 0.883 versus 0.917 miles. The main run records 2.37 reserved car-hours per one-car household draw. The tagged outcomes provide no comparable named-vehicle reservation series.</p>
+<p>The registered evaluation identifies 178 primary contrast intervals and marks 12 reference contrasts unavailable where completion and request-retention quantities have no reference analog. Work, school and trip-frequency contrasts are small in this fixture; the modal contrasts are substantial. Raw and reference vehicle ownership fields differ in 441 households. Together with the access assumptions and utility differences, this prevents attributing the modal gaps to a single mechanism.</p>
+</section>
+<section class="lesson" id="sensitivity">
+<header class="lesson-head"><span class="section-no">7.15</span><h2>Controlled sensitivity analysis</h2></header>
+<p>With full bicycle access, whole-day donors retain 97.36% of requests versus 89.16% for the joint-mandatory generator. Both complete the roster. The paired difference for joint-mandatory minus whole-day is −8.20 percentage points [−8.81, −7.59]. These generators produce different request ledgers. Bicycle sensitivities hold the whole-day generator and its 19,410 requests fixed.</p>
+<div class="demo case-demo" data-case-demo="validation" aria-labelledby="demo-validation">
+ <div class="demo-heading"><p class="demo-type">Archived case study</p><h3 id="demo-validation">Reserved validation and sensitivity dashboard</h3></div>
+ <p class="demo-intro">Switch among the four pre-registered runs. Compare compatible metrics against the reference and view paired household intervals.</p>
+ <div class="choice-controls"></div>
+ <p class="choice-result live-result" aria-live="polite"></p>
+ <div class="case-display"></div>
+ <noscript><p class="caption">Enable JavaScript to explore the archived data.</p></noscript>
+</div>
+<div data-case-chart="sensitivity"></div>
+<p>Half and zero assumed access leave 2 and 11 household draws unresolved, respectively. For requests scheduled in both runs being compared, half access changes 726 locations, 365 starts and 43 durations relative to full access. Zero access changes 1,437 locations, 706 starts and 97 durations. Removing a strategy changes which OD movements fit the insertion windows, so later activity placement can change even with identical requested agendas.</p>
+<p>Modal total variation falls from 0.488 to 0.303 and 0.145 with half and zero access. Transit rises from 11.87% to 16.99% and 22.52%. Solo auto also rises (9.42%, 12.50%, 15.58%) against a 1.04% reference share. With reduced access, capacity conflicts can become required-car conflicts rather than preferences that can be reassigned. Scenarios trade off behavioral agreement and completion. The locked main specification stays fixed.</p>
+</section>
+<section class="lesson" id="contributions">
+<header class="lesson-head"><span class="section-no">7.16</span><h2>Scientific contributions and key findings</h2></header>
+<p>The implementation connects a complete roster to activity requests, persistent mandatory anchors, contextual destination choice, clock-feasible schedules, derived trips and tours, persistent random preferences and household fleet allocation. All operational physical paths share one directional time definition. Exports keep incomplete cases and activity dispositions auditable. Development data support reproducible choices among alternative generator and choice-model formulations, while reserved outcomes assess the frozen integrated system.</p>
+<p>Three findings describe different mechanisms. Whole-day donors preserve timing dependence and improve request retention relative to the joint-mandatory comparison. Correlated transit utilities improve predictive probabilities and reproduce more within-transit diversion than independent logit on the matched research task. Household capacity reassigns some locally preferred auto plans while preserving home closure. Together with the bicycle/transit disparity, these findings motivate evaluating both internal consistency and behavioral agreement. <a href="#allocation">Fleet example</a></p>
+</section>
+<section class="lesson" id="limitations">
+<header class="lesson-head"><span class="section-no">7.17</span><h2>Limitations and research opportunities</h2></header>
+<div class="table-wrap"><table><caption>Scope of inference and extensions</caption><thead><tr><th scope="col">Current scope</th><th scope="col">Opportunity</th></tr></thead><tbody>
+<tr><th scope="row">Training and reference outcomes from one tagged synthetic fixture. Clocks and durations derived from hourly departure codes.</th><td>Use observed multi-day diaries and clock uncertainty models to identify activity time flexibility. Test population transfer and out-of-region agreement.</td></tr>
+<tr><th scope="row">Illustrative trip utility and assumed bicycle access. Large bicycle/transit discrepancies in the reserved comparison.</th><td>Observe bike ownership and availability. Use data capable of identifying marginal utilities, preferences and resource constraints jointly.</td></tr>
+<tr><th scope="row">Individual agendas with shared auto capacity. Joint activities, shared rides and at-work subtours are outside runtime scope.</th><td>Represent household coordination, passenger matching and parking across linked work-based chains.</td></tr>
+<tr><th scope="row">Skim-level transit families, terminal walking and external auto ownership. Operational utility omits fares, parking payments and monetary operating cost.</th><td>Represent route choice and transfers with explicit services and prices. Estimate monetary response and ownership using relevant decisions and exposure.</td></tr>
+<tr><th scope="row">Fixed network supply and speeds with no congestion or demand–supply update.</th><td>Couple time-dependent assignment with behavioral consistency and empirical validation under changed conditions.</td></tr>
+</tbody></table></div>
+<p>A good fit to synthetic outcomes can reveal whether a mechanism recovers known patterns in the fixture. Application to empirical forecasting would require observed behavior, compatible choice offers, local network calibration and separate validation. <a href="chapter06.html">Regional assignment and feedback</a></p>
+</section>
+<section class="chapter-end review" id="review">
+<header class="lesson-head"><span class="section-no">7.18</span><h2>Project review and interview practice</h2></header>
+<details><summary>Why start with activities when the reference contains trips and tours?</summary><p>Tagged trips provide training evidence about chained activities. Starting execution with purpose and duration requests lets timing, places and feasible movements determine how many trips and tours emerge. Home boundaries and resource continuity then determine where plans can switch strategy.</p></details>
+<details><summary>Why package a whole-day donor model?</summary><p>It transmits observed-in-reference dependence between purposes, frequencies and times without importing chosen destinations and modes. Conditional whole days yield fewer overlapping requests and preserve higher integrated retention than the joint-mandatory timing comparison.</p></details>
+<details><summary>How would you explain an L1-Origin destination draw?</summary><p>First find a feasible clock and duration. For an intermediate insertion with a stay-away witness, mask zones to direct feasible choices. Weight each remaining zone using its purpose-specific opportunities, population and impedance from the previous activity. Then sample.</p></details>
+<details><summary>Why is structural validity compatible with a large modal gap?</summary><p>The structural audit checks clocks, locations, offers, resources and ledger consistency. The probability of selecting each feasible strategy depends on tastes and access assumptions. All selected schedules can be feasible while the allocation across modes diverges from the reference.</p></details>
+<details><summary>Which features are TASHA-inspired and which household mechanisms remain open?</summary><p>Activity projects, day scheduling, trip-level random utility and resource-constrained household choice follow the TASHA tradition. Explicit joint activity scheduling, passenger matching and a richer vehicle and service model remain outside this implementation.</p></details>
+<details><summary>Would you switch from Nested Logit to Probit based on the study?</summary><p>The paired score interval spans zero and both produce similar within-transit diversion. Consider predictive support, calibration, computational cost and the intended decision unit. The operational trip-chain models would require purpose-built data and utility identification in either case.</p></details>
+<details><summary>What does an infeasibility certificate prove?</summary><p>It proves that no feasible allocation exists among the car and non-car alternatives offered at the protected activity and home boundaries. It leaves open changes to activity placements and travel options outside the model.</p></details>
+</section>
+<section class="chapter-end" id="summary">
+<header class="lesson-head"><span class="section-no">7.19</span><h2>Scientific summary</h2></header>
+<p>The case demonstrates a fully linked activity-first simulator producing clock-feasible trips and household-consistent reservations. On the independently reserved roster, activity and travel frequencies are broadly similar to ActivitySim, while modes and some OD patterns remain materially different. This distinction between feasibility and behavioral fit is central to evaluating an integrated travel model.</p>
+</section>
+<section class="chapter-end references" id="sources">
+<header class="lesson-head"><span class="section-no">7.20</span><h2>References</h2></header>
+<ul class="reference-list">
+<li>Miller and Roorda (2003). <a href="https://doi.org/10.3141/1831-13">Prototype Model of Household Activity-Travel Scheduling</a>.</li>
+<li>Train (2009). <a href="https://eml.berkeley.edu/books/choice2.html">Discrete Choice Methods with Simulation</a>.</li>
+<li><a href="https://github.com/ActivitySim/activitysim/tree/v1.5.1">ActivitySim 1.5.1</a>, the source of the MTC synthetic fixture.</li>
+</ul>
+</section>
+</article>
+<nav class="next-chapter" aria-label="Next chapter"><a href="chapter08.html"><small>Chapter 08 · Coming Soon</small><strong>Transit Planning and Policy Applications</strong></a></nav>
+</main>
+</div>
+<footer class="site-footer"><div><a href="../index.html">Travel Demand Modeling Handbook</a></div></footer>
+</body>
+</html>

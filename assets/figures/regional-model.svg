@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="466" height="350" viewBox="0 0 466 350" fill="none">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" stroke="#355657" stroke-width=".7"/></pattern>
+    <clipPath id="frame"><rect x="1" y="1" rx="17" width="464" height="348"/></clipPath>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="m0 0 8 4-8 4Z" fill="#85cfc5"/></marker>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="466" height="350" fill="#14353a"/>
+    <rect width="466" height="350" fill="url(#grid)" opacity=".62"/>
+    <g fill="#1f4547" stroke="#83cec4" stroke-width="1.7">
+      <rect x="34" y="70" width="164" height="48" rx="6"/>
+      <rect x="266" y="70" width="164" height="48" rx="6"/>
+      <rect x="266" y="148" width="164" height="48" rx="6"/>
+      <rect x="266" y="226" width="164" height="48" rx="6"/>
+      <rect x="34" y="226" width="164" height="48" rx="6"/>
+      <rect x="34" y="148" width="164" height="48" rx="6"/>
+    </g>
+    <g stroke="#85cfc5" stroke-width="2" marker-end="url(#arrow)">
+      <path d="M198 94h62"/><path d="M348 118v24"/><path d="M348 196v24"/>
+      <path d="M266 250h-62"/><path d="M116 226v-24"/>
+      <path d="M198 172h32V106h30" stroke-dasharray="4 3"/>
+    </g>
+    <g font-family="system-ui,sans-serif" font-size="15" font-weight="650" fill="#effaf6" text-anchor="middle">
+      <text x="116" y="100">Population &amp; land use</text><text x="348" y="100">Behavioral models</text>
+      <text x="348" y="178">Individual trips</text><text x="348" y="256">OD matrices</text>
+      <text x="116" y="256">Network assignment</text><text x="116" y="178">Updated skims</text>
+      <text x="233" y="320" font-size="14" fill="#b7d4d1">Demand changes supply performance and vice versa</text>
+    </g>
+  </g>
+  <rect x="1" y="1" rx="17" width="464" height="348" stroke="#4b6c6c"/>
+</svg>
