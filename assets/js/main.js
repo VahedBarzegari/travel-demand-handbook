@@ -155,7 +155,6 @@
     const links = Array.from(document.querySelectorAll(".section-rail a"));
     const sections = Array.from(chapter.children);
     const progress = byId("reading-progress");
-    const text = byId("progress-count");
     let frame = 0;
     let lastSection = "";
 
@@ -169,7 +168,6 @@
       const value = Math.round(100 * Math.max(0, Math.min(1, (y - start) / Math.max(1, max - start))));
       progress.value = value;
       progress.textContent = `${value}%`;
-      text.textContent = `${value}% read`;
       const current = sections.reduce((active, section) => section.getBoundingClientRect().top <= 150 ? section : active, null);
       const id = current?.id || "";
       if (id !== lastSection) {

@@ -305,7 +305,6 @@ progress::-moz-progress-bar { background-color: var(--accent); }
 .chapter-main { min-width: 0; padding: 1.08rem clamp(1.5rem, 3.3vw, 3.5rem) 3.4rem; }
 .chapter-main > * { max-width: 50rem; margin-inline: auto; }
 .crumb { display: flex; gap: .55rem; align-items: center; color: var(--muted); font-size: .87rem; margin-bottom: .88rem; }
-.progress-count { margin-inline-start: auto; font-variant-numeric: tabular-nums; }
 .chapter-hero {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0,.65fr);
@@ -666,7 +665,7 @@ select {
     --hero: #fff; --hero-ink: #000; --hero-muted: #222; --hero-accent: #234438;
   }
   body { font-size: 10.5pt; line-height: 1.42; }
-  .topbar, .sidebar, .skip, .progress-count, .next-chapter, .site-footer, .cover-figure,
+  .topbar, .sidebar, .skip, .next-chapter, .site-footer, .cover-figure,
   .hero-figure, .control-button, .button-main, .switch, .range-control,
   .check-control, .paired-controls, .vehicle-controls, .step-nodes, .preset-line, .choice-controls { display: none !important; }
   .front { background: var(--paper); }
