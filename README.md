@@ -6,7 +6,7 @@
 
 Open `index.html` directly in a current browser. All chapter content, styles, controls and diagrams run from local files. The handbook needs no package installation, build, server, account or API key. Enable JavaScript for the interactive exercises, theme switch and reading progress. The prose, chapter links, and native MathML equations also work with JavaScript off.
 
-Theme and the most recently reached section of each published chapter use browser-local storage where available. The table of contents can resume each chapter at its saved section. Browsers can restrict storage for local files, private sessions and similar contexts. The completed chapters and their demonstrations need only the handbook directory. External reference links require an internet connection.
+The theme preference uses browser-local storage where available. The table of contents links directly to the start of each chapter. Browsers can restrict storage for local files, private sessions and similar contexts. The completed chapters and their demonstrations need only the handbook directory. External reference links require an internet connection.
 
 ## Contents and maintenance
 

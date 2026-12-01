@@ -150,18 +150,8 @@
   }
 
   function readingProgress() {
-    for (const resume of document.querySelectorAll("[data-resume-chapter]")) {
-      const number = resume.dataset.resumeChapter;
-      const saved = readLocal("travel-handbook-chapter" + number);
-      if (saved && /^[a-z-]+$/.test(saved)) {
-        resume.setAttribute("href", resume.getAttribute("href") + "#" + saved);
-        resume.querySelector("[data-resume-label]").textContent = `Continue Chapter ${number}`;
-      }
-    }
     const chapter = document.querySelector(".chapter-article");
     if (!chapter) return;
-    const number = document.body.dataset.chapter.padStart(2, "0");
-    const key = "travel-handbook-chapter" + number;
     const links = Array.from(document.querySelectorAll(".section-rail a"));
     const sections = Array.from(chapter.children);
     const progress = byId("reading-progress");
@@ -187,7 +177,6 @@
           if (link.hash === "#" + id) link.setAttribute("aria-current", "location");
           else link.removeAttribute("aria-current");
         }
-        if (id) saveLocal(key, id);
         lastSection = id;
       }
     }
